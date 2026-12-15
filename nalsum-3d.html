@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>날숨 존 3D 공간 시안</title>
+<meta name="claude:search" content="제주 해녀 문화를 주제로 한 팝업 전시의 마지막 공간 '날숨 존'을 3D로 둘러보는 인터랙티브 시안입니다. 돌담으로 둘러싼 불턱 모티프 쉼터, 화로, 원목 벤치, 용어 카드 벽, 주황빛 조명을 마우스나 터치로 회전하며 볼 수 있고 시점·조명·설명 표시를 바꿀 수 있습니다. 어두운 현무암 톤과 따뜻한 불빛의 3D 건축 시각화입니다.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;background:#0b0c0d;color:#e9e4da;font-family:'Noto Sans KR',system-ui,sans-serif;overflow:hidden}
+  #stage{position:fixed;inset:0}
+  #stage canvas{display:block}
+  .title{position:fixed;left:20px;top:16px;pointer-events:none;z-index:5;max-width:55vw}
+  .title h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.02em}
+  .title p{margin:4px 0 0;font-size:12.5px;color:#b9b2a5;line-height:1.5}
+  .panel{position:fixed;right:16px;top:16px;width:232px;background:rgba(18,20,21,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 12px 10px;z-index:6}
+  .panel h2{font-size:11.5px;font-weight:500;color:#9d968a;margin:12px 0 6px;letter-spacing:.06em}
+  .panel h2:first-child{margin-top:0}
+  .row{display:flex;gap:6px;flex-wrap:wrap}
+  button.b{font:500 12.5px 'Noto Sans KR',system-ui,sans-serif;color:#e9e4da;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:7px 10px;cursor:pointer;min-height:34px}
+  button.b:hover{background:rgba(255,255,255,.12)}
+  button.b.on{background:#e9732a;border-color:#e9732a;color:#1a1009;font-weight:700}
+  .legend{position:fixed;left:16px;bottom:16px;width:330px;max-height:46vh;overflow:auto;background:rgba(18,20,21,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:12px 14px;z-index:6}
+  .legend h3{margin:0 0 8px;font-size:12.5px;font-weight:700}
+  .legend ol{margin:0;padding:0;list-style:none}
+  .legend li{display:flex;gap:8px;font-size:12px;line-height:1.5;color:#cfc8bb;margin:0 0 6px}
+  .legend li b{flex:none;width:18px;height:18px;border-radius:50%;background:#e9732a;color:#1a1009;font-size:11px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .legend li strong{color:#f0eadf;font-weight:700}
+  .note{position:fixed;right:16px;bottom:16px;max-width:300px;font-size:11px;line-height:1.5;color:#8d867a;text-align:right;z-index:5;pointer-events:none}
+  #labels{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+  .lab{position:absolute;left:0;top:0;display:flex;align-items:center;gap:6px;background:rgba(14,15,16,.82);border:1px solid rgba(233,115,42,.7);border-radius:999px;padding:3px 10px 3px 4px;font-size:12px;white-space:nowrap;will-change:transform}
+  .lab b{width:18px;height:18px;border-radius:50%;background:#e9732a;color:#1a1009;font-size:11px;display:flex;align-items:center;justify-content:center}
+  .err{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:15px;color:#e9e4da;z-index:9}
+  @media (max-width:760px){
+    .title{max-width:88vw}
+    .title h1{font-size:17px}
+    .panel{left:10px;right:10px;top:auto;bottom:10px;width:auto}
+    .legend,.note{display:none}
+    .lab{font-size:11px}
+  }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="labels"></div>
+<div class="title">
+  <h1>날숨 존 · 3D 공간 시안</h1>
+  <p>「숨 — 바당이 내어 준 시간」 3존 중 대표 존 · 드래그로 회전, 휠·핀치로 확대</p>
+</div>
+
+<div class="panel">
+  <h2>시점</h2>
+  <div class="row" id="views">
+    <button class="b on" data-view="aerial">조감</button>
+    <button class="b" data-view="eye">눈높이</button>
+    <button class="b" data-view="entry">입구에서</button>
+  </div>
+  <h2>조명</h2>
+  <div class="row" id="lights">
+    <button class="b on" data-light="night">저녁 연출</button>
+    <button class="b" data-light="day">낮 확인</button>
+  </div>
+  <h2>표시</h2>
+  <div class="row">
+    <button class="b on" id="tLabels">설명</button>
+    <button class="b" id="tCeil">천장</button>
+    <button class="b on" id="tHuman">스케일 인물</button>
+  </div>
+</div>
+
+<div class="legend">
+  <h3>공간 구성 (제안 단계 가정)</h3>
+  <ol>
+    <li><b>1</b><span><strong>불턱 돌담</strong> — 현무암 질감의 낮은 돌담. 돌 사이 틈을 남긴 쌓기로 중앙은 높고 양 끝은 낮게 풀어 줍니다.</span></li>
+    <li><b>2</b><span><strong>화로</strong> — 공간 중심의 불빛. 관람객이 모이는 초점입니다.</span></li>
+    <li><b>3</b><span><strong>원목 벤치</strong> — 화로를 감싸는 호 모양 좌석. 앉아서 쉬며 앞의 긴장을 푸는 자리입니다.</span></li>
+    <li><b>4</b><span><strong>용어 카드 월</strong> — 검증한 해녀 용어를 카드로 건 벽. 뜻과 용례는 검증 후 기재합니다.</span></li>
+    <li><b>5</b><span><strong>테왁 모티프 조명</strong> — 둥근 테왁 형태의 매다는 조명. 아래쪽 쉼 공간을 따뜻하게 밝힙니다.</span></li>
+    <li><b>6</b><span><strong>입구</strong> — 어둡고 청록빛인 물숨 존에서 들어오는 통로입니다.</span></li>
+    <li><b>7</b><span><strong>출구</strong> — 따뜻한 빛으로 마무리 동선을 이어 줍니다.</span></li>
+  </ol>
+</div>
+<div class="note">컨셉 시안입니다. 치수와 재료는 제안 단계의 가정이며, 실제 시공·장소가 정해지면 조정합니다. 실제 해녀의 모습은 담지 않았습니다.</div>
+<div class="err" id="err">3D 화면을 불러오지 못했습니다. 인터넷 연결과 브라우저의 WebGL 지원을 확인해 주세요.</div>
+
+<script>
+function nalsumMain() {
+  function fail(msg) {
+    var el = document.getElementById('err');
+    el.innerHTML = '3D 화면을 불러오지 못했습니다.<br><small style="color:#b9b2a5">' + (msg || '') + '</small>';
+    el.style.display = 'flex';
+  }
+
+  /* ---------- 시드 난수: 새로고침해도 같은 돌담 ---------- */
+  function mulberry(a) {
+    return function () {
+      a |= 0; a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  var rnd = mulberry(42);
+
+  function build() {
+    var stage = document.getElementById('stage');
+    var scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b0c0d);
+    scene.fog = new THREE.FogExp2(0x0b0c0d, 0.03);
+
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true });
+    } catch (e) { fail('WebGL을 시작하지 못했습니다. 브라우저의 하드웨어 가속 설정을 확인하거나 다른 브라우저로 열어 보세요.'); return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.0;
+    stage.appendChild(renderer.domElement);
+
+    var camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 80);
+    camera.position.set(0, 9.2, 10.5);
+    /* 외부 파일 없이 쓰는 간단한 궤도 조작: 드래그 회전, 휠·핀치 확대 */
+    function SimpleOrbit(cam, dom) {
+      var self = this, sph = new THREE.Spherical(), dT = 0, dP = 0, dZ = 0, listeners = [], pts = {}, lastD = 0;
+      this.target = new THREE.Vector3();
+      this.minDistance = 1.5; this.maxDistance = 20; this.maxPolar = Math.PI / 2 - 0.03;
+      this.addEventListener = function (n, f) { if (n === 'start') listeners.push(f); };
+      function fire() { listeners.forEach(function (f) { f(); }); }
+      function pinch() { var k = Object.keys(pts), a = pts[k[0]], b = pts[k[1]]; return Math.hypot(a.x - b.x, a.y - b.y); }
+      dom.style.touchAction = 'none';
+      dom.addEventListener('pointerdown', function (e) {
+        try { dom.setPointerCapture(e.pointerId); } catch (x) {}
+        pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+        fire();
+        if (Object.keys(pts).length === 2) lastD = pinch();
+      });
+      dom.addEventListener('pointermove', function (e) {
+        var p = pts[e.pointerId]; if (!p) return;
+        var n = Object.keys(pts).length;
+        if (n === 1) { dT -= (e.clientX - p.x) * 0.005; dP -= (e.clientY - p.y) * 0.005; }
+        p.x = e.clientX; p.y = e.clientY;
+        if (n === 2) { var d = pinch(); dZ += (lastD - d) * 0.01; lastD = d; }
+      });
+      function up(e) { delete pts[e.pointerId]; }
+      dom.addEventListener('pointerup', up);
+      dom.addEventListener('pointercancel', up);
+      dom.addEventListener('wheel', function (e) { e.preventDefault(); fire(); dZ += e.deltaY * 0.0015; }, { passive: false });
+      this.update = function () {
+        var off = cam.position.clone().sub(self.target);
+        sph.setFromVector3(off);
+        sph.theta += dT; sph.phi += dP;
+        sph.phi = Math.max(0.05, Math.min(self.maxPolar, sph.phi));
+        sph.radius = Math.max(self.minDistance, Math.min(self.maxDistance, sph.radius * Math.exp(dZ)));
+        off.setFromSpherical(sph);
+        cam.position.copy(self.target).add(off);
+        cam.lookAt(self.target);
+        dT *= 0.88; dP *= 0.88; dZ *= 0.8;
+      };
+    }
+    var controls = new SimpleOrbit(camera, renderer.domElement);
+    controls.target.set(0, 0.8, 0);
+    controls.update();
+
+    /* ---------- 텍스처 ---------- */
+    function noiseTexture(base, specks, repX, repY) {
+      var size = 512, c = document.createElement('canvas');
+      c.width = c.height = size;
+      var g = c.getContext('2d');
+      g.fillStyle = base; g.fillRect(0, 0, size, size);
+      for (var i = 0; i < 6000; i++) {
+        var x = rnd() * size, y = rnd() * size, r = rnd() * 1.8 + 0.3;
+        g.fillStyle = specks[Math.floor(rnd() * specks.length)];
+        g.globalAlpha = 0.2 + rnd() * 0.5;
+        g.beginPath(); g.arc(x, y, r, 0, 6.2832); g.fill();
+      }
+      g.globalAlpha = 1;
+      var t = new THREE.CanvasTexture(c);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(repX, repY);
+      t.encoding = THREE.sRGBEncoding;
+      t.anisotropy = 4;
+      return t;
+    }
+    var FONT = '"Noto Sans KR", "Malgun Gothic", sans-serif';
+    function cardTexture(word) {
+      var c = document.createElement('canvas');
+      c.width = 380; c.height = 500;
+      var g = c.getContext('2d');
+      g.fillStyle = '#e8dfcf'; g.fillRect(0, 0, 380, 500);
+      g.strokeStyle = '#2a3a3d'; g.lineWidth = 6; g.strokeRect(14, 14, 352, 472);
+      g.textAlign = 'center';
+      g.fillStyle = '#5b6b6e'; g.font = '500 22px ' + FONT;
+      g.fillText('용어 카드', 190, 72);
+      g.fillStyle = '#1d2b2e'; g.font = '700 76px ' + FONT;
+      g.fillText(word, 190, 270);
+      g.fillStyle = '#7b8588'; g.font = '500 20px ' + FONT;
+      g.fillText('뜻·용례는 검증 후 기재', 190, 440);
+      var t = new THREE.CanvasTexture(c);
+      t.encoding = THREE.sRGBEncoding;
+      t.anisotropy = 4;
+      return t;
+    }
+    function titleTexture() {
+      var c = document.createElement('canvas');
+      c.width = 1024; c.height = 200;
+      var g = c.getContext('2d');
+      g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = '#f3d9b0'; g.font = '700 96px ' + FONT;
+      g.fillText('날숨', 512, 78);
+      g.fillStyle = '#b9a98c'; g.font = '500 34px ' + FONT;
+      g.fillText('숨을 터뜨리다', 512, 156);
+      var t = new THREE.CanvasTexture(c);
+      t.encoding = THREE.sRGBEncoding;
+      return t;
+    }
+
+    /* ---------- 바닥 ---------- */
+    var floorTex = noiseTexture('#2b2c2e', ['#1d1e20', '#3b3c3f', '#4a4b4e', '#17181a'], 3.5, 2.5);
+    var floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(14, 10),
+      new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.95 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    var inlay = new THREE.Mesh(
+      new THREE.CircleGeometry(3.7, 64),
+      new THREE.MeshStandardMaterial({ color: 0x3a342f, roughness: 0.96 })
+    );
+    inlay.rotation.x = -Math.PI / 2; inlay.position.y = 0.006; inlay.receiveShadow = true;
+    scene.add(inlay);
+
+    /* ---------- 벽 ---------- */
+    var wallTex = noiseTexture('#232829', ['#1a1e1f', '#2f3536', '#383e40'], 3, 1);
+    var back = new THREE.Mesh(
+      new THREE.BoxGeometry(14, 3.8, 0.3),
+      new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.95 })
+    );
+    back.position.set(0, 1.9, -5.15);
+    back.receiveShadow = true; back.castShadow = true;
+    scene.add(back);
+
+    function doorWall(x, color, glow, lightColor, lightIntensity) {
+      var mat = new THREE.MeshStandardMaterial({ color: color, roughness: 0.92 });
+      var parts = [
+        { sz: [0.3, 3.8, 3.9], p: [x, 1.9, -3.05] },
+        { sz: [0.3, 3.8, 3.9], p: [x, 1.9, 3.05] },
+        { sz: [0.3, 1.1, 2.2], p: [x, 3.25, 0] }
+      ];
+      parts.forEach(function (o) {
+        var m = new THREE.Mesh(new THREE.BoxGeometry(o.sz[0], o.sz[1], o.sz[2]), mat);
+        m.position.set(o.p[0], o.p[1], o.p[2]);
+        m.castShadow = true; m.receiveShadow = true;
+        scene.add(m);
+      });
+      var sign = x < 0 ? 1 : -1;
+      var gl = new THREE.Mesh(
+        new THREE.PlaneGeometry(2.2, 2.7),
+        new THREE.MeshBasicMaterial({ color: glow })
+      );
+      gl.position.set(x - sign * 0.55, 1.35, 0);
+      gl.rotation.y = sign * Math.PI / 2;
+      scene.add(gl);
+      var pl = new THREE.PointLight(lightColor, lightIntensity, 7, 2);
+      pl.position.set(x + sign * 0.9, 1.5, 0);
+      scene.add(pl);
+      return pl;
+    }
+    doorWall(-7, 0x1b464e, 0x2fa8b4, 0x2fb5c0, 0.9);
+    doorWall(7, 0x5a4330, 0xffc784, 0xffb36a, 0.7);
+
+    /* ---------- 천장 서까래 ---------- */
+    var beamMat = new THREE.MeshStandardMaterial({ color: 0x2b1e16, roughness: 0.9 });
+    for (var bx = -6.3; bx <= 6.31; bx += 1.4) {
+      var bm = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.18, 10), beamMat);
+      bm.position.set(bx, 3.8, 0); bm.castShadow = false;
+      scene.add(bm);
+    }
+    [-3, 3].forEach(function (z) {
+      var pm = new THREE.Mesh(new THREE.BoxGeometry(14, 0.14, 0.16), beamMat);
+      pm.position.set(0, 3.7, z);
+      scene.add(pm);
+    });
+    var ceiling = new THREE.Mesh(
+      new THREE.PlaneGeometry(14, 10),
+      new THREE.MeshStandardMaterial({ color: 0x1b1613, roughness: 1, side: THREE.DoubleSide })
+    );
+    ceiling.rotation.x = Math.PI / 2; ceiling.position.y = 3.9; ceiling.visible = false;
+    scene.add(ceiling);
+
+    /* ---------- 불턱 돌담 ---------- */
+    var stoneMats = [0x2c2d2f, 0x37383b, 0x3f4044, 0x2a2b2d, 0x48494c].map(function (c) {
+      return new THREE.MeshStandardMaterial({ color: c, roughness: 0.97, metalness: 0 });
+    });
+    var R = 3.1, a0 = 50 * Math.PI / 180, a1 = 310 * Math.PI / 180;
+    var nPer = Math.round((a1 - a0) * R / 0.6);
+    for (var course = 0; course < 4; course++) {
+      for (var i = 0; i < nPer; i++) {
+        var p = (i + (course % 2 ? 0.5 : 0)) / nPer;
+        if (p > 1) continue;
+        var maxC = 2 + Math.round(2.2 * Math.sin(p * Math.PI));
+        if (course >= maxC) continue;
+        var th = a0 + p * (a1 - a0);
+        var w = 0.46 + rnd() * 0.18, h = 0.27 + rnd() * 0.08, d = 0.34 + rnd() * 0.1;
+        var s = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), stoneMats[Math.floor(rnd() * stoneMats.length)]);
+        var rr = R + (rnd() - 0.5) * 0.06;
+        s.position.set(Math.sin(th) * rr, course * 0.3 + h / 2, Math.cos(th) * rr);
+        s.rotation.y = th + (rnd() - 0.5) * 0.12;
+        s.rotation.z = (rnd() - 0.5) * 0.04;
+        s.castShadow = true; s.receiveShadow = true;
+        scene.add(s);
+      }
+    }
+
+    /* ---------- 원목 벤치 ---------- */
+    var woodMat = new THREE.MeshStandardMaterial({ color: 0x8b5e3c, roughness: 0.8 });
+    var baseMat = stoneMats[1];
+    var bR = 2.15, bn = 16;
+    for (var k = 0; k < bn; k++) {
+      var bt = (70 + 220 * k / (bn - 1)) * Math.PI / 180;
+      var base = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.38, 0.26), baseMat);
+      base.position.set(Math.sin(bt) * bR, 0.19, Math.cos(bt) * bR);
+      base.rotation.y = bt; base.castShadow = true; base.receiveShadow = true;
+      scene.add(base);
+      var top = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.07, 0.4), woodMat);
+      top.position.set(Math.sin(bt) * bR, 0.415, Math.cos(bt) * bR);
+      top.rotation.y = bt; top.castShadow = true; top.receiveShadow = true;
+      scene.add(top);
+    }
+
+    /* ---------- 화로 ---------- */
+    var fire = new THREE.Group(); scene.add(fire);
+    for (var j = 0; j < 12; j++) {
+      var ja = j / 12 * Math.PI * 2;
+      var fs = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.2, 0.2), stoneMats[j % stoneMats.length]);
+      fs.position.set(Math.sin(ja) * 0.62, 0.1, Math.cos(ja) * 0.62);
+      fs.rotation.y = ja; fs.castShadow = true;
+      fire.add(fs);
+    }
+    var ember = new THREE.Mesh(new THREE.CircleGeometry(0.5, 32), new THREE.MeshBasicMaterial({ color: 0xff5a14 }));
+    ember.rotation.x = -Math.PI / 2; ember.position.y = 0.1;
+    fire.add(ember);
+    var logMat = new THREE.MeshStandardMaterial({ color: 0x2a1a10, roughness: 0.9 });
+    for (var l = 0; l < 3; l++) {
+      var lg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.8, 8), logMat);
+      lg.rotation.z = Math.PI / 2; lg.rotation.y = l * Math.PI / 3; lg.position.y = 0.16;
+      fire.add(lg);
+    }
+    var flames = [];
+    [[0, 0, 0.9, 0xffa04a, 0.22], [0.12, 0.08, 0.65, 0xffc070, 0.16], [-0.1, -0.08, 0.55, 0xffd98a, 0.13]].forEach(function (f, idx) {
+      var cone = new THREE.Mesh(
+        new THREE.ConeGeometry(f[4], f[2], 12),
+        new THREE.MeshBasicMaterial({ color: f[3], transparent: true, opacity: 0.88 })
+      );
+      cone.position.set(f[0], 0.14 + f[2] / 2, f[1]);
+      cone.userData = { base: f[2], idx: idx };
+      fire.add(cone); flames.push(cone);
+    });
+    var fireLight = new THREE.PointLight(0xff8a3a, 2.6, 14, 2);
+    fireLight.position.set(0, 0.9, 0);
+    fireLight.castShadow = true;
+    fireLight.shadow.mapSize.set(1024, 1024);
+    fireLight.shadow.bias = -0.002;
+    fireLight.shadow.camera.near = 0.4; fireLight.shadow.camera.far = 14;
+    scene.add(fireLight);
+
+    var SN = 70, spPos = new Float32Array(SN * 3), spVel = new Float32Array(SN);
+    for (var q = 0; q < SN; q++) {
+      spPos[q * 3] = (rnd() - 0.5) * 0.4; spPos[q * 3 + 1] = rnd() * 2.8; spPos[q * 3 + 2] = (rnd() - 0.5) * 0.4;
+      spVel[q] = 0.35 + rnd() * 0.6;
+    }
+    var spGeo = new THREE.BufferGeometry();
+    spGeo.setAttribute('position', new THREE.BufferAttribute(spPos, 3));
+    var sparks = new THREE.Points(spGeo, new THREE.PointsMaterial({
+      color: 0xffb060, size: 0.05, transparent: true, opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending
+    }));
+    scene.add(sparks);
+
+    /* ---------- 테왁 모티프 조명 ---------- */
+    var twMat = new THREE.MeshStandardMaterial({ color: 0xe9732a, emissive: 0xff7a2a, emissiveIntensity: 0.9, roughness: 0.6 });
+    var cordMat = new THREE.MeshBasicMaterial({ color: 0x15100c });
+    var sways = [], tewakPos = [];
+    for (var n = 0; n < 9; n++) {
+      var ang = n * 2.4, rad = 1.2 + (n % 3) * 0.95, hy = 2.45 + (n % 4) * 0.25;
+      var grp = new THREE.Group();
+      grp.position.set(Math.sin(ang) * rad, 3.8, Math.cos(ang) * rad);
+      var len = 3.8 - hy;
+      var cord = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, len, 4), cordMat);
+      cord.position.y = -len / 2; grp.add(cord);
+      var ball = new THREE.Mesh(new THREE.SphereGeometry(0.17, 24, 16), twMat);
+      ball.position.y = -len; grp.add(ball);
+      var cap = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.05, 0.05, 10), cordMat);
+      cap.position.y = -len + 0.17; grp.add(cap);
+      scene.add(grp);
+      sways.push({ g: grp, ph: n * 1.3 });
+      tewakPos.push(new THREE.Vector3(grp.position.x, hy, grp.position.z));
+      if (n % 3 === 0) {
+        var tl = new THREE.PointLight(0xffa860, 0.5, 5, 2);
+        tl.position.set(0, -len, 0); grp.add(tl);
+      }
+    }
+
+    /* ---------- 용어 카드 월 ---------- */
+    var words = ['불턱', '숨비소리', '물숨', '테왁', '망사리'];
+    var cardGeo = new THREE.PlaneGeometry(0.95, 1.25);
+    words.forEach(function (wd, ci) {
+      var tex = cardTexture(wd);
+      var cm = new THREE.Mesh(cardGeo, new THREE.MeshStandardMaterial({
+        map: tex, emissiveMap: tex, emissive: 0xffffff, emissiveIntensity: 0.4, roughness: 0.9
+      }));
+      cm.position.set(-3.6 + ci * 1.8, 1.6, -4.97);
+      scene.add(cm);
+    });
+    var titleMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(4.6, 0.9),
+      new THREE.MeshBasicMaterial({ map: titleTexture(), transparent: true })
+    );
+    titleMesh.position.set(0, 3.0, -4.98);
+    scene.add(titleMesh);
+    var cardLight = new THREE.PointLight(0xffd29a, 0.6, 7, 2);
+    cardLight.position.set(0, 2.6, -3.6);
+    scene.add(cardLight);
+
+    /* ---------- 스케일 인물 ---------- */
+    var human = new THREE.Group();
+    var hm = new THREE.MeshStandardMaterial({ color: 0x9a948a, roughness: 0.9 });
+    var body = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 1.2, 14), hm); body.position.y = 0.6;
+    var head = new THREE.Mesh(new THREE.SphereGeometry(0.13, 16, 12), hm); head.position.y = 1.52;
+    body.castShadow = head.castShadow = true;
+    human.add(body, head);
+    human.position.set(2.7, 0, 3.4);
+    scene.add(human);
+
+    /* ---------- 기본 조명 ---------- */
+    var amb = new THREE.AmbientLight(0xffffff, 0.18); scene.add(amb);
+    var hemi = new THREE.HemisphereLight(0xaecbd1, 0x2a1d14, 0.25); scene.add(hemi);
+    var sun = new THREE.DirectionalLight(0xfff0dc, 0);
+    sun.position.set(5, 9, 7);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(1024, 1024);
+    sun.shadow.camera.left = -9; sun.shadow.camera.right = 9;
+    sun.shadow.camera.top = 9; sun.shadow.camera.bottom = -9;
+    sun.shadow.camera.near = 1; sun.shadow.camera.far = 30;
+    scene.add(sun);
+
+    var MODES = {
+      night: { amb: 0.18, hemi: 0.25, sun: 0.0, fire: 2.6, tw: 0.9, bg: new THREE.Color(0x0b0c0d), fog: 0.03 },
+      day: { amb: 0.55, hemi: 0.8, sun: 1.2, fire: 1.0, tw: 0.35, bg: new THREE.Color(0x8fa5aa), fog: 0.012 }
+    };
+    var cur = {
+      amb: MODES.night.amb, hemi: MODES.night.hemi, sun: MODES.night.sun, fire: MODES.night.fire,
+      tw: MODES.night.tw, bg: MODES.night.bg.clone(), fog: MODES.night.fog
+    };
+    var mode = 'night';
+
+    /* ---------- 설명 라벨 ---------- */
+    var labelRoot = document.getElementById('labels');
+    var spots = [
+      { n: 1, t: '불턱 돌담', v: new THREE.Vector3(0, 1.35, -3.1) },
+      { n: 2, t: '화로', v: new THREE.Vector3(0, 1.0, 0) },
+      { n: 3, t: '원목 벤치', v: new THREE.Vector3(-1.65, 0.6, -1.38) },
+      { n: 4, t: '용어 카드 월', v: new THREE.Vector3(0, 2.45, -4.9) },
+      { n: 5, t: '테왁 모티프 조명', v: tewakPos[2].clone().add(new THREE.Vector3(0, 0.3, 0)) },
+      { n: 6, t: '입구 · 물숨에서', v: new THREE.Vector3(-6.8, 2.95, 0) },
+      { n: 7, t: '출구', v: new THREE.Vector3(6.8, 2.95, 0) }
+    ];
+    spots.forEach(function (s) {
+      var el = document.createElement('div');
+      el.className = 'lab';
+      var b = document.createElement('b'); b.textContent = s.n;
+      var sp = document.createElement('span'); sp.textContent = s.t;
+      el.appendChild(b); el.appendChild(sp);
+      labelRoot.appendChild(el);
+      s.el = el;
+    });
+    var labelsOn = true;
+    var tmp = new THREE.Vector3();
+    function updateLabels() {
+      var w = window.innerWidth, h = window.innerHeight;
+      spots.forEach(function (s) {
+        if (!labelsOn) { s.el.style.display = 'none'; return; }
+        tmp.copy(s.v).project(camera);
+        if (tmp.z > 1 || tmp.z < -1) { s.el.style.display = 'none'; return; }
+        s.el.style.display = 'flex';
+        var x = (tmp.x * 0.5 + 0.5) * w, y = (-tmp.y * 0.5 + 0.5) * h;
+        s.el.style.transform = 'translate(' + (x - 12) + 'px,' + (y - 14) + 'px)';
+      });
+    }
+
+    /* ---------- 시점 이동 ---------- */
+    var VIEWS = {
+      aerial: { pos: new THREE.Vector3(0, 9.2, 10.5), tgt: new THREE.Vector3(0, 0.8, 0) },
+      eye: { pos: new THREE.Vector3(0.6, 1.6, 5.0), tgt: new THREE.Vector3(0, 1.2, -1) },
+      entry: { pos: new THREE.Vector3(-6.0, 1.6, 1.4), tgt: new THREE.Vector3(2, 1.1, -1) }
+    };
+    var tween = null;
+    function goView(name) {
+      tween = {
+        t: 0,
+        p0: camera.position.clone(), t0: controls.target.clone(),
+        p1: VIEWS[name].pos, t1: VIEWS[name].tgt
+      };
+    }
+    function ease(x) { return x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+
+    /* ---------- UI ---------- */
+    function setActive(container, attr, val) {
+      Array.prototype.forEach.call(container.querySelectorAll('button'), function (b) {
+        b.classList.toggle('on', b.getAttribute(attr) === val);
+      });
+    }
+    var viewsEl = document.getElementById('views');
+    viewsEl.addEventListener('click', function (e) {
+      var v = e.target.getAttribute('data-view'); if (!v) return;
+      setActive(viewsEl, 'data-view', v); goView(v);
+    });
+    var lightsEl = document.getElementById('lights');
+    lightsEl.addEventListener('click', function (e) {
+      var v = e.target.getAttribute('data-light'); if (!v) return;
+      mode = v; setActive(lightsEl, 'data-light', v);
+    });
+    function toggle(id, fn) {
+      var b = document.getElementById(id);
+      b.addEventListener('click', function () {
+        var on = !b.classList.contains('on');
+        b.classList.toggle('on', on); fn(on);
+      });
+    }
+    toggle('tLabels', function (on) { labelsOn = on; });
+    toggle('tCeil', function (on) { ceiling.visible = on; });
+    toggle('tHuman', function (on) { human.visible = on; });
+
+    window.addEventListener('resize', function () {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+    controls.addEventListener('start', function () { tween = null; });
+
+    /* ---------- 애니메이션 ---------- */
+    var clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      var dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+
+      if (tween) {
+        tween.t = Math.min(1, tween.t + dt / 1.2);
+        var e = ease(tween.t);
+        camera.position.lerpVectors(tween.p0, tween.p1, e);
+        controls.target.lerpVectors(tween.t0, tween.t1, e);
+        if (tween.t >= 1) tween = null;
+      }
+      controls.update();
+
+      var M = MODES[mode], k = 1 - Math.pow(0.001, dt);
+      cur.amb += (M.amb - cur.amb) * k; cur.hemi += (M.hemi - cur.hemi) * k;
+      cur.sun += (M.sun - cur.sun) * k; cur.fire += (M.fire - cur.fire) * k;
+      cur.tw += (M.tw - cur.tw) * k; cur.fog += (M.fog - cur.fog) * k;
+      cur.bg.lerp(M.bg, k);
+      amb.intensity = cur.amb; hemi.intensity = cur.hemi; sun.intensity = cur.sun;
+      twMat.emissiveIntensity = cur.tw;
+      scene.background.copy(cur.bg); scene.fog.color.copy(cur.bg); scene.fog.density = cur.fog;
+
+      var fl = 0.92 + 0.08 * Math.sin(t * 13) + 0.05 * Math.sin(t * 23.7);
+      fireLight.intensity = cur.fire * fl;
+      flames.forEach(function (c) {
+        var i = c.userData.idx;
+        c.scale.y = 1 + 0.22 * Math.sin(t * 9 + i * 1.7);
+        c.scale.x = c.scale.z = 1 + 0.08 * Math.sin(t * 11 + i);
+        c.position.y = 0.14 + c.userData.base * c.scale.y / 2;
+      });
+      for (var s = 0; s < SN; s++) {
+        spPos[s * 3 + 1] += spVel[s] * dt;
+        spPos[s * 3] += Math.sin(t * 2 + s) * 0.0025;
+        spPos[s * 3 + 2] += Math.cos(t * 1.7 + s) * 0.0025;
+        if (spPos[s * 3 + 1] > 3.0) {
+          spPos[s * 3] = (rnd() - 0.5) * 0.4; spPos[s * 3 + 1] = 0.25; spPos[s * 3 + 2] = (rnd() - 0.5) * 0.4;
+        }
+      }
+      spGeo.attributes.position.needsUpdate = true;
+      sways.forEach(function (o) {
+        o.g.rotation.z = Math.sin(t * 0.7 + o.ph) * 0.025;
+        o.g.rotation.x = Math.cos(t * 0.6 + o.ph) * 0.02;
+      });
+
+      renderer.render(scene, camera);
+      updateLabels();
+    }
+    animate();
+  }
+
+  var started = false;
+  function go() {
+    if (started) return; started = true;
+    try { build(); } catch (e) { fail('오류: ' + (e && e.message ? e.message : e)); }
+  }
+  try {
+    if (document.fonts && document.fonts.load) {
+      Promise.all([
+        document.fonts.load('700 76px "Noto Sans KR"'),
+        document.fonts.load('500 22px "Noto Sans KR"')
+      ]).then(go, go);
+      setTimeout(go, 2500);
+    } else { go(); }
+  } catch (e) { go(); }
+}
+
+/* three.js를 여러 주소에서 차례로 시도해서 불러옵니다 */
+(function () {
+  var SRC = [
+    'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',
+    'https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',
+    'https://unpkg.com/three@0.128.0/build/three.min.js'
+  ];
+  function showErr(msg) {
+    var el = document.getElementById('err');
+    el.innerHTML = '3D 화면을 불러오지 못했습니다.<br><small style="color:#b9b2a5">' + msg + '</small>';
+    el.style.display = 'flex';
+  }
+  function next(i) {
+    if (window.THREE) { nalsumMain(); return; }
+    if (i >= SRC.length) { showErr('3D 라이브러리(three.js)를 받아오지 못했습니다. 인터넷 연결이나 광고·콘텐츠 차단 확장 프로그램을 확인해 주세요.'); return; }
+    var s = document.createElement('script');
+    s.src = SRC[i];
+    s.onload = function () { if (window.THREE) nalsumMain(); else next(i + 1); };
+    s.onerror = function () { next(i + 1); };
+    document.head.appendChild(s);
+  }
+  next(0);
+})();
+</script>
+</body>
+</html>
