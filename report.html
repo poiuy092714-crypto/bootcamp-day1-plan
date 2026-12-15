@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>해녀 문화 인식 설문 리포트</title>
+<style>
+  :root{
+    --paper:#f4efe6; --card:#fbf8f2; --ink:#1d2224; --sub:#5d6568; --line:#ddd5c6;
+    --teal:#1b464e; --teal2:#2fa8b4; --orange:#e9732a; --wood:#8b5e3c; --cream:#e8dfcf;
+    --c1:#1b464e; --c2:#2fa8b4; --c3:#e9732a; --c4:#8b5e3c; --c5:#9bc5c9; --c6:#d9a77c; --c7:#6b7a80;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans KR','Malgun Gothic',system-ui,sans-serif;line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  header.hero{background:var(--teal);color:#fff;padding:56px 0 48px;margin-bottom:32px}
+  .eyebrow{font-size:13px;letter-spacing:.14em;color:#9bd5db;font-weight:700}
+  h1{font-family:'Noto Serif KR',Georgia,serif;font-size:clamp(28px,5.5vw,44px);line-height:1.25;margin:10px 0 6px}
+  .hero p{margin:0;color:#cfe3e5}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:28px}
+  .kpi{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px 16px}
+  .kpi b{display:block;font-size:clamp(24px,4vw,32px);line-height:1.2;color:#fff}
+  .kpi span{font-size:13px;color:#b8d3d6}
+  section.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 24px 20px;margin-bottom:20px}
+  .qno{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;color:#fff;background:var(--orange);border-radius:999px;padding:2px 10px}
+  .qtag{font-size:12px;color:var(--sub);margin-left:8px}
+  h2{font-family:'Noto Serif KR',Georgia,serif;font-size:clamp(18px,3vw,22px);line-height:1.45;margin:10px 0 18px}
+  .chart{margin:4px 0 16px}
+  .insight{background:#eef5f5;border-left:4px solid var(--teal2);border-radius:0 10px 10px 0;padding:12px 16px;font-size:15px;color:#24383c;margin:0}
+  .insight strong{color:var(--teal)}
+  .insight .lab{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--teal2);margin-bottom:2px}
+  /* 가로 막대 */
+  .hbar{display:grid;grid-template-columns:minmax(120px,34%) 1fr 74px;align-items:center;gap:6px 12px;margin:7px 0}
+  .hbar .lb{font-size:14px;line-height:1.35}
+  .hbar .track{height:20px;background:#ece4d4;border-radius:6px;overflow:hidden}
+  .hbar .fill{height:100%;border-radius:6px;background:var(--c2);width:0;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+  .hbar .fill.top{background:var(--teal)}
+  .hbar .val{font-size:14px;text-align:right;font-variant-numeric:tabular-nums;color:var(--sub)}
+  .hbar .val b{color:var(--ink)}
+  /* 세로 막대 */
+  .cols{display:flex;align-items:flex-end;gap:14px;height:230px;padding:8px 4px 0;border-bottom:2px solid var(--line)}
+  .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;min-width:0}
+  .col .bar{width:100%;max-width:84px;background:var(--c2);border-radius:8px 8px 0 0;height:0;transition:height .8s cubic-bezier(.2,.7,.2,1)}
+  .col .bar.top{background:var(--teal)}
+  .col .n{font-size:13px;margin-bottom:4px;font-variant-numeric:tabular-nums}
+  .col .n b{font-size:15px}
+  .collab{display:flex;gap:14px;padding:6px 4px 0}
+  .collab div{flex:1;text-align:center;font-size:13px;line-height:1.3;min-width:0}
+  /* 도넛 */
+  .donutbox{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+  .donut{width:200px;height:200px;flex:none}
+  .donut text{font-family:inherit}
+  .legend{flex:1;min-width:220px}
+  .legend div{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:14px;line-height:1.35}
+  .legend i{width:14px;height:14px;border-radius:4px;flex:none}
+  .legend span{flex:1}
+  .legend em{font-style:normal;color:var(--sub);font-variant-numeric:tabular-nums}
+  .legend em b{color:var(--ink)}
+  /* 주관식 */
+  .theme{border-top:1px dashed var(--line);padding:14px 0}
+  .theme:first-of-type{border-top:0;padding-top:4px}
+  .theme .hd{display:flex;align-items:center;gap:12px}
+  .theme .rk{width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px;flex:none}
+  .theme .nm{font-weight:700;flex:1}
+  .theme .ct{font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+  .theme .ct b{color:var(--ink);font-size:16px}
+  .theme .track{height:8px;background:#ece4d4;border-radius:4px;margin:8px 0 8px 40px;overflow:hidden}
+  .theme .fill{height:100%;background:var(--orange);border-radius:4px;width:0;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+  .theme ul{margin:0 0 0 40px;padding:0;list-style:none}
+  .theme li{font-size:14px;color:#3a4245;background:#f2ebdc;border-radius:8px;padding:5px 10px;margin:4px 0;width:fit-content;max-width:100%}
+  .theme li small{color:var(--sub)}
+  footer{padding:20px 0 56px;color:var(--sub);font-size:13px}
+  footer p{margin:4px 0}
+  @media (max-width:640px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .hbar{grid-template-columns:1fr 64px}
+    .hbar .lb{grid-column:1 / -1}
+    .hbar .track{grid-column:1}
+    section.q{padding:18px 16px}
+    .donutbox{justify-content:center}
+  }
+  @media (prefers-reduced-motion:reduce){ .fill,.bar{transition:none !important} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">SURVEY REPORT</div>
+    <h1>해녀 문화 인식 설문 리포트</h1>
+    <p>「숨 — 바당이 내어 준 시간」 기획을 위한 사전 설문 · <span id="period"></span></p>
+    <div class="kpis">
+      <div class="kpi"><b id="k-n">-</b><span>총 응답 수</span></div>
+      <div class="kpi"><b id="k-visit">-</b><span>전시 방문 의향(꼭 + 기회 되면)</span></div>
+      <div class="kpi"><b id="k-age">-</b><span>20·30대 비율</span></div>
+      <div class="kpi"><b id="k-keep">-</b><span>해녀 문화 계승 찬성</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap" id="report"></main>
+
+<footer class="wrap">
+  <p>※ 비율은 전체 응답자(50명) 기준이며, 소수점 이하는 반올림했습니다. 복수 선택 문항(Q4·Q8)은 합계가 100%를 넘을 수 있습니다.</p>
+  <p>※ 이 리포트의 응답 50건은 설문 시스템 점검용으로 자동 생성한 <b>테스트 데이터</b>입니다. 실제 조사 결과로 인용하지 마세요.</p>
+  <p>원본: docs/설문결과.xlsx (구글 폼 응답 시트)</p>
+</footer>
+
+<script>
+var DATA = {"period":"2026-12-15","header":["","Q1. 연령대를 선택해 주세요.","Q2. 거주지를 선택해 주세요.","Q3. 해녀 문화에 대해 얼마나 알고 계신가요?","Q4. 해녀에 대해 알게 된 경로를 모두 선택해 주세요. (복수 선택 가능)","Q5. \u0027해녀\u0027라고 하면 가장 먼저 떠오르는 이미지는 무엇인가요? (1개 선택)","Q6. 해녀 문화의 앞날에 대해 어떻게 생각하시나요? (1개 선택)","Q7. 해녀를 주제로 한 전시가 열린다면 방문하실 의향이 있나요?","Q8. 해녀 전시에서 가장 보고 싶은 내용은 무엇인가요? (최대 2개 선택)","Q9. 전시를 본다면 어떤 방식이 가장 끌리시나요? (1개 선택)","Q10. 해녀 문화를 알리는 전시에 바라는 점을 자유롭게 적어 주세요."],"rows":[["","50대 이상","수도권(서울·경기·인천)","꽤 자세히 안다","TV·영화·드라마·다큐멘터리","여성의 강인함","자연스럽게 사라져도 어쩔 수 없다","크게 관심 없다","보고 싶은 내용이 없다 (이 항목은 단독 선택)","오프라인과 웹을 모두 이용","글씨를 크게 써 주시고 앉아서 쉴 수 있는 자리가 있으면 좋겠습니다."],["","30대","그 외 국내 지역","대략적인 내용은 안다","학교 교육","여성의 강인함","지금의 모습 그대로 이어져야 한다","기회가 되면 가겠다","해녀들의 삶과 이야기, 해녀 도구(테왁, 물안경 등)","오프라인과 웹을 모두 이용","짧게 볼 수 있는 영상이 있었으면 해요."],["","20대","그 외 국내 지역","이름만 들어 봤다","제주 여행 중 직접 접함","제주의 상징","지금의 모습 그대로 이어져야 한다","꼭 가 보고 싶다","물질 과정, 해녀들의 삶과 이야기","방식은 상관없다","커플이 같이 즐길 수 있는 체험 프로그램이 있었으면 해요."],["","30대","그 외 국내 지역","대략적인 내용은 안다","TV·영화·드라마·다큐멘터리, 제주 여행 중 직접 접함","고된 노동","시대에 맞게 변하면서 이어져야 한다","꼭 가 보고 싶다","물질 과정, 해녀 도구(테왁, 물안경 등)","공간을 직접 걷는 오프라인 팝업","유모차 이동이 편한 공간이면 좋겠습니다."],["","30대","그 외 국내 지역","이름만 들어 봤다","학교 교육","제주의 상징","시대에 맞게 변하면서 이어져야 한다","기회가 되면 가겠다","해녀들의 삶과 이야기, 제주어 용어","스크롤로 보는 웹 전시","인스타에 올릴 만한 공간이면 좋겠어요."],["","20대","그 외 국내 지역","이름만 들어 봤다","제주 여행 중 직접 접함","마을 공동체","지금의 모습 그대로 이어져야 한다","기회가 되면 가겠다","해녀들의 삶과 이야기, 제주어 용어","오프라인과 웹을 모두 이용","해녀분들의 인터뷰를 오래 들어 보고 싶어요."],["","30대","그 외 국내 지역","이름만 들어 봤다","학교 교육, SNS·유튜브, 제주 여행 중 직접 접함","고된 노동","자연스럽게 사라져도 어쩔 수 없다","크게 관심 없다","보고 싶은 내용이 없다 (이 항목은 단독 선택)","스크롤로 보는 웹 전시",""],["","20대","수도권(서울·경기·인천)","이름만 들어 봤다","TV·영화·드라마·다큐멘터리","사라져 가는 전통","지금의 모습 그대로 이어져야 한다","기회가 되면 가겠다","해녀 도구(테왁, 물안경 등), 해녀 수 감소와 보존 현황","스크롤로 보는 웹 전시","웹으로도 볼 수 있으면 여행 후에도 다시 볼 수 있어서 좋겠어요."],["","20대","수도권(서울·경기·인천)","이름만 들어 봤다","SNS·유튜브, 제주 여행 중 직접 접함","여성의 강인함","시대에 맞게 변하면서 이어져야 한다","꼭 가 보고 싶다","해녀들의 삶과 이야기, 제주어 용어","오프라인과 웹을 모두 이용",""],["","20대","수도권(서울·경기·인천)","대략적인 내용은 안다","제주 여행 중 직접 접함","바다에서 물질하는 모습","시대에 맞게 변하면서 이어져야 한다","기회가 되면 가겠다","불턱 같은 공동체 공간","스크롤로 보는 웹 전시",""],["","30대","수도권(서울·경기·인천)","대략적인 내용은 안다","TV·영화·드라마·다큐멘터리","바다에서 물질하는 모습","시대에 맞게 변하면서 이어져야 한다","꼭 가 보고 싶다","해녀들의 삶과 이야기, 불턱 같은 공동체 공간","오프라인과 웹을 모두 이용",""],["","40대","수도권(서울·경기·인천)","이름만 들어 봤다","제주 여행 중 직접 접함, 가족·지인","고된 노동","지금의 모습 그대로 이어져야 한다","꼭 가 보고 싶다","해녀 도구(테왁, 물안경 등)","공간을 직접 걷는 오프라인 팝업","아이들이 직접 만져 보고 체험할 수 있는 코너가 있으면 좋겠어요."],["","50대 이상","그 외 국내 지역","대략적인 내용은 안다","학교 교육, TV·영화·드라마·다큐멘터리, 제주 여행 중 직접 접함","여성의 강인함","시대에 맞게 변하면서 이어져야 한다","가지 않겠다","해녀 도구(테왁, 물안경 등)","오프라인과 웹을 모두 이용","옛날 사진과 도구를 실제로 볼 수 있으면 의미가 클 것 같습니다."],["","20대","그 외 국내 지역","이름만 들어 봤다","SNS·유튜브, 제주 여행 중 직접 접함","제주의 상징","시대에 맞게 변하면서 이어져야 한다","꼭 가 보고 싶다","물질 과정, 해녀들의 삶과 이야기","공간을 직접 걷는 오프라인 팝업",""],["","30대","수도권(서울·경기·인천)","전혀 모른다","접한 적 없다 (이 항목은 단독 선택)","바다에서 물질하는 모습","시대에 맞게 변하면서 이어져야 한다","꼭 가 보고 싶다","물질 과정, 해녀 도구(테왁, 물안경 등)","오프라인과 웹을 모두 이용","사진 찍기 좋은 포토존이나 체험 공간이 있으면 좋겠어요."],["","30대","수도권(서울·경기·인천)","이름만 들어 봤다","SNS·유튜브, 제주 여행 중 직접 접함","사라져 가는 전통","자연스럽게 사라져도 어쩔 수 없다","꼭 가 보고 싶다","제주어 용어","방식은 상관없다","해녀분들의 인터뷰를 오래 들어 보고 싶어요."],["","30대","수도권(서울·경기·인천)","대략적인 내용은 안다","TV·영화·드라마·다큐멘터리","마을 공동체","지금의 모습 그대로 이어져야 한다","크게 관심 없다","해녀 수 감소와 보존 현황","방식은 상관없다","아이들이 직접 만져 보고 체험할 수 있는 코너가 있으면 좋겠어요."],["","50대 이상","제주도","꽤 자세히 안다","가족·지인","마을 공동체","시대에 맞게 변하면서 이어져야 한다","꼭 가 보고 싶다","불턱 같은 공동체 공간","공간을 직접 걷는 오프라인 팝업","관광객 눈높이에 맞추되 실제 해녀분들의 삶이 왜곡되지 않게 해 주세요."],["","30대","해외","전혀 모른다","접한 적 없다 (이 항목은 단독 선택)","바다에서 물질하는 모습","잘 모르겠다","기회가 되면 가겠다","물질 과정","오프라인과 웹을 모두 이용",""],["","10대","그 외 국내 지역","전혀 모른다","접한 적 없다 (이 항목은 단독 선택)","사라져 가는 전통","지금의 모습 그대로 이어져야 한다","꼭 가 보고 싶다","해녀들의 삶과 이야기","공간을 직접 걷는 오프라인 팝업",""],["","40대","그 외 국내 지역","대략적인 내용은 안다","학교 교육, 제주 여행 중 직접 접함","마을 공동체","시대에 맞게 변하면서 이어져야 한다","기회가 되면 가겠다","해녀 도구(테왁, 물안경 등), 제주어 용어","오프라인과 웹을 모두 이용","해녀의 삶을 아이에게 가르쳐 줄 수 있는 전시를 기대합니다."],["","40대","그 외 국내 지역","대략적인 내용은 안다","TV·영화·드라마·다큐멘터리","제주의 상징","지금의 모습 그대로 이어져야 한다","기회가 되면 가겠다","제주어 용어","방식은 상관없다","자료가 깊이 있고 정확하면 좋겠습니다."],["","30대","해외","전혀 모른다","TV·영화·드라마·다큐멘터리","바다에서 물질하는 모습","시대에 맞게 변하면서 이어져야 한다","기회가 되면 가겠다","해녀들의 삶과 이야기, 해녀 도구(테왁, 물안경 등)","영상·다큐멘터리 상영","Please add English and Chinese explanations."],["","30대","수도권(서울·경기·인천)","대략적인 내용은 안다","SNS·유튜브","제주의 상징","시대에 맞게 변하면서 이어져야 한다","꼭 가 보고 싶다","물질 과정","공간을 직접 걷는 오프라인 팝업","해녀의 삶을 아이에게 가르쳐 줄 수 있는 전시를 기대합니다."],["","30대","해외","이름만 들어 봤다","SNS·유튜브","딱히 떠오르는 것이 없다","자연스럽게 사라져도 어쩔 수 없다","기회가 되면 가겠다","물질 과정, 불턱 같은 공동체 공간","스크롤로 보는 웹 전시","Interactive displays would be nice for visitors who do not read Korean."],["","30대","수도권(서울·경기·인천)","이름만 들어 봤다","SNS·유튜브","여성의 강인함","잘 모르겠다","크게 관심 없다","불턱 같은 공동체 공간, 해녀 수 감소와 보존 현황","영상·다큐멘터리 상영",""],["","30대","그 외 국내 지역","전혀 모른다","접한 적 없다 (이 항목은 단독 선택)","사라져 가는 전통","시대에 맞게 변하면서 이어져야 한다","기회가 되면 가겠다","불턱 같은 공동체 공간","오프라인과 웹을 모두 이용","웹으로도 볼 수 있으면 여행 후에도 다시 볼 수 있어서 좋겠어요."],["","20대","수도권(서울·경기·인천)","이름만 들어 봤다","SNS·유튜브, 제주 여행 중 직접 접함","여성의 강인함","자연스럽게 사라져도 어쩔 수 없다","꼭 가 보고 싶다","제주어 용어, 불턱 같은 공동체 공간","스크롤로 보는 웹 전시",""],["","40대","수도권(서울·경기·인천)","대략적인 내용은 안다","TV·영화·드라마·다큐멘터리, 제주 여행 중 직접 접함","제주의 상징","잘 모르겠다","꼭 가 보고 싶다","해녀 도구(테왁, 물안경 등), 해녀 수 감소와 보존 현황","방식은 상관없다","아이들이 직접 만져 보고 체험할 수 있는 코너가 있으면 좋겠어요."],["","50대 이상","제주도","대략적인 내용은 안다","학교 교육, 가족·지인","고된 노동","시대에 맞게 변하면서 이어져야 한다","꼭 가 보고 싶다","해녀 도구(테왁, 물안경 등), 불턱 같은 공동체 공간","공간을 직접 걷는 오프라인 팝업","제주어로 된 표현을 소개해 주면 좋겠습니다."],["","40대","해외","전혀 모른다","SNS·유튜브, 제주 여행 중 직접 접함","사라져 가는 전통","시대에 맞게 변하면서 이어져야 한다","꼭 가 보고 싶다","물질 과정","방식은 상관없다",""],["","20대","그 외 국내 지역","이름만 들어 봤다","제주 여행 중 직접 접함","딱히 떠오르는 것이 없다","지금의 모습 그대로 이어져야 한다","꼭 가 보고 싶다","해녀 도구(테왁, 물안경 등), 해녀 수 감소와 보존 현황","공간을 직접 걷는 오프라인 팝업","커플이 같이 즐길 수 있는 체험 프로그램이 있었으면 해요."],["","20대","수도권(서울·경기·인천)","이름만 들어 봤다","SNS·유튜브, 제주 여행 중 직접 접함","바다에서 물질하는 모습","자연스럽게 사라져도 어쩔 수 없다","기회가 되면 가겠다","해녀들의 삶과 이야기, 제주어 용어","스크롤로 보는 웹 전시","해녀분들의 인터뷰를 오래 들어 보고 싶어요."],["","40대","그 외 국내 지역","이름만 들어 봤다","TV·영화·드라마·다큐멘터리, 제주 여행 중 직접 접함","여성의 강인함","시대에 맞게 변하면서 이어져야 한다","크게 관심 없다","보고 싶은 내용이 없다 (이 항목은 단독 선택)","스크롤로 보는 웹 전시","아이들이 직접 만져 보고 체험할 수 있는 코너가 있으면 좋겠어요."],["","20대","해외","이름만 들어 봤다","SNS·유튜브, 제주 여행 중 직접 접함, 가족·지인","딱히 떠오르는 것이 없다","지금의 모습 그대로 이어져야 한다","기회가 되면 가겠다","해녀들의 삶과 이야기, 제주어 용어","영상·다큐멘터리 상영","I want to see how the divers actually work. Videos with subtitles would help."],["","20대","수도권(서울·경기·인천)","이름만 들어 봤다","TV·영화·드라마·다큐멘터리, SNS·유튜브","사라져 가는 전통","시대에 맞게 변하면서 이어져야 한다","기회가 되면 가겠다","불턱 같은 공동체 공간, 해녀 수 감소와 보존 현황","오프라인과 웹을 모두 이용","너무 딱딱하지 않고 감성적으로 구성해 주세요."],["","50대 이상","수도권(서울·경기·인천)","이름만 들어 봤다","제주 여행 중 직접 접함","사라져 가는 전통","지금의 모습 그대로 이어져야 한다","가지 않겠다","해녀들의 삶과 이야기","스크롤로 보는 웹 전시","글씨를 크게 써 주시고 앉아서 쉴 수 있는 자리가 있으면 좋겠습니다."],["","40대","제주도","대략적인 내용은 안다","학교 교육","여성의 강인함","지금의 모습 그대로 이어져야 한다","기회가 되면 가겠다","해녀들의 삶과 이야기, 해녀 수 감소와 보존 현황","영상·다큐멘터리 상영","해녀분들이 직접 참여하는 프로그램이 있었으면 합니다."],["","20대","해외","전혀 모른다","SNS·유튜브","제주의 상징","지금의 모습 그대로 이어져야 한다","꼭 가 보고 싶다","제주어 용어","오프라인과 웹을 모두 이용","I want to see how the divers actually work. Videos with subtitles would help."],["","20대","해외","이름만 들어 봤다","TV·영화·드라마·다큐멘터리, SNS·유튜브","제주의 상징","지금의 모습 그대로 이어져야 한다","기회가 되면 가겠다","물질 과정","영상·다큐멘터리 상영","It would be great to have audio guides in English."],["","40대","그 외 국내 지역","이름만 들어 봤다","TV·영화·드라마·다큐멘터리, 제주 여행 중 직접 접함","마을 공동체","자연스럽게 사라져도 어쩔 수 없다","꼭 가 보고 싶다","해녀들의 삶과 이야기, 해녀 수 감소와 보존 현황","영상·다큐멘터리 상영","옛날 사진과 도구를 실제로 볼 수 있으면 의미가 클 것 같습니다."],["","20대","해외","전혀 모른다","SNS·유튜브, 제주 여행 중 직접 접함","고된 노동","시대에 맞게 변하면서 이어져야 한다","기회가 되면 가겠다","물질 과정, 해녀들의 삶과 이야기","오프라인과 웹을 모두 이용",""],["","30대","수도권(서울·경기·인천)","이름만 들어 봤다","학교 교육, 제주 여행 중 직접 접함","고된 노동","지금의 모습 그대로 이어져야 한다","기회가 되면 가겠다","해녀들의 삶과 이야기","오프라인과 웹을 모두 이용","자료가 깊이 있고 정확하면 좋겠습니다."],["","30대","수도권(서울·경기·인천)","대략적인 내용은 안다","TV·영화·드라마·다큐멘터리, SNS·유튜브","사라져 가는 전통","시대에 맞게 변하면서 이어져야 한다","기회가 되면 가겠다","물질 과정","방식은 상관없다","아이와 함께 보기 쉽게 쉬운 설명을 넣어 주세요."],["","40대","수도권(서울·경기·인천)","대략적인 내용은 안다","TV·영화·드라마·다큐멘터리, 제주 여행 중 직접 접함","제주의 상징","자연스럽게 사라져도 어쩔 수 없다","기회가 되면 가겠다","해녀 도구(테왁, 물안경 등)","방식은 상관없다","해녀 문화가 사라지지 않도록 꼭 기록으로 남겼으면 합니다."],["","20대","해외","이름만 들어 봤다","제주 여행 중 직접 접함","여성의 강인함","시대에 맞게 변하면서 이어져야 한다","기회가 되면 가겠다","물질 과정","스크롤로 보는 웹 전시","外国游客也能看懂的说明会更好。"],["","20대","수도권(서울·경기·인천)","대략적인 내용은 안다","가족·지인","여성의 강인함","잘 모르겠다","기회가 되면 가겠다","물질 과정, 해녀들의 삶과 이야기","오프라인과 웹을 모두 이용",""],["","30대","수도권(서울·경기·인천)","대략적인 내용은 안다","TV·영화·드라마·다큐멘터리","제주의 상징","시대에 맞게 변하면서 이어져야 한다","꼭 가 보고 싶다","해녀들의 삶과 이야기, 불턱 같은 공동체 공간","영상·다큐멘터리 상영","사진 찍기 좋은 포토존이나 체험 공간이 있으면 좋겠어요."],["","50대 이상","그 외 국내 지역","대략적인 내용은 안다","학교 교육","사라져 가는 전통","지금의 모습 그대로 이어져야 한다","기회가 되면 가겠다","제주어 용어, 불턱 같은 공동체 공간","영상·다큐멘터리 상영","해녀분들의 고생과 지혜를 존중하는 마음으로 만들어 주세요."],["","40대","그 외 국내 지역","이름만 들어 봤다","학교 교육, 제주 여행 중 직접 접함, 가족·지인","제주의 상징","시대에 맞게 변하면서 이어져야 한다","기회가 되면 가겠다","물질 과정, 해녀들의 삶과 이야기","영상·다큐멘터리 상영",""]]};
+var rows = DATA.rows, N = rows.length;
+
+function pct(n){ return Math.round(n / N * 100); }
+function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function el(html){ var t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; }
+
+/* 단일 선택: 보기 순서대로 [{label, n}] */
+function countSingle(col, opts){
+  return opts.map(function(o){ return { label:o, n: rows.filter(function(r){ return r[col] === o; }).length }; });
+}
+/* 복수 선택: 보기 이름이 쉼표를 포함할 수 있어 문자열 포함 여부로 센다 */
+function countMulti(col, opts){
+  return opts.map(function(o){ return { label:o, n: rows.filter(function(r){ return r[col].indexOf(o) >= 0; }).length }; });
+}
+function sorted(items){ return items.slice().sort(function(a,b){ return b.n - a.n; }); }
+function shortLabel(s){ return s.replace(/\s*\(이 항목은 단독 선택\)/, ' (단독 선택)'); }
+
+/* ---------- 차트 ---------- */
+function hbar(items){
+  var max = Math.max.apply(null, items.map(function(i){ return i.n; }));
+  var h = '<div class="chart" role="img" aria-label="가로 막대그래프">';
+  items.forEach(function(i){
+    h += '<div class="hbar"><div class="lb">' + esc(shortLabel(i.label)) + '</div>' +
+         '<div class="track"><div class="fill' + (i.n === max ? ' top' : '') + '" data-w="' + (i.n / N * 100) + '"></div></div>' +
+         '<div class="val"><b>' + pct(i.n) + '%</b> (' + i.n + ')</div></div>';
+  });
+  return h + '</div>';
+}
+function columns(items){
+  var max = Math.max.apply(null, items.map(function(i){ return i.n; }));
+  var h = '<div class="chart" role="img" aria-label="세로 막대그래프"><div class="cols">';
+  items.forEach(function(i){
+    h += '<div class="col"><div class="n"><b>' + pct(i.n) + '%</b> (' + i.n + ')</div>' +
+         '<div class="bar' + (i.n === max ? ' top' : '') + '" data-h="' + (max ? i.n / max * 100 : 0) + '"></div></div>';
+  });
+  h += '</div><div class="collab">';
+  items.forEach(function(i){ h += '<div>' + esc(i.label) + '</div>'; });
+  return h + '</div></div>';
+}
+var COLORS = ['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)','var(--c6)','var(--c7)'];
+function donut(items, center){
+  var R = 70, C = 2 * Math.PI * R, off = 0;
+  var svg = '<svg class="donut" viewBox="0 0 200 200" role="img" aria-label="원형 그래프"><g transform="rotate(-90 100 100)">' +
+            '<circle cx="100" cy="100" r="' + R + '" fill="none" stroke="#ece4d4" stroke-width="34"/>';
+  items.forEach(function(i, k){
+    var len = i.n / N * C;
+    svg += '<circle cx="100" cy="100" r="' + R + '" fill="none" stroke="' + COLORS[k % COLORS.length] +
+           '" stroke-width="34" stroke-dasharray="' + len + ' ' + (C - len) + '" stroke-dashoffset="' + (-off) + '"/>';
+    off += len;
+  });
+  svg += '</g>';
+  if (center) svg += '<text x="100" y="98" text-anchor="middle" font-size="30" font-weight="700" fill="#1d2224">' + esc(center[0]) + '</text>' +
+                     '<text x="100" y="120" text-anchor="middle" font-size="12" fill="#5d6568">' + esc(center[1]) + '</text>';
+  svg += '</svg>';
+  var lg = '<div class="legend">';
+  items.forEach(function(i, k){
+    lg += '<div><i style="background:' + COLORS[k % COLORS.length] + '"></i><span>' + esc(i.label) + '</span><em><b>' + pct(i.n) + '%</b> (' + i.n + ')</em></div>';
+  });
+  return '<div class="chart donutbox">' + svg + lg + '</div></div>';
+}
+
+function card(no, tag, title, chartHtml, insightHtml){
+  return el('<section class="q"><span class="qno">' + no + '</span><span class="qtag">' + tag + '</span>' +
+            '<h2>' + esc(title) + '</h2>' + chartHtml +
+            '<p class="insight"><span class="lab">분석</span>' + insightHtml + '</p></section>');
+}
+function qTitle(col){ return DATA.header[col].replace(/^Q\d+\.\s*/, ''); }
+
+/* ---------- 보기 목록 ---------- */
+var O = {
+  1: ['10대','20대','30대','40대','50대 이상'],
+  2: ['수도권(서울·경기·인천)','그 외 국내 지역','해외','제주도'],
+  3: ['전혀 모른다','이름만 들어 봤다','대략적인 내용은 안다','꽤 자세히 안다'],
+  4: ['학교 교육','TV·영화·드라마·다큐멘터리','SNS·유튜브','제주 여행 중 직접 접함','가족·지인','접한 적 없다 (이 항목은 단독 선택)'],
+  5: ['바다에서 물질하는 모습','고된 노동','제주의 상징','사라져 가는 전통','여성의 강인함','마을 공동체','딱히 떠오르는 것이 없다'],
+  6: ['지금의 모습 그대로 이어져야 한다','시대에 맞게 변하면서 이어져야 한다','자연스럽게 사라져도 어쩔 수 없다','잘 모르겠다'],
+  7: ['꼭 가 보고 싶다','기회가 되면 가겠다','크게 관심 없다','가지 않겠다'],
+  8: ['물질 과정','해녀들의 삶과 이야기','해녀 도구(테왁, 물안경 등)','제주어 용어','불턱 같은 공동체 공간','해녀 수 감소와 보존 현황','보고 싶은 내용이 없다 (이 항목은 단독 선택)'],
+  9: ['공간을 직접 걷는 오프라인 팝업','스크롤로 보는 웹 전시','오프라인과 웹을 모두 이용','영상·다큐멘터리 상영','방식은 상관없다']
+};
+
+var root = document.getElementById('report');
+function add(node){ root.appendChild(node); }
+
+/* Q1 연령대: 순서형 → 세로 막대 */
+add(card('Q1', '기본 정보 · 단일 선택', qTitle(1), columns(countSingle(1, O[1])),
+  '<strong>30대(34%)와 20대(32%)</strong>가 응답자의 3분의 2를 차지해 20·30대 중심의 의견입니다. 40대는 20%, 50대 이상은 12%이고 10대는 1명뿐이라, 이 연령층의 결과는 참고 수준으로 보는 것이 좋습니다.'));
+
+/* Q2 거주지: 구성비 → 도넛 */
+add(card('Q2', '기본 정보 · 단일 선택', qTitle(2), donut(countSingle(2, O[2])),
+  '<strong>수도권(42%)</strong>과 그 외 국내 지역(34%)을 합치면 76%로, 응답자 대부분이 제주 밖에서 온 방문객 입장입니다. 해외 거주자도 18%(9명) 있어 외국어 안내가 필요한지 살펴볼 만하며, 제주도 거주자는 3명(6%)뿐이라 현지 주민의 목소리는 거의 담기지 않았습니다.'));
+
+/* Q3 인지도: 순서형 → 세로 막대 */
+add(card('Q3', '해녀에 대한 인식 · 단일 선택', qTitle(3), columns(countSingle(3, O[3])),
+  '<strong>"이름만 들어 봤다"가 46%</strong>로 가장 많고, 전혀 모른다(16%)까지 더하면 <strong>62%가 해녀 문화의 구체적인 내용을 모릅니다.</strong> 꽤 자세히 안다는 응답은 2명(4%)에 불과해, 전시는 기본 개념부터 쉽게 풀어 주는 구성이 알맞습니다.'));
+
+/* Q4 알게 된 경로: 복수 → 가로 막대(정렬) */
+add(card('Q4', '해녀에 대한 인식 · 복수 선택', qTitle(4), hbar(sorted(countMulti(4, O[4]))),
+  '<strong>"제주 여행 중 직접 접함"이 50%</strong>로 1위여서, 해녀를 알게 되는 가장 큰 계기는 현장 경험입니다. TV·다큐와 SNS·유튜브는 각각 32%이고, 둘 중 하나라도 고른 응답자는 58%(29명)로 미디어 경로도 큽니다. 접한 적이 없다는 응답은 8%였습니다.'));
+
+/* Q5 이미지: 가로 막대(정렬) */
+add(card('Q5', '해녀에 대한 인식 · 단일 선택', qTitle(5), hbar(sorted(countSingle(5, O[5]))),
+  '<strong>제주의 상징(22%), 여성의 강인함(20%), 사라져 가는 전통(18%)</strong>이 상위 3개로 전체의 60%를 차지합니다. "고된 노동"(12%)처럼 힘든 이미지도 적지 않아, 전시에서 존경과 안타까움을 함께 다루는 균형이 필요해 보입니다.'));
+
+/* Q6 앞날: 도넛 */
+add(card('Q6', '해녀에 대한 인식 · 단일 선택', qTitle(6), donut(countSingle(6, O[6]), ['76%','이어져야 한다']),
+  '<strong>76%(38명)가 해녀 문화가 이어져야 한다</strong>고 답했고, 그중 "시대에 맞게 변하면서"(44%)가 "지금 모습 그대로"(32%)보다 많습니다. 사라져도 어쩔 수 없다는 의견은 16%였습니다. 전통을 지키되 새로운 방식으로 전하는 접근에 공감대가 있습니다.'));
+
+/* Q7 방문 의향: 도넛 */
+add(card('Q7', '전시에 대한 관심 · 단일 선택', qTitle(7), donut(countSingle(7, O[7]), ['86%','방문 의향']),
+  '<strong>"꼭 가 보고 싶다"(38%)와 "기회가 되면"(48%)을 합쳐 86%</strong>가 방문 의향을 보였고, 가지 않겠다는 응답은 2명(4%)뿐입니다. 해녀를 전혀 모른다고 답한 8명 중 4명도 "꼭 가 보고 싶다"를 골라, 잘 모르는 사람에게도 호기심을 끌 수 있는 주제입니다.'));
+
+/* Q8 보고 싶은 내용: 복수 → 가로 막대(정렬) */
+add(card('Q8', '전시에 대한 관심 · 최대 2개 선택', qTitle(8), hbar(sorted(countMulti(8, O[8]))),
+  '<strong>"해녀들의 삶과 이야기"(38%)</strong>가 가장 많이 꼽혔고, 물질 과정(28%)과 해녀 도구(24%)가 뒤를 잇습니다. 사람의 이야기와 눈으로 볼 수 있는 장면이 인기인 반면 "해녀 수 감소와 보존 현황"은 16%로 낮았습니다. 보고 싶은 내용이 없다는 응답은 3명(6%)이었습니다.'));
+
+/* Q9 선호 방식: 가로 막대(정렬) */
+add(card('Q9', '전시에 대한 관심 · 단일 선택', qTitle(9), hbar(sorted(countSingle(9, O[9]))),
+  '<strong>"오프라인과 웹을 모두 이용"(30%)</strong>이 1위이고, 웹이 들어간 선택(웹 전시 + 병행)은 50%, 오프라인이 들어간 선택(팝업 + 병행)은 46%로 비슷합니다. 20대는 16명 중 11명(69%)이 웹 전시나 병행을 골라, 오프라인 팝업과 웹 전시를 함께 운영하는 방식이 무난합니다.'));
+
+/* Q10 주관식: 주제별 묶음 */
+var THEMES = [
+  { name:'포토존·감성 공간',           re:/포토존|인스타|감성/ },
+  { name:'직접 해 보는 체험·참여 프로그램', re:/만져|체험 프로그램|직접 참여/ },
+  { name:'해녀의 목소리를 담은 영상·인터뷰', re:/인터뷰|영상|Videos/ },
+  { name:'깊이 있고 정확한 자료·기록, 존중하는 태도', re:/자료|옛날 사진|기록|존중|왜곡|제주어/ },
+  { name:'아이·가족 눈높이의 설명',    re:/아이/ },
+  { name:'큰 글씨·휴식 공간 등 이용 편의', re:/글씨|유모차|앉아/ },
+  { name:'외국어 안내·외국인 배려',     re:/English|Chinese|外国|Korean/ },
+  { name:'웹으로 다시 보는 기록',      re:/웹으로/ }
+];
+var answers = rows.map(function(r){ return r[10]; }).filter(function(s){ return s && s.trim(); });
+var groups = THEMES.map(function(t){ return { name:t.name, items:[] }; });
+var etc = { name:'기타', items:[] };
+answers.forEach(function(a){
+  for (var i = 0; i < THEMES.length; i++) { if (THEMES[i].re.test(a)) { groups[i].items.push(a); return; } }
+  etc.items.push(a);
+});
+if (etc.items.length) groups.push(etc);
+groups.sort(function(a, b){ return b.items.length - a.items.length; });
+
+function uniqueWithCount(list){
+  var m = {}, order = [];
+  list.forEach(function(s){ if (!(s in m)) { m[s] = 0; order.push(s); } m[s]++; });
+  return order.map(function(s){ return { text:s, n:m[s] }; }).sort(function(a, b){ return b.n - a.n; });
+}
+var tot = answers.length, topN = groups[0].items.length;
+var h10 = '<div class="chart">';
+groups.forEach(function(g, k){
+  var u = uniqueWithCount(g.items).slice(0, 3);
+  h10 += '<div class="theme"><div class="hd"><div class="rk">' + (k + 1) + '</div><div class="nm">' + esc(g.name) + '</div>' +
+         '<div class="ct"><b>' + g.items.length + '건</b> · ' + Math.round(g.items.length / tot * 100) + '%</div></div>' +
+         '<div class="track"><div class="fill" data-w="' + (g.items.length / topN * 100) + '"></div></div><ul>';
+  u.forEach(function(x){ h10 += '<li>“' + esc(x.text) + '”' + (x.n > 1 ? ' <small>× ' + x.n + '</small>' : '') + '</li>'; });
+  h10 += '</ul></div>';
+});
+h10 += '</div>';
+add(card('Q10', '자유 의견 · 주관식', qTitle(10), h10,
+  '50명 중 <strong>' + tot + '명(' + pct(tot) + '%)</strong>이 의견을 남겼고, 비슷한 내용끼리 묶으면 ' + groups.length + '가지 주제로 나뉩니다. ' +
+  '<strong>깊이 있는 자료와 존중하는 태도(' + groups[0].items.length + '건), 직접 해 보는 체험(' + groups[1].items.length + '건), 해녀의 목소리를 담은 영상·인터뷰(' + groups[2].items.length + '건)</strong>가 상위 3개입니다. ' +
+  '외국어 안내 요청 4건은 모두 해외 거주 응답자가 남겼습니다.'));
+
+/* ---------- 요약 숫자 ---------- */
+document.getElementById('k-n').textContent = N + '명';
+document.getElementById('k-visit').textContent = pct(rows.filter(function(r){ return r[7] === O[7][0] || r[7] === O[7][1]; }).length) + '%';
+document.getElementById('k-age').textContent = pct(rows.filter(function(r){ return r[1] === '20대' || r[1] === '30대'; }).length) + '%';
+document.getElementById('k-keep').textContent = pct(rows.filter(function(r){ return r[6] === O[6][0] || r[6] === O[6][1]; }).length) + '%';
+document.getElementById('period').textContent = DATA.period + ' 응답 기준';
+
+/* ---------- 막대 애니메이션 ---------- */
+requestAnimationFrame(function(){ setTimeout(function(){
+  document.querySelectorAll('.fill[data-w]').forEach(function(e){ e.style.width = e.getAttribute('data-w') + '%'; });
+  document.querySelectorAll('.bar[data-h]').forEach(function(e){ e.style.height = e.getAttribute('data-h') + '%'; });
+}, 50); });
+</script>
+</body>
+</html>
