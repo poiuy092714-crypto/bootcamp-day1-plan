@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>숨 — 바당이 내어 준 시간 | 해녀의 하루를 걷는 온라인 전시</title>
+<meta name="description" content="숨의 리듬을 따라 스크롤하며 해녀의 목소리를 듣고, 제주어 용어 카드를 모아 내 카드로 남기는 온라인 전시.">
+<style>
+  :root{--stone:#2A2C2D;--deep:#173A41;--sea:#3F6A71;--mist:#9DB0B1;--sand:#DCEAEA;--bg:#EEF4F4;--tewak:#BF6B3A;--warm:#5E8A91;--ink:#25343a;--mu:#5b7075;--line:#BFD1D3;--hh:64px}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:var(--hh)}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased;font-size:17px}
+  .serif,h1,h2,h3{font-family:"Noto Serif KR","Batang","Nanum Myeongjo",serif;font-weight:600}
+  a{color:inherit}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{width:min(1080px,100% - 48px);margin:0 auto}
+
+  /* 상단 메뉴 */
+  header{position:fixed;top:0;left:0;right:0;height:var(--hh);z-index:50;background:rgba(238,244,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  header .in{height:100%;display:flex;align-items:center;gap:20px;width:min(1180px,100% - 32px);margin:0 auto}
+  .logo{font-family:"Noto Serif KR","Batang",serif;font-size:26px;font-weight:700;color:var(--deep);text-decoration:none;letter-spacing:2px;white-space:nowrap}
+  .logo small{font-family:"Malgun Gothic",sans-serif;font-size:12px;font-weight:400;letter-spacing:1px;color:var(--mu);margin-left:10px}
+  nav{display:flex;gap:4px;margin-left:auto}
+  nav a{padding:8px 14px;text-decoration:none;font-size:15px;letter-spacing:1px;color:var(--mu);border-bottom:2px solid transparent;white-space:nowrap}
+  nav a:hover{color:var(--deep)} nav a.on{color:var(--deep);border-bottom-color:var(--tewak);font-weight:700}
+  .cnt{display:inline-block;min-width:20px;padding:0 6px;margin-left:6px;border-radius:10px;background:var(--tewak);color:#fff;font-size:12px;line-height:20px;text-align:center}
+  .langs{display:flex;gap:2px;font-size:14px}
+  .langs button{border:0;background:none;padding:6px 8px;color:var(--mu);border-bottom:1px solid transparent}
+  .langs button.on{color:var(--deep);border-bottom-color:var(--deep);font-weight:700}
+  .burger{display:none;margin-left:auto;border:1px solid var(--line);background:none;border-radius:4px;padding:8px 12px;font-size:15px;color:var(--deep)}
+  nav a{line-height:1.25;text-align:center;padding:8px 12px 6px}
+  nav a small{display:block;font-size:11px;letter-spacing:0;font-weight:400;color:var(--mu);margin-top:1px}
+  nav a.on small{color:var(--sea)}
+  @media(max-width:1180px){nav a{padding:8px 8px 6px;font-size:14px}}
+  /* 첫 화면 */
+  .hero-art{position:absolute;right:max(14px,5vw);top:150px;width:min(300px,36vw);z-index:0;pointer-events:none}
+  .hero-h{font-size:clamp(64px,13vw,150px)!important}
+  .hero-what{font-size:clamp(22px,3.6vw,38px);line-height:1.35;margin:4px 0 6px;color:var(--deep);max-width:760px}
+  .hero-s{font-size:clamp(16px,2.2vw,22px)!important;margin:0 0 14px!important;color:var(--mu)!important}
+  .hero-s small{display:block;font-size:13px;color:var(--mu);font-family:"Malgun Gothic",sans-serif;margin-top:2px}
+  .hero-l{margin-bottom:18px!important}
+  .hero-note{margin-top:12px!important}
+  .steps{margin-top:22px!important}
+  /* 코스 */
+  .course.sel{border-color:var(--deep);box-shadow:0 0 0 1px var(--deep)}
+  .cnote{margin:-14px 0 22px;font-size:15px;color:var(--sea)} .cnote:empty{display:none}
+  #dive .cnote{color:#b6c8c9} #exhale .cnote{color:#E3F0F0}
+  html[data-course="short"] .hold,html[data-course="mid"] .hold{display:none}
+  /* 오늘 가기 */
+  #today{background:var(--bg)}
+  .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .tcard{background:#F8FBFB;border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:10px}
+  .tcard h3{margin:0;font-size:22px;color:var(--deep)} .tcard p{margin:0}
+  .tcard.off{background:transparent;border-style:dashed}
+  .info{margin:6px 0 10px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:15px} .info dt{color:var(--mu)} .info dd{margin:0}
+  .tcard .btn{align-self:flex-start;margin-top:auto}
+  .plan{margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+  .plan-t{margin:0 0 12px;color:var(--deep);font-size:19px}
+  .slot{display:flex;align-items:center;gap:14px;margin-bottom:10px;flex-wrap:wrap} .slot b{min-width:44px;color:var(--mu);font-weight:600}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:#F8FBFB;padding:8px 16px;border-radius:999px;font-size:15px;color:var(--deep)}
+  .chip.sel{background:var(--deep);color:#F4FAFA;border-color:var(--deep)} .chip[disabled]{color:var(--mist);border-style:dashed;cursor:default}
+  .plan-sum{margin:12px 0 0;font-family:"Noto Serif KR",serif;color:var(--sea)}
+  @media(max-width:900px){
+    nav a{text-align:left;padding:13px 4px}
+    nav a small{display:inline;margin-left:10px;font-size:13px}
+    .tgrid{grid-template-columns:1fr}
+    .hero-art{top:138px;width:36vw}
+    .steps{display:grid!important;grid-template-columns:repeat(3,1fr);gap:10px!important}
+    .steps div{min-width:0!important} .steps b{font-size:16px!important} .steps small{font-size:12.5px!important}
+  }
+  #bar{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--tewak)}
+
+  /* 공통 */
+  section{position:relative;padding:110px 0 100px;scroll-margin-top:0}
+  .tag{font-size:13px;letter-spacing:4px;color:var(--mu);margin:0 0 14px}
+  h2{font-size:clamp(28px,4.2vw,44px);line-height:1.3;margin:0 0 12px;color:var(--deep);letter-spacing:.5px}
+  .air{font-family:"Noto Serif KR","Batang",serif;font-size:clamp(18px,2.2vw,22px);color:var(--sea);margin:0 0 30px}
+  .btn{padding:14px 28px;border-radius:3px;font-size:16px;letter-spacing:1px;transition:background .25s,color .25s,border-color .25s;text-decoration:none;display:inline-block;line-height:1.4;text-align:center}
+  .b1{background:var(--deep);color:#F4FAFA;border:1px solid var(--deep)} .b1:hover{background:var(--sea);border-color:var(--sea)}
+  .b2{background:transparent;color:var(--deep);border:1px solid var(--deep)} .b2:hover{background:var(--deep);color:#F4FAFA}
+  .b3{background:transparent;color:var(--tewak);border:1px solid var(--tewak)} .b3:hover{background:var(--tewak);color:#fff}
+  .b3[disabled]{color:var(--mist);border-color:var(--mist);cursor:default;background:none}
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+
+  /* 시작 */
+  #start{min-height:100vh;display:flex;align-items:center;padding-top:calc(var(--hh) + 40px);background:linear-gradient(180deg,#F1F7F7 0%,#DCEAEA 100%);overflow:hidden}
+  #start .wrap{position:relative;z-index:1}
+  .waves{position:absolute;left:0;right:0;bottom:0;height:34%;opacity:.55;z-index:0}
+  .hero-tag{display:inline-block;border:1px solid var(--sea);color:var(--sea);border-radius:999px;padding:4px 16px;font-size:14px;letter-spacing:1px;margin-bottom:22px}
+  .hero-h{font-size:clamp(76px,16vw,170px);line-height:1;margin:0;color:var(--deep);letter-spacing:6px}
+  .hero-s{font-size:clamp(22px,3.4vw,36px);margin:10px 0 18px;color:var(--stone)}
+  .hero-l{max-width:640px;font-size:clamp(16px,1.9vw,19px);margin:0 0 22px}
+  .hero-air{color:var(--sea);font-family:"Noto Serif KR",serif;font-size:19px;margin:0 0 26px}
+  .steps{display:flex;gap:14px;flex-wrap:wrap;margin:34px 0 0}
+  .steps div{border-top:2px solid var(--deep);padding-top:8px;min-width:140px}
+  .steps b{display:block;font-family:"Noto Serif KR",serif;color:var(--deep);font-size:18px} .steps small{color:var(--mu);font-size:13.5px}
+  .hero-note{font-size:14px;color:var(--mu);margin:16px 0 0}
+
+  /* 걷기 */
+  #walk{background:var(--sand)}
+  .courses{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+  .course{background:#F8FBFB;border:1px solid var(--line);padding:26px 24px 22px;text-align:left;transition:transform .3s,box-shadow .3s;display:block;color:inherit;text-decoration:none}
+  .course:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(23,58,65,.12)}
+  .course b{font-family:"Noto Serif KR",serif;font-size:34px;color:var(--deep);display:block;line-height:1.2}
+  .course span{color:var(--mu);font-size:15px}
+  .cont{margin:0 0 20px;padding:18px 22px;border-left:3px solid var(--tewak);background:#F8FBFB;display:none;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .cont.show{display:flex} .cont p{margin:0}
+  .newbie{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+  .intro{display:none;margin-top:16px;padding:18px 22px;background:#F8FBFB;border:1px solid var(--line)} .intro.show{display:block}
+  .intro p{margin:0 0 6px;font-family:"Noto Serif KR",serif;color:var(--deep)}
+
+  /* 존 */
+  .zone-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:start}
+  .voice{border:1px solid var(--line);background:rgba(255,255,255,.5);padding:24px}
+  .voice .lab{font-family:"Noto Serif KR",serif;font-size:18px;color:var(--deep);margin:0 0 4px}
+  .voice .sub{font-size:14px;color:var(--mu);margin:0 0 16px}
+  .player{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .play{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--sea);background:none;color:var(--sea);font-size:15px;cursor:pointer;transition:background .2s,color .2s} .play:hover{background:var(--sea);color:#F4FAFA}
+  .track{flex:1;height:3px;background:var(--line);border-radius:2px;position:relative;overflow:hidden}
+  .track i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--tewak);border-radius:2px}
+  .dsnote{margin:0 0 8px;font-size:13px;color:var(--sea)} .dsnote:empty{display:none}
+  .sbadge{display:inline-block;font-size:11.5px;letter-spacing:1px;border:1px solid var(--mist);color:var(--mu);border-radius:999px;padding:1px 10px;margin-left:8px;vertical-align:middle;font-family:"Malgun Gothic",sans-serif;font-weight:400}
+  .xlbtn{border:1px solid var(--line);background:none;border-radius:4px;padding:5px 9px;font-size:14px;color:var(--deep);margin-left:4px;white-space:nowrap}
+  .xlbtn[aria-pressed="true"]{background:var(--deep);color:#F4FAFA;border-color:var(--deep)}
+  html.xl body{font-size:20px} html.xl .pk p,html.xl .tc .m{font-size:17px} html.xl .hero-l{font-size:22px} html.xl .course span{font-size:17px}
+  .hold{position:relative;z-index:2;margin-top:34px;padding-top:22px;border-top:1px solid rgba(157,176,177,.35);text-align:center}
+  .hold .btn{padding:20px 40px;font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+  .holdmsg{margin:14px 0 0;font-family:"Noto Serif KR",serif;color:#b6c8c9;min-height:28px}
+  #dive{overflow:hidden} #dive::after{content:"";position:absolute;inset:0;background:#020c0f;opacity:0;pointer-events:none;transition:opacity 1.4s;z-index:1} #dive.holding::after{opacity:.72}
+  #dive .zone-grid,#dive .nextrow,#dive h2,#dive .air,#dive .tag{transition:opacity 1s} #dive.holding .zone-grid,#dive.holding .nextrow,#dive.holding h2,#dive.holding .air,#dive.holding .tag{opacity:.25}
+  .time{font-size:13px;color:var(--mu)}
+  .cap{margin:14px 0 8px;min-height:26px;font-family:"Noto Serif KR",serif;font-size:16px;color:var(--sea)}
+  .cap.off{visibility:hidden}
+  .picks{display:flex;flex-direction:column;gap:14px}
+  .pk{background:#F8FBFB;border:1px solid var(--line);padding:16px 18px;position:relative}
+  .pk:before{content:"";position:absolute;left:18px;top:0;width:24px;height:2px;background:var(--tewak)}
+  .pk p{margin:4px 0 10px;font-size:15px;color:var(--mu)}
+  .pk .w{font-family:"Noto Serif KR",serif;font-size:26px;color:var(--deep);margin:6px 0 0;line-height:1.3;display:block}
+  .pk.got{background:#E6F0F0} .pk.got .btn{pointer-events:none}
+  .nextrow{margin-top:44px}
+
+  #inhale{background:linear-gradient(180deg,var(--sand) 0%,#D2E3E4 100%)}
+  #dive{background:linear-gradient(180deg,#C7DCDD 0,#173A41 160px,#0f2a30 100%);color:#DCEAEA}
+  #dive h2,#dive .pk .w,#dive .voice .lab{color:#DCEAEA} #dive .tag,#dive .voice .sub,#dive .time,#dive .pk p{color:#9DB0B1}
+  #dive .air,#dive .cap{color:#b6c8c9}
+  #dive .voice{background:rgba(255,255,255,.04);border-color:rgba(157,176,177,.35)}
+  #dive .player{border-color:rgba(157,176,177,.35)} #dive .track{background:rgba(157,176,177,.35)}
+  #dive .pk{background:rgba(220,234,234,.08);border-color:rgba(157,176,177,.35)} #dive .pk.got{background:rgba(220,234,234,.16)}
+  #dive .play{border-color:#9DB0B1;color:#DCEAEA} #dive .play:hover{background:#DCEAEA;color:#173A41}
+  #dive .b1{background:#DCEAEA;color:#173A41;border-color:#DCEAEA} #dive .b1:hover{background:#fff}
+  #dive .b2{color:#DCEAEA;border-color:#9DB0B1} #dive .b2:hover{background:#DCEAEA;color:#173A41}
+  #dive .b3{color:#e0a07a;border-color:#e0a07a} #dive .b3:hover{background:#e0a07a;color:#0f2a30}
+  #dive .b3[disabled]{color:#9DB0B1;border-color:#9DB0B1}
+  #exhale{background:linear-gradient(180deg,#0f2a30 0,#3F6A71 200px,#A9C7C9 100%)}
+  #exhale .tag,#exhale h2,#exhale .air{color:#F4FAFA}
+  #exhale .air{color:#E3F0F0}
+
+  /* 카드 */
+  #cards{background:var(--bg)}
+  .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin:12px 0 26px}
+  .tc{background:#F8FBFB;border:1px solid var(--line);padding:18px 18px 14px;position:relative;text-align:left;transition:box-shadow .3s,transform .3s;color:inherit;width:100%}
+  .tc:before{content:"";position:absolute;left:18px;top:0;width:24px;height:2px;background:var(--tewak)}
+  button.tc:hover{box-shadow:0 8px 20px rgba(23,58,65,.12);transform:translateY(-2px)}
+  .tc .z{font-size:12px;letter-spacing:2px;color:var(--mu);margin-top:4px}
+  .tc .w{font-family:"Noto Serif KR",serif;font-size:28px;font-weight:600;color:var(--deep);line-height:1.3;margin:6px 0 0;display:block}
+  .tc .p{font-size:13px;color:var(--mu);letter-spacing:1px}
+  .tc .m{font-size:14.5px;margin-top:8px;line-height:1.55}
+  .tc.lock{background:transparent;border-style:dashed;color:var(--mist);cursor:default}
+  .tc.lock:before{display:none} .tc.lock .w{color:var(--mist);font-weight:400}
+  .empty{padding:26px;border:1px dashed var(--line);color:var(--mu)}
+
+  /* 공유 */
+  #share{background:var(--sand)}
+  .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .opt{display:block;padding:12px 14px;border:1px solid var(--line);background:#F8FBFB;margin-bottom:8px;cursor:pointer;font-family:"Noto Serif KR",serif;color:var(--deep)}
+  .opt input{margin-right:10px;accent-color:var(--deep)} .opt.sel{border-color:var(--deep);background:#fff}
+  .preview{background:linear-gradient(180deg,#173A41,#0f2a30);color:#DCEAEA;padding:34px 30px 26px;aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;max-width:420px;border-top:4px solid var(--tewak);box-shadow:0 14px 34px rgba(0,0,0,.2)}
+  .preview .pt{font-family:"Noto Serif KR",serif;font-size:30px;letter-spacing:2px;margin:0;line-height:1.2} .preview .ps{color:#9DB0B1;font-size:14px;letter-spacing:2px;margin:4px 0 0}
+  .preview .pl{font-family:"Noto Serif KR",serif;font-size:22px;line-height:1.6;margin:0}
+  .preview .pw small{color:#9DB0B1;letter-spacing:2px;font-size:12px;display:block} .preview .pw b{font-family:"Noto Serif KR",serif;font-weight:500;font-size:18px}
+  .end{margin-top:70px;text-align:center;font-family:"Noto Serif KR",serif;font-size:clamp(20px,3vw,28px);color:var(--deep)}
+  .end .btn{margin-top:22px;font-family:"Malgun Gothic",sans-serif}
+
+  footer{background:#0f2a30;color:#9DB0B1;padding:34px 0;font-size:14px}
+  footer p{margin:0 0 6px}
+
+  /* 토스트·모달 */
+  #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--deep);color:#F4FAFA;padding:12px 24px;border-radius:3px;font-family:"Noto Serif KR",serif;opacity:0;pointer-events:none;transition:all .4s;z-index:90;max-width:90vw;text-align:center}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+  #modal{position:fixed;inset:0;background:rgba(15,42,48,.6);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
+  #modal.show{display:flex}
+  .sheet{background:#F8FBFB;max-width:460px;width:100%;padding:34px 30px 26px;position:relative;border-top:4px solid var(--tewak);max-height:90vh;overflow:auto}
+  .sheet .w{font-family:"Noto Serif KR",serif;font-size:44px;color:var(--deep);margin:0;line-height:1.2}
+  .sheet dl{margin:18px 0}
+  .sheet dt{font-size:12px;letter-spacing:2px;color:var(--mu);margin-top:12px} .sheet dd{margin:2px 0 0}
+  .x{position:absolute;right:12px;top:8px;border:0;background:none;font-size:28px;color:var(--mu);line-height:1}
+
+  /* 반응형 */
+  @media(max-width:900px){
+    .burger{display:block}
+    .logo small{display:none}
+    nav{position:fixed;left:0;right:0;top:var(--hh);flex-direction:column;background:#F4FAFA;border-bottom:1px solid var(--line);margin:0;padding:6px 16px 14px;display:none;gap:0}
+    nav.open{display:flex} nav a{padding:13px 4px;border-bottom:1px solid #D3E2E3}
+    nav a.on{border-bottom-color:#D3E2E3;color:var(--tewak)}
+    .langs{margin-left:8px}
+    .courses{grid-template-columns:1fr}
+    .zone-grid,.sgrid{grid-template-columns:1fr;gap:28px}
+    section{padding:90px 0 76px}
+    body{font-size:16.5px}
+  }
+  @media(max-width:420px){.langs button{padding:6px 5px;font-size:13px}.logo{font-size:23px}header .in{gap:8px}}
+
+  /* ===== UI 점검 반영 ===== */
+  :root{--tewak-d:#A4552A;--mu2:#4f656a}
+  /* 1. 대비: 흐린 글씨를 읽을 수 있는 색으로 */
+  .tc.lock{color:var(--mu2);border-color:#9DB0B1} .tc.lock .z{color:var(--mu2)}
+  .b3{color:var(--tewak-d);border-color:var(--tewak-d)} .b3:hover{background:var(--tewak-d);color:#fff}
+  .b3[disabled]{color:var(--mu2);border-color:#9DB0B1;border-style:dashed}
+  .b3[disabled]:hover{background:none;color:var(--mu2)}
+  .chip[disabled]{color:var(--mu2);border-color:#9DB0B1}
+  .cnt{background:var(--tewak-d)}
+  .tag{color:var(--mu2)}
+  nav a small{color:var(--mu2)}
+  .sbadge{border-color:var(--mu);color:var(--mu2)}
+  #dive .b3{color:#EDB48F;border-color:#EDB48F} #dive .b3:hover{background:#EDB48F;color:#0f2a30}
+  #dive .b3[disabled]{color:#B6C8C9;border-color:#9DB0B1}
+  #dive .sub,#dive .time{color:#C9D9DA}
+  /* 2. 글씨 크기: 최소 13~14px */
+  nav a small{font-size:12px}
+  .langs button{font-size:14px} .tag{font-size:14px}
+  .sbadge{font-size:13px} .steps small{font-size:14px!important;color:var(--mu2)}
+  .hero-s small{font-size:14px} .tc .z{font-size:13px} .sheet dt{font-size:13px}
+  .tc .p{font-size:14px} .preview .pw small{font-size:13px}
+  /* 3. 터치 영역 44px */
+  .logo{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center}
+  .langs button,.xlbtn,.burger{min-height:44px}
+  .langs button{min-width:40px} .xlbtn{min-width:44px}
+  .burger{min-width:44px}
+  .chip,.capbtn,.dsbtn,.btn.b3{min-height:44px}
+  .opt{min-height:48px}
+  /* 4. 첫 화면 간격 */
+  .hero-tag{margin-bottom:12px}
+  .hero-h{line-height:1.25!important;margin:0 0 2px!important}
+  .hero-what{margin-top:0}
+  @media(min-width:901px){.hero-l{max-width:min(640px,57vw)}}
+  .langs button,.xlbtn{white-space:nowrap}
+  @media(min-width:901px) and (max-width:1180px){.logo small{display:none} nav a{padding:8px 6px 6px} .langs button{padding:6px 6px}}
+  /* 5. 내 카드: 잠긴 카드는 낮게 */
+  .tc.lock{padding:12px 16px 10px} .tc.lock .w{display:none}
+  .tc.lock .m{margin:4px 0 4px;font-size:14px}
+  .tc.lock a{display:inline-flex;align-items:center;min-height:44px}
+  @media(max-width:360px){
+    header .in{gap:4px} .logo{min-width:34px;font-size:22px}
+    .langs{margin-left:2px} .langs button{padding:6px 2px;min-width:38px;font-size:13px}
+    .xlbtn{min-width:40px;padding:5px 4px;margin-left:0} .burger{min-width:42px;padding:8px 6px}
+  }
+  @media(max-width:900px){.cgrid{gap:10px}}
+  /* 6. 메뉴 */
+  nav a[href="#today"] span:first-child{color:var(--tewak-d);font-weight:700}
+  #navShade{display:none}
+  @media(max-width:900px){
+    nav a.on{color:var(--tewak-d)}
+    nav{box-shadow:0 18px 30px rgba(15,42,48,.18);max-height:calc(100vh - var(--hh));overflow:auto}
+    nav a{min-height:48px;display:flex;align-items:center}
+    #navShade.show{display:block;position:fixed;left:0;right:0;bottom:0;top:var(--hh);background:rgba(15,42,48,.45);z-index:40}
+  }
+  /* 7. 첫 화면 단계 글씨: 파도 위에서도 읽히게 */
+  .waves{opacity:.4}
+  .steps div{background:rgba(244,250,250,.82);padding:8px 10px 8px}
+  @media(max-width:900px){.steps div{padding:8px 7px}.steps small{font-size:13px!important;letter-spacing:-.3px;word-break:keep-all}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="in">
+    <a class="logo" href="#start">숨<small data-i="logo_s"></small></a>
+    <nav id="nav">
+      <a href="#start" data-s="start"><span data-i="n_start"></span><small data-i="ns_start"></small></a>
+      <a href="#today" data-s="today"><span data-i="n_today"></span><small data-i="ns_today"></small></a>
+      <a href="#inhale" data-s="inhale"><span data-i="n_inhale"></span><small data-i="st1"></small></a>
+      <a href="#dive" data-s="dive"><span data-i="n_dive"></span><small data-i="st2"></small></a>
+      <a href="#exhale" data-s="exhale"><span data-i="n_exhale"></span><small data-i="st3"></small></a>
+      <a href="#cards" data-s="cards"><span data-i="n_cards"></span><span class="cnt" id="cnt">0</span><small data-i="ns_cards"></small></a>
+      <a href="#share" data-s="share"><span data-i="n_share"></span><small data-i="ns_share"></small></a>
+    </nav>
+    <div class="langs" id="langs"><button data-l="ko">한국어</button><button data-l="en">English</button><button data-l="zh">中文</button></div>
+    <button class="xlbtn" id="xl" aria-pressed="false" title="큰 글씨 · Large text · 大字">가+</button>
+    <button class="burger" id="burger" aria-label="menu" aria-expanded="false">☰</button>
+  </div>
+  <div id="bar"></div>
+</header>
+
+<div id="navShade"></div>
+<main>
+<!-- 1 시작 -->
+<section id="start">
+  <svg class="waves" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 120 Q 120 80 240 120 T 480 120 T 720 120 T 960 120 T 1200 120 T 1440 120 V300 H0Z" fill="#BBD3D5"/>
+    <path d="M0 170 Q 150 130 300 170 T 600 170 T 900 170 T 1200 170 T 1500 170 V300 H0Z" fill="#9DB0B1" opacity=".6"/>
+    <path d="M0 220 Q 180 190 360 220 T 720 220 T 1080 220 T 1440 220 V300 H0Z" fill="#3F6A71" opacity=".55"/>
+  </svg>
+  <div class="wrap">
+    <svg class="hero-art" viewBox="0 0 260 200" aria-hidden="true">
+      <circle cx="190" cy="52" r="26" fill="#DCEAEA"/><circle cx="190" cy="52" r="26" fill="none" stroke="#9DB0B1" stroke-width="1"/>
+      <path d="M0 118 Q 32 106 65 118 T 130 118 T 195 118 T 260 118" fill="none" stroke="#3F6A71" stroke-width="1.6"/>
+      <path d="M20 142 Q 52 130 85 142 T 150 142 T 215 142 T 280 142" fill="none" stroke="#9DB0B1" stroke-width="1.4"/>
+      <path d="M0 166 Q 32 154 65 166 T 130 166 T 195 166 T 260 166" fill="none" stroke="#3F6A71" stroke-width="1.2" opacity=".6"/>
+      <g><ellipse cx="92" cy="106" rx="19" ry="17" fill="#BF6B3A"/><rect x="89" y="84" width="6" height="9" rx="2" fill="#8c4a26"/><path d="M77 112 Q 92 124 107 112" fill="none" stroke="#8c4a26" stroke-width="1.4"/></g>
+      <path d="M92 123 Q 88 140 98 156" fill="none" stroke="#3F6A71" stroke-width="1.2" opacity=".7"/>
+    </svg>
+    <span class="hero-tag" data-i="hero_tag"></span>
+    <h1 class="hero-h">숨</h1>
+    <p class="hero-what serif" data-i="hero_what"></p>
+    <p class="hero-s serif"><span data-i="hero_sub"></span><small data-i="hero_gloss"></small></p>
+    <p class="hero-l" data-i="hero_lead"></p>
+    <div class="row">
+      <a class="btn b1" href="#walk" data-i="hero_cta"></a>
+      <a class="btn b2" href="#today" data-i="hero_skip"></a>
+    </div>
+    <p class="hero-note" data-i="hero_note"></p>
+    <div class="steps">
+      <div><b data-i="n_inhale"></b><small data-i="st1"></small></div>
+      <div><b data-i="n_dive"></b><small data-i="st2"></small></div>
+      <div><b data-i="n_exhale"></b><small data-i="st3"></small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 걷기 -->
+<section id="walk">
+  <div class="wrap">
+    <p class="tag" data-i="walk_tag"></p>
+    <h2 data-i="walk_t"></h2>
+    <p class="air" data-i="walk_air"></p>
+    <div class="cont" id="cont"><p><b data-i="cont_t"></b><br><span id="contZone"></span></p><a class="btn b1" id="contBtn" href="#inhale" data-i="cont_btn"></a></div>
+    <div class="courses">
+      <a class="course" href="#inhale" data-course="short"><b data-i="c1_t"></b><span data-i="c1_d"></span></a>
+      <a class="course" href="#inhale" data-course="mid"><b data-i="c2_t"></b><span data-i="c2_d"></span></a>
+      <a class="course" href="#inhale" data-course="full"><b data-i="c3_t"></b><span data-i="c3_d"></span></a>
+    </div>
+    <div class="newbie">
+      <p data-i="new_p" style="margin:0 0 14px"></p>
+      <button class="btn b2" id="newBtn" data-i="new_btn"></button>
+      <div class="intro" id="intro"><p data-i="in1"></p><p data-i="in2"></p><p data-i="in3"></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 오늘 가기 -->
+<section id="today">
+  <div class="wrap">
+    <p class="tag" data-i="t_tag"></p>
+    <h2 data-i="t_t"></h2>
+    <p class="air" data-i="t_air"></p>
+    <div class="tgrid">
+      <div class="tcard">
+        <h3 data-i="t_web"></h3><p data-i="t_web_d"></p>
+        <dl class="info"><dt data-i="t_where"></dt><dd data-i="t_web_where"></dd><dt data-i="t_time"></dt><dd data-i="t_web_time"></dd><dt data-i="t_book"></dt><dd data-i="t_web_book"></dd></dl>
+        <a class="btn b1" href="#walk" data-i="t_web_b"></a>
+      </div>
+      <div class="tcard off">
+        <h3 data-i="t_pop"></h3><p data-i="t_pop_d"></p>
+        <dl class="info"><dt data-i="t_where"></dt><dd data-i="t_tbd"></dd><dt data-i="t_time"></dt><dd data-i="t_tbd"></dd><dt data-i="t_book"></dt><dd data-i="t_tbd"></dd></dl>
+        <button class="btn b3" disabled data-i="t_pop_b"></button>
+      </div>
+    </div>
+    <div class="plan">
+      <p class="serif plan-t" data-i="p_t"></p>
+      <div class="slot"><b data-i="p_am"></b><span class="chips" data-slot="am"></span></div>
+      <div class="slot"><b data-i="p_pm"></b><span class="chips" data-slot="pm"></span></div>
+      <p class="plan-sum" id="planSum"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 3 들숨 -->
+<section id="inhale">
+  <div class="wrap">
+    <p class="tag" data-i="i_tag"></p>
+    <h2 data-i="i_t"></h2>
+    <p class="air" data-i="i_air"></p>
+    <p class="cnote" data-zone-note="inhale"></p>
+    <div class="zone-grid">
+      <div class="voice"><p class="lab"><span data-i="v_lab"></span><span class="sbadge" data-i="v_badge"></span></p><p class="sub" data-i="v_i"></p>
+        <div class="player"><button class="play" aria-label="play">▶</button><div class="track"><i></i></div><span class="time">0:00</span></div>
+        <p class="cap" data-cap></p><p class="dsnote"></p>
+        <div class="row"><button class="btn b2 capbtn" data-i="cap_on" style="padding:8px 18px;font-size:14px"></button> <button class="btn b2 dsbtn" style="padding:8px 18px;font-size:14px"></button></div>
+        <p class="sub" style="margin:12px 0 0" data-i="v_note"></p></div>
+      <div class="picks" data-zone="inhale"></div>
+    </div>
+    <div class="nextrow"><a class="btn b1" id="inNext" href="#dive" data-i="i_next"></a></div>
+  </div>
+</section>
+
+<!-- 4 물숨 -->
+<section id="dive">
+  <div class="wrap">
+    <p class="tag" data-i="d_tag"></p>
+    <h2 data-i="d_t"></h2>
+    <p class="air" data-i="d_air"></p>
+    <p class="cnote" data-zone-note="dive"></p>
+    <div class="zone-grid">
+      <div class="voice"><p class="lab"><span data-i="v_lab"></span><span class="sbadge" data-i="v_badge"></span></p><p class="sub" data-i="v_d"></p>
+        <div class="player"><button class="play" aria-label="play">▶</button><div class="track"><i></i></div><span class="time">0:00</span></div>
+        <p class="cap" data-cap></p><p class="dsnote"></p>
+        <div class="row"><button class="btn b2 capbtn" data-i="cap_on" style="padding:8px 18px;font-size:14px"></button> <button class="btn b2 dsbtn" style="padding:8px 18px;font-size:14px"></button></div>
+        <p class="sub" style="margin:12px 0 0" data-i="v_note"></p></div>
+      <div class="picks" data-zone="dive"></div>
+    </div>
+    <div class="hold"><button class="btn b2" id="holdBtn" data-i="h_btn"></button><p class="holdmsg" id="holdMsg" data-i="h_hint"></p></div>
+    <div class="nextrow"><a class="btn b1" href="#exhale" data-i="d_next"></a></div>
+  </div>
+</section>
+
+<!-- 5 날숨 -->
+<section id="exhale">
+  <div class="wrap">
+    <p class="tag" data-i="e_tag"></p>
+    <h2 data-i="e_t"></h2>
+    <p class="air" data-i="e_air"></p>
+    <p class="cnote" data-zone-note="exhale"></p>
+    <div class="zone-grid">
+      <div class="voice" style="background:rgba(255,255,255,.55)"><p class="lab"><span data-i="v_lab"></span><span class="sbadge" data-i="v_badge"></span></p><p class="sub" data-i="v_e"></p>
+        <div class="player"><button class="play" aria-label="play">▶</button><div class="track"><i></i></div><span class="time">0:00</span></div>
+        <p class="cap" data-cap></p><p class="dsnote"></p>
+        <div class="row"><button class="btn b2 capbtn" data-i="cap_on" style="padding:8px 18px;font-size:14px"></button> <button class="btn b2 dsbtn" style="padding:8px 18px;font-size:14px"></button></div>
+        <p class="sub" style="margin:12px 0 0" data-i="v_note"></p></div>
+      <div class="picks" data-zone="exhale"></div>
+    </div>
+    <div class="nextrow"><a class="btn b1" href="#cards" data-i="e_next" style="background:#F4FAFA;color:#173A41;border-color:#F4FAFA"></a></div>
+  </div>
+</section>
+
+<!-- 6 내 카드 -->
+<section id="cards">
+  <div class="wrap">
+    <p class="tag" data-i="c_tag"></p>
+    <h2 data-i="c_t"></h2>
+    <p class="air" id="ccount"></p>
+    <div class="cgrid" id="cgrid"></div>
+    <div class="empty" id="cempty" data-i="c_empty" style="display:none"></div>
+    <div class="row"><a class="btn b1" href="#share" data-i="c_share"></a></div>
+  </div>
+</section>
+
+<!-- 7 공유 -->
+<section id="share">
+  <div class="wrap">
+    <p class="tag" data-i="s_tag"></p>
+    <h2 data-i="s_t"></h2>
+    <p class="air" data-i="s_air"></p>
+    <div class="sgrid">
+      <div>
+        <p class="serif" style="margin:0 0 10px;color:var(--deep)" data-i="s_pick"></p>
+        <div id="opts"></div>
+        <div class="row" style="margin-top:20px">
+          <button class="btn b1" id="bSave" data-i="s_save"></button>
+          <button class="btn b2" id="bCopy" data-i="s_copy"></button>
+          <button class="btn b3" id="bPass" data-i="s_pass"></button>
+        </div>
+      </div>
+      <div class="preview" id="prev">
+        <div><p class="pt">숨</p><p class="ps" data-i="hero_sub"></p></div>
+        <p class="pl" id="pLine"></p>
+        <div class="pw"><small data-i="s_words"></small><b id="pWords"></b></div>
+      </div>
+    </div>
+    <div class="end"><p style="margin:0" data-i="s_end"></p><a class="btn b2" href="#start" data-i="s_again"></a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p data-i="f_sample"></p>
+    <p data-i="f_proto"></p>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<script>
+(function(){
+var T={
+ko:{
+logo_s:"바당이 내어 준 시간",n_start:"시작",n_inhale:"들숨",n_dive:"물숨",n_exhale:"날숨",n_cards:"내 카드",n_share:"공유",
+hero_tag:"제주 해녀 · 온라인 전시",hero_what:"해녀의 하루를 걷는 온라인 전시",hero_gloss:"바당은 제주어로 바다예요.",
+n_today:"오늘 가기",ns_start:"처음",ns_today:"오늘 일정",ns_cards:"주운 말",ns_share:"한 장으로",
+cn_s_i:"3분 코스 · 이 장면 하나만 듣고 내 카드로 가요.",cn_s_o:"3분 코스에서는 건너뛰어도 돼요.",cn_m:"10분 코스 · 세 존의 첫 이야기만 가볍게 들어요.",cn_f:"전체 코스 · 모든 이야기와 숨 참기까지 천천히 걸어요.",next_short:"여기까지 듣고 내 카드 보기",
+t_tag:"TODAY",t_t:"오늘은 어떻게 볼까요",t_air:"비 오는 날에도 볼 수 있어요.",
+t_web:"웹으로 지금 보기",t_web_d:"실내 어디서든 휴대폰으로 볼 수 있어요.",t_where:"어디서",t_time:"시간",t_book:"예약",t_web_where:"어디서나 (실내 가능)",t_web_time:"3분부터, 원하는 만큼",t_web_book:"필요 없어요",t_web_b:"걸으러 가기",
+t_pop:"팝업 전시 가 보기",t_pop_d:"현장에서 같은 이야기를 몸으로 만나요. 장소와 시간이 정해지면 이 자리에 알려 드려요.",t_tbd:"준비 중",t_pop_b:"곧 알려 드려요",
+p_t:"오늘 일정에 담기",p_am:"오전",p_pm:"오후",p_web:"웹으로 보기",p_pop:"팝업 가기 (준비 중)",p_other:"다른 일정",p_none:"아직 정하지 않았어요.",p_sum:"오늘 일정 · 오전: {a} · 오후: {p}",p_unset:"미정",hero_sub:"바당이 내어 준 시간",
+hero_lead:"해녀의 목소리를 듣고, 제주어 용어 카드를 모아 내 카드로 남겨요.",
+hero_air:"숨을 고르고, 천천히 내려가 보세요.",hero_cta:"숨 고르고 시작하기",hero_skip:"오늘 어떻게 볼까요?",
+hero_note:"소리는 켜지 않아도 괜찮아요. 자막으로 들을 수 있어요.",st1:"숨을 모은다",st2:"숨을 참는다",st3:"숨을 터뜨린다",
+walk_tag:"WALK",walk_t:"오늘은 어디까지 걸어 볼까요",walk_air:"시간에 맞는 길이 있어요.",
+cont_t:"멈춘 곳에서 이어 걸어요.",cont_btn:"이어서 내려가기",
+c1_t:"3분",c1_d:"들숨 한 장면만 듣고 마무리",c2_t:"10분",c2_d:"세 존의 첫 이야기만 가볍게",c3_t:"전체",c3_d:"모든 이야기와 숨 참기까지",
+new_p:"처음이라면, 짧은 소개부터 들려 드려요.",new_btn:"처음 만나기",
+in1:"해녀는 숨을 참고 바다에 들어가 일하는 사람들이에요.",in2:"이 전시는 그 하루를 세 번의 숨으로 걸어요. 숨을 모으고, 참고, 내쉬어요.",in3:"가는 길에 낯선 제주어를 카드로 주울 수 있어요.",
+i_tag:"INHALE · 들숨",i_t:"하루는 숨을 모으는 데서 시작해요",i_air:"바다에 들어가기 전, 준비하는 시간이에요.",i_next:"물속으로 내려가기",
+d_tag:"DIVE · 물숨",d_t:"가장 깊은 곳은 가장 조용해요",d_air:"여기서부터는 어두워져요.",d_next:"천천히 올라가기",
+e_tag:"EXHALE · 날숨",e_t:"숨은 물 밖에서 비로소 터져요",e_air:"물 밖으로 나왔어요. 잠시 쉬어 가요.",e_next:"주운 것을 펼쳐 보기",
+v_lab:"[해녀의 목소리]",v_i:"준비하는 아침 이야기",v_d:"물속에서 있었던 이야기",v_e:"모여 앉아 나눈 이야기",
+v_note:"지금은 시연용이에요. 소리는 나지 않고 샘플 자막만 흘러가요. 실제 인터뷰가 들어갈 자리예요.",v_badge:"준비 중",h_btn:"숨 참아 보기 (누르고 있기)",h_hint:"누르고 있는 동안 숨을 참아요. 놓으면 숨을 내쉬어요.",h_hold:"참는 중… {s}초",h_done:"숨을 내쉬었어요. {s}초 참았어요.",ds_on:"데이터 절약 켜기",ds_off:"데이터 절약 끄기",ds_note:"데이터를 아끼는 중이에요. 영상은 낮은 화질로 보여요.",ds_low:"저화질",xl_on:"큰 글씨를 켰어요.",xl_off:"큰 글씨를 껐어요.",cap_on:"자막 켜기",cap_off:"자막 끄기",cap_txt:"(자막이 여기에 나와요)",
+pick:"카드 줍기",picked:"주운 카드",before_inhale:"물가에 카드가 놓여 있어요.",before_dive:"어둠 속에서 카드가 희미하게 보여요.",before_exhale:"돌담 곁에 카드가 놓여 있어요.",
+got:"카드 한 장을 주웠어요.",
+c_tag:"MY CARDS",c_t:"주운 것을 펼쳐 봐요",c_count:"{t}장 중 {n}장을 주웠어요.",c_empty:"아직 주운 카드가 없어요. 들숨에서 첫 카드를 만나 보세요.",
+c_lock:"{z}에서 만날 수 있어요.",c_go:"그 자리로 돌아가기",c_share:"한 장으로 남기기",
+m_pron:"발음",m_mean:"뜻",m_where:"어디서 얻었나",m_listen:"소리 듣기 (준비 중)",m_en:"English",m_zh:"中文",
+s_tag:"SHARE",s_t:"오늘의 숨을 한 장에 담아요",s_air:"오늘의 숨을 카드에 담아 가세요.",s_pick:"카드에 넣을 한 줄",
+l1:"오늘 나는 숨을 고르며 걸었어요.",l2:"낯선 말 몇 마디를 주웠어요.",l3:"조용히 들은 이야기가 있어요.",
+s_words:"오늘 주운 말",s_none:"아직 주운 말이 없어요",s_save:"카드 저장하기",s_copy:"링크 복사하기",s_pass:"건네주기",
+s_saved:"카드가 저장됐어요.",s_copied:"링크를 복사했어요.",s_end:"바다는 오늘도 그 자리에 있어요.",s_again:"처음부터 다시 걷기",
+f_sample:"샘플 내용입니다. 검증 전이에요. 용어의 뜻·발음·번역은 실제 자료로 확인해야 해요.",f_proto:"숨 — 바당이 내어 준 시간 · 온라인 전시 프로토타입 · 해녀의 목소리와 팝업 정보는 준비 중이에요."
+},
+en:{
+logo_s:"The time the sea gave",n_start:"Start",n_inhale:"Inhale",n_dive:"Dive",n_exhale:"Exhale",n_cards:"My cards",n_share:"Share",
+hero_tag:"Jeju haenyeo · Online exhibition",hero_what:"An online exhibition that walks through a day of the haenyeo",hero_gloss:"Badang means “sea” in the Jeju language.",
+n_today:"Today",ns_start:"Begin",ns_today:"Plan",ns_cards:"Words",ns_share:"One card",
+cn_s_i:"3-min course · Listen to this one scene, then go to your cards.",cn_s_o:"You can skip this in the 3-min course.",cn_m:"10-min course · A first story from each of the three zones.",cn_f:"Full course · Every story, even holding your breath, slowly.",next_short:"Done here — see my cards",
+t_tag:"TODAY",t_t:"How would you like to see it today?",t_air:"You can enjoy it even on a rainy day.",
+t_web:"See it on the web now",t_web_d:"Watch on your phone, indoors, anywhere.",t_where:"Where",t_time:"Time",t_book:"Booking",t_web_where:"Anywhere (indoors is fine)",t_web_time:"From 3 min, as long as you like",t_web_book:"Not needed",t_web_b:"Go for a walk",
+t_pop:"Visit the pop-up",t_pop_d:"Meet the same stories in person. We will post the place and hours here once decided.",t_tbd:"Coming soon",t_pop_b:"We will tell you soon",
+p_t:"Add to today's plan",p_am:"AM",p_pm:"PM",p_web:"See it on the web",p_pop:"Visit the pop-up (coming)",p_other:"Something else",p_none:"Not decided yet.",p_sum:"Today's plan · AM: {a} · PM: {p}",p_unset:"undecided",hero_sub:"The time the sea gave",
+hero_lead:"Listen to the haenyeo, collect Jeju-language word cards, and keep them as a card of your own.",
+hero_air:"Take a breath, and go down slowly.",hero_cta:"Breathe in, begin",hero_skip:"How should I see it today?",
+hero_note:"No sound needed. You can follow along with subtitles.",st1:"Gather breath",st2:"Hold breath",st3:"Release breath",
+walk_tag:"WALK",walk_t:"How far will you walk today?",walk_air:"There is a path for every amount of time.",
+cont_t:"Continue where you stopped.",cont_btn:"Continue down",
+c1_t:"3 min",c1_d:"One Inhale scene, then wrap up",c2_t:"10 min",c2_d:"A first story from each zone, lightly",c3_t:"Full",c3_d:"Every story, even holding your breath",
+new_p:"New here? Start with a short introduction.",new_btn:"Meet the sea",
+in1:"Haenyeo are women who hold their breath and dive into the sea to work.",in2:"This exhibition walks through that day in three breaths: gathering, holding, and releasing.",in3:"Along the way you can pick up unfamiliar Jeju words as cards.",
+i_tag:"INHALE",i_t:"The day starts by gathering breath",i_air:"Before the sea, there is a time to prepare.",i_next:"Go down into the water",
+d_tag:"DIVE",d_t:"The deepest place is the quietest",d_air:"From here, it gets dark.",d_next:"Rise slowly",
+e_tag:"EXHALE",e_t:"Breath is released only above water",e_air:"You are out of the water. Rest a while.",e_next:"Look at what you gathered",
+v_lab:"[Voice of a haenyeo]",v_i:"A morning of preparing",v_d:"A story from underwater",v_e:"What was shared together",
+v_note:"This is a demo. There is no sound, only sample subtitles. A real interview will go here.",v_badge:"Coming",h_btn:"Try holding your breath (press and hold)",h_hint:"Hold your breath while you press. Let go to exhale.",h_hold:"Holding… {s}s",h_done:"You breathed out. You held for {s}s.",ds_on:"Data saver on",ds_off:"Data saver off",ds_note:"Saving data. Video plays in low quality.",ds_low:"Low quality",xl_on:"Large text is on.",xl_off:"Large text is off.",cap_on:"Subtitles on",cap_off:"Subtitles off",cap_txt:"(Subtitles appear here)",
+pick:"Pick up the card",picked:"Card picked up",before_inhale:"A card lies by the water.",before_dive:"A card glimmers in the dark.",before_exhale:"A card rests by the stone wall.",
+got:"You picked up a card.",
+c_tag:"MY CARDS",c_t:"Lay out what you gathered",c_count:"You have {n} of {t} cards.",c_empty:"No cards yet. You will find the first one in Inhale.",
+c_lock:"You can meet this one in {z}.",c_go:"Go back there",c_share:"Keep it as one card",
+m_pron:"Pronunciation",m_mean:"Meaning",m_where:"Where you found it",m_listen:"Listen (coming soon)",m_en:"English",m_zh:"中文",
+s_tag:"SHARE",s_t:"Keep today's breath on one card",s_air:"Take today's breath with you on a card.",s_pick:"One line for your card",
+l1:"Today I walked, breathing slowly.",l2:"I picked up a few unfamiliar words.",l3:"There was a story I listened to quietly.",
+s_words:"Words I picked up",s_none:"No words yet",s_save:"Save the card",s_copy:"Copy the link",s_pass:"Pass it on",
+s_saved:"The card is saved.",s_copied:"The link is copied.",s_end:"The sea is still there today.",s_again:"Walk again from the start",
+f_sample:"Sample content, not yet verified. Word meanings, pronunciation and translations must be checked against real sources.",f_proto:"Sum — The time the sea gave · online exhibition prototype · The haenyeo's voices and pop-up details are coming."
+},
+zh:{
+logo_s:"海所给予的时间",n_start:"开始",n_inhale:"吸气",n_dive:"水息",n_exhale:"呼气",n_cards:"我的卡片",n_share:"分享",
+hero_tag:"济州海女 · 线上展览",hero_what:"走过海女一天的线上展览",hero_gloss:"“바당”在济州语中是“大海”的意思。",
+n_today:"今天",ns_start:"开始",ns_today:"安排",ns_cards:"拾到的词",ns_share:"一张卡",
+cn_s_i:"3分钟路线 · 只听这一个场景，然后去看卡片。",cn_s_o:"3分钟路线可以跳过这里。",cn_m:"10分钟路线 · 轻轻听三个区域的第一个故事。",cn_f:"完整路线 · 慢慢听完所有故事，包括屏息。",next_short:"听到这里，看我的卡片",
+t_tag:"今天",t_t:"今天打算怎么看？",t_air:"下雨天也能欣赏。",
+t_web:"现在用网页看",t_web_d:"在室内用手机随时随地观看。",t_where:"地点",t_time:"时间",t_book:"预约",t_web_where:"随处可看（室内也行）",t_web_time:"3分钟起，想看多久都行",t_web_book:"无需预约",t_web_b:"去走走",
+t_pop:"去快闪展",t_pop_d:"现场亲身感受同样的故事。地点和时间确定后会在这里告知。",t_tbd:"准备中",t_pop_b:"很快告知",
+p_t:"加入今天的安排",p_am:"上午",p_pm:"下午",p_web:"用网页看",p_pop:"去快闪展（准备中）",p_other:"其他安排",p_none:"还没决定。",p_sum:"今天的安排 · 上午：{a} · 下午：{p}",p_unset:"未定",hero_sub:"海所给予的时间",
+hero_lead:"聆听海女的声音，收集济州语词卡，留成属于自己的卡片。",
+hero_air:"先深呼吸，再慢慢潜下去。",hero_cta:"深呼吸，开始",hero_skip:"今天怎么看？",
+hero_note:"不开声音也可以，有字幕。",st1:"积蓄呼吸",st2:"屏住呼吸",st3:"释放呼吸",
+walk_tag:"WALK",walk_t:"今天想走多远？",walk_air:"每段时间都有一条路。",
+cont_t:"从停下的地方继续。",cont_btn:"继续下行",
+c1_t:"3分钟",c1_d:"只听一个吸气场景后收尾",c2_t:"10分钟",c2_d:"轻轻听三个区域的第一个故事",c3_t:"完整",c3_d:"听完所有故事，还可屏息",
+new_p:"第一次来？先听简短介绍。",new_btn:"初次相遇",
+in1:"海女是屏住呼吸潜入大海劳作的人。",in2:"本展览用三次呼吸走过她们的一天：积蓄、屏住、释放。",in3:"途中可以把陌生的济州语拾成卡片。",
+i_tag:"吸气",i_t:"一天从积蓄呼吸开始",i_air:"下海之前，是准备的时间。",i_next:"潜入水中",
+d_tag:"水息",d_t:"最深的地方最安静",d_air:"从这里开始，会渐渐变暗。",d_next:"慢慢浮上去",
+e_tag:"呼气",e_t:"呼吸在水面之上才释放",e_air:"已浮出水面，歇一会儿。",e_next:"看看拾到的东西",
+v_lab:"[海女的声音]",v_i:"准备的清晨",v_d:"水下的故事",v_e:"围坐时的交谈",
+v_note:"目前为演示：没有声音，只有示例字幕。这里将放入真实的访谈。",v_badge:"准备中",h_btn:"试着屏住呼吸（按住）",h_hint:"按住时屏住呼吸，松开后呼气。",h_hold:"屏息中… {s}秒",h_done:"你呼气了。屏息{s}秒。",ds_on:"开启省流量",ds_off:"关闭省流量",ds_note:"正在节省流量，视频将以低画质播放。",ds_low:"低画质",xl_on:"已开启大字。",xl_off:"已关闭大字。",cap_on:"字幕 开",cap_off:"字幕 关",cap_txt:"（字幕显示在这里）",
+pick:"拾起卡片",picked:"已拾起",before_inhale:"水边放着一张卡片。",before_dive:"黑暗中隐约有一张卡片。",before_exhale:"石墙旁放着一张卡片。",
+got:"你拾起了一张卡片。",
+c_tag:"我的卡片",c_t:"把拾到的摊开看看",c_count:"{t}张中已拾到{n}张。",c_empty:"还没有卡片。在吸气区会遇见第一张。",
+c_lock:"可在{z}遇见。",c_go:"回到那里",c_share:"留成一张卡片",
+m_pron:"发音",m_mean:"含义",m_where:"获得处",m_listen:"听发音（准备中）",m_en:"English",m_zh:"中文",
+s_tag:"分享",s_t:"把今天的呼吸留在一张卡上",s_air:"带走今天的呼吸，留在卡片上。",s_pick:"卡片上的一句话",
+l1:"今天我调着呼吸慢慢走。",l2:"我拾到了几个陌生的词。",l3:"有一个我静静听完的故事。",
+s_words:"今天拾到的词",s_none:"还没有拾到词",s_save:"保存卡片",s_copy:"复制链接",s_pass:"分享出去",
+s_saved:"卡片已保存。",s_copied:"链接已复制。",s_end:"大海今天仍在那里。",s_again:"重新走一遍",
+f_sample:"示例内容，尚未核实。词义、发音和翻译需对照真实资料确认。",f_proto:"숨 — 海所给予的时间 · 线上展览原型 · 海女的声音与快闪信息准备中。"
+}};
+
+var ZN={inhale:{ko:"들숨",en:"Inhale",zh:"吸气"},dive:{ko:"물숨",en:"Dive",zh:"水息"},exhale:{ko:"날숨",en:"Exhale",zh:"呼气"}};
+var CARDS=[
+ {id:"tewak",zone:"inhale",w:"테왁",p:"te-wak",m:{ko:"바다에 띄워 몸을 기대는 박",en:"A float gourd that helps haenyeo stay afloat",zh:"浮在海面供海女倚靠的浮瓢"}},
+ {id:"mangsari",zone:"inhale",w:"망사리",p:"mang-sa-ri",m:{ko:"캐낸 것을 담는 그물 주머니",en:"A net bag for what is gathered",zh:"盛放采获物的网袋"}},
+ {id:"mulsojungi",zone:"dive",w:"물소중이",p:"mul-so-jung-i",m:{ko:"물속에서 입던 작업복",en:"Work clothes worn in the water",zh:"下水时穿的工作服"}},
+ {id:"sumbi",zone:"exhale",w:"숨비소리",p:"sum-bi-so-ri",m:{ko:"물 밖으로 나와 내쉬는 숨소리",en:"The breath-release whistle on surfacing",zh:"浮出水面时呼气的声音"}},
+ {id:"buldeok",zone:"exhale",w:"불턱",p:"bul-deok",m:{ko:"해녀들이 불을 쬐며 쉬던 돌담 쉼터",en:"A stone-walled place to warm up and rest",zh:"海女取暖歇息的石墙场所"}}
+];
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+var lang=ls("sum_lang");
+if(!T[lang]){var nl=(navigator.language||"ko").toLowerCase();lang=nl.indexOf("zh")===0?"zh":nl.indexOf("en")===0?"en":"ko";}
+var got={};try{(JSON.parse(ls("sum_got")||"[]")).forEach(function(i){got[i]=1;});}catch(e){}
+var line=+ls("sum_line")||0, capOn=true, ds=ls("sum_ds")==="1", xl=ls("sum_xl")==="1";
+document.documentElement.classList.toggle("xl",xl);
+function t(k){return T[lang][k]||T.ko[k]||k;}
+function $(s,r){return (r||document).querySelector(s);} function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+var toastT;function toast(m){var e=$("#toast");e.textContent=m;e.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove("show");},2200);}
+function nGot(){return Object.keys(got).length;}
+
+function renderPicks(){
+  $$(".picks").forEach(function(box){
+    var z=box.dataset.zone;box.innerHTML="";
+    CARDS.filter(function(c){return c.zone===z;}).forEach(function(c){
+      var d=document.createElement("div");d.className="pk"+(got[c.id]?" got":"");
+      d.innerHTML='<p>'+(got[c.id]?t("got"):t("before_"+z))+'</p><span class="w">'+c.w+'</span>'+
+        '<button class="btn b3" data-pick="'+c.id+'" style="margin-top:12px;padding:9px 20px;font-size:14px"'+(got[c.id]?' disabled':'')+'>'+(got[c.id]?t("picked"):t("pick"))+'</button>';
+      box.appendChild(d);
+    });
+  });
+}
+function renderCards(){
+  var g=$("#cgrid");g.innerHTML="";
+  CARDS.forEach(function(c){
+    var b=document.createElement(got[c.id]?"button":"div");b.className="tc"+(got[c.id]?"":" lock");
+    if(got[c.id]){b.dataset.open=c.id;
+      b.innerHTML='<div class="z">'+ZN[c.zone][lang]+'</div><span class="w">'+c.w+'</span><div class="p">'+c.p+'</div><div class="m">'+c.m[lang]+'</div>';
+    }else{
+      b.innerHTML='<div class="z">'+ZN[c.zone][lang]+'</div><span class="w">·</span><div class="m">'+t("c_lock").replace("{z}",ZN[c.zone][lang])+'</div><a href="#'+c.zone+'" style="color:var(--sea);font-size:14px">'+t("c_go")+'</a>';
+    }
+    g.appendChild(b);
+  });
+  var n=nGot();
+  $("#ccount").textContent=t("c_count").replace("{n}",n).replace("{t}",CARDS.length);
+  $("#cempty").style.display=n?"none":"block";
+  $("#cnt").textContent=n;
+}
+function renderShare(){
+  var o=$("#opts");o.innerHTML="";
+  ["l1","l2","l3"].forEach(function(k,i){
+    var l=document.createElement("label");l.className="opt"+(i===line?" sel":"");
+    l.innerHTML='<input type="radio" name="ln" value="'+i+'"'+(i===line?" checked":"")+'>'+t(k);o.appendChild(l);
+  });
+  $("#pLine").textContent=t(["l1","l2","l3"][line]);
+  var w=CARDS.filter(function(c){return got[c.id];}).map(function(c){return c.w;});
+  $("#pWords").textContent=w.length?w.join(" · "):t("s_none");
+}
+function renderIntro(){ // 이어 걷기
+  var last=ls("sum_last"),box=$("#cont");
+  if(last&&ZN[last]){box.classList.add("show");$("#contZone").textContent=ZN[last][lang];$("#contBtn").setAttribute("href","#"+last);}
+  else box.classList.remove("show");
+}
+function setCap(){
+  $$("[data-cap]").forEach(function(e){e.classList.toggle("off",!capOn);});
+  $$(".capbtn").forEach(function(b){b.textContent=capOn?t("cap_off"):t("cap_on");});
+  $$(".dsbtn").forEach(function(b){b.textContent=ds?t("ds_off"):t("ds_on");});
+  $$(".dsnote").forEach(function(e){e.textContent=ds?t("ds_note"):"";});
+  if(window.refreshSims)window.refreshSims();
+}
+/* 코스 선택: 3분·10분·전체가 실제로 다르게 동작 */
+var course=ls("sum_course")||"";
+function applyCourse(){
+  var h=document.documentElement;if(course)h.setAttribute("data-course",course);else h.removeAttribute("data-course");
+  $$(".course").forEach(function(a){a.classList.toggle("sel",a.dataset.course===course);});
+  $$("[data-zone-note]").forEach(function(e){
+    var z=e.dataset.zoneNote,k="";
+    if(course==="short")k=z==="inhale"?"cn_s_i":"cn_s_o";else if(course==="mid")k="cn_m";else if(course==="full")k="cn_f";
+    e.textContent=k?t(k):"";
+  });
+  var n=$("#inNext");if(course==="short"){n.setAttribute("href","#cards");n.textContent=t("next_short");}else{n.setAttribute("href","#dive");n.textContent=t("i_next");}
+}
+/* 오늘 일정 */
+var plan={};try{plan=JSON.parse(ls("sum_plan")||"{}")||{};}catch(e){plan={};}
+function renderToday(){
+  $$(".chips").forEach(function(box){
+    var slot=box.dataset.slot;box.innerHTML="";
+    [["web","p_web",false],["pop","p_pop",true],["other","p_other",false]].forEach(function(o){
+      var b=document.createElement("button");b.className="chip"+(plan[slot]===o[0]?" sel":"");b.textContent=t(o[1]);
+      if(o[2])b.disabled=true;else{b.dataset.slot=slot;b.dataset.v=o[0];}
+      box.appendChild(b);
+    });
+  });
+  var lab={web:t("p_web"),other:t("p_other")};
+  $("#planSum").textContent=(plan.am||plan.pm)?t("p_sum").replace("{a}",lab[plan.am]||t("p_unset")).replace("{p}",lab[plan.pm]||t("p_unset")):t("p_none");
+}
+function apply(){
+  document.documentElement.lang=lang;
+  $$("[data-i]").forEach(function(e){if(!e.classList.contains("capbtn"))e.textContent=t(e.dataset.i);});
+  $$("#langs button").forEach(function(b){b.classList.toggle("on",b.dataset.l===lang);});
+  renderPicks();renderCards();renderShare();renderIntro();setCap();applyCourse();renderToday();
+}
+
+/* 이벤트 */
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-pick]");
+  if(el){var id=el.dataset.pick;if(!got[id]){got[id]=1;ls("sum_got",JSON.stringify(Object.keys(got)));renderPicks();renderCards();renderShare();toast(t("got"));}return;}
+  el=e.target.closest("[data-open]");if(el){openCard(el.dataset.open);return;}
+  el=e.target.closest("#langs button");if(el){lang=el.dataset.l;ls("sum_lang",lang);apply();return;}
+  el=e.target.closest(".capbtn");if(el){capOn=!capOn;setCap();return;}
+  if(e.target.closest("#newBtn")){$("#intro").classList.toggle("show");return;}
+  if(e.target.closest("#burger")){setNav(!$("#nav").classList.contains("open"));return;}
+  if(e.target.closest("nav a")||e.target.id==="navShade"){setNav(false);return;}
+  if(e.target.id==="modal"||e.target.closest(".x")){closeCard();return;}
+});
+function setNav(o){
+  $("#nav").classList.toggle("open",o);$("#navShade").classList.toggle("show",o);
+  var b=$("#burger");b.setAttribute("aria-expanded",o);b.textContent=o?"✕":"☰";
+}
+window.addEventListener("resize",function(){if(innerWidth>900)setNav(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeCard();setNav(false);}});
+document.addEventListener("click",function(e){
+  var cs=e.target.closest(".course");if(cs){course=cs.dataset.course;ls("sum_course",course);applyCourse();}
+  var ch=e.target.closest(".chip[data-v]");if(ch){var s=ch.dataset.slot;plan[s]=(plan[s]===ch.dataset.v)?"":ch.dataset.v;ls("sum_plan",JSON.stringify(plan));renderToday();}
+  if(e.target.closest(".dsbtn")){ds=!ds;ls("sum_ds",ds?"1":"0");setCap();toast(ds?t("ds_note"):t("ds_off"));}
+  if(e.target.closest("#xl")){xl=!xl;ls("sum_xl",xl?"1":"0");document.documentElement.classList.toggle("xl",xl);$("#xl").setAttribute("aria-pressed",xl);toast(xl?t("xl_on"):t("xl_off"));}
+});
+document.addEventListener("change",function(e){
+  if(e.target.name==="ln"){line=+e.target.value;ls("sum_line",line);renderShare();}
+});
+function openCard(id){
+  var c=CARDS.filter(function(x){return x.id===id;})[0];
+  $("#sheet").innerHTML='<button class="x" aria-label="close">×</button><div class="tag" style="margin:0">'+ZN[c.zone][lang]+'</div><p class="w">'+c.w+'</p>'+
+   '<dl><dt>'+t("m_pron")+'</dt><dd>'+c.p+'</dd><dt>'+t("m_mean")+'</dt><dd>'+c.m[lang]+'</dd>'+
+   (lang!=="ko"?'<dt>한국어</dt><dd>'+c.m.ko+'</dd>':'')+(lang!=="en"?'<dt>English</dt><dd>'+c.m.en+'</dd>':'')+(lang!=="zh"?'<dt>中文</dt><dd>'+c.m.zh+'</dd>':'')+
+   '<dt>'+t("m_where")+'</dt><dd>'+ZN[c.zone][lang]+'</dd></dl>'+
+   '<button class="btn b3" disabled>'+t("m_listen")+'</button><p style="font-size:12.5px;color:var(--mu);margin:14px 0 0">'+t("f_sample")+'</p>';
+  $("#modal").classList.add("show");
+}
+function closeCard(){$("#modal").classList.remove("show");}
+
+/* 공유 */
+function shareUrl(){return location.href.split("#")[0]+"#share";}
+function copyText(s,ok){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){toast(ok);},function(){fb();});}else fb();
+  function fb(){var a=document.createElement("textarea");a.value=s;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast(ok);}catch(e){}document.body.removeChild(a);}
+}
+$("#bCopy").onclick=function(){copyText(shareUrl(),t("s_copied"));};
+$("#bPass").onclick=function(){
+  var d={title:"숨 — "+t("hero_sub"),text:t(["l1","l2","l3"][line]),url:shareUrl()};
+  if(navigator.share){navigator.share(d).catch(function(){});}else copyText(shareUrl(),t("s_copied"));
+};
+$("#bSave").onclick=function(){
+  var W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;var x=cv.getContext("2d");
+  var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#173A41");g.addColorStop(1,"#0f2a30");x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle="#BF6B3A";x.fillRect(90,0,90,8);
+  var serif='"Noto Serif KR","Batang",serif';
+  x.fillStyle="#DCEAEA";x.font="600 120px "+serif;x.fillText("숨",90,230);
+  x.fillStyle="#9DB0B1";x.font="32px "+serif;x.fillText(t("hero_sub"),90,290);
+  x.fillStyle="#DCEAEA";x.font="500 54px "+serif;
+  wrap(x,t(["l1","l2","l3"][line]),90,620,W-180,86);
+  var w=CARDS.filter(function(c){return got[c.id];}).map(function(c){return c.w;});
+  x.fillStyle="#9DB0B1";x.font="26px "+serif;x.fillText(t("s_words"),90,1090);
+  x.fillStyle="#DCEAEA";x.font="500 40px "+serif;wrap(x,w.length?w.join(" · "):t("s_none"),90,1150,W-180,56);
+  x.fillStyle="#6f8f93";x.font="24px "+serif;x.fillText(location.host||"sum",90,1290);
+  cv.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="sum-card.png";document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href);},1500);toast(t("s_saved"));});
+};
+function wrap(x,s,px,py,mw,lh){var ch=s.split(""),ln="",y=py;for(var i=0;i<ch.length;i++){var tst=ln+ch[i];if(x.measureText(tst).width>mw&&ln){x.fillText(ln,px,y);ln=ch[i];y+=lh;}else ln=tst;}x.fillText(ln,px,y);}
+
+/* 스크롤: 메뉴 강조, 진행선, 마지막 위치 저장 */
+var secs=$$("main section"),links=$$("nav a");
+function onScroll(){
+  var h=document.documentElement,sc=h.scrollTop,max=h.scrollHeight-h.clientHeight;
+  $("#bar").style.width=(max>0?sc/max*100:0)+"%";
+  var cur=secs[0].id,mid=sc+innerHeight*0.35;
+  secs.forEach(function(s){if(s.offsetTop<=mid)cur=s.id;});
+  if(cur==="walk")cur="start";
+  links.forEach(function(a){a.classList.toggle("on",a.dataset.s===cur);});
+  if(ZN[cur]&&cur!==onScroll.last){onScroll.last=cur;ls("sum_last",cur);}
+}
+addEventListener("scroll",onScroll,{passive:true});addEventListener("resize",onScroll);
+
+/* 시연용 플레이어: 소리 없이 샘플 자막만 흐름 */
+var CAP={
+ko:{inhale:["(샘플 자막) 이른 아침, 물가에서 준비하는 장면이에요.","(샘플 자막) 테왁과 망사리를 챙겨요.","(샘플 자막) 해녀의 실제 이야기가 이 자리에 들어가요."],
+    dive:["(샘플 자막) 물속은 소리가 줄어들어요.","(샘플 자막) 숨을 멈추고 천천히 내려가요.","(샘플 자막) 해녀의 실제 이야기가 이 자리에 들어가요."],
+    exhale:["(샘플 자막) 물 밖으로 나와 숨을 길게 내쉬어요.","(샘플 자막) 불턱에 모여 몸을 녹여요.","(샘플 자막) 해녀의 실제 이야기가 이 자리에 들어가요."]},
+en:{inhale:["(Sample subtitle) Early morning, preparing by the water.","(Sample subtitle) Gathering the gourd float and the net bag.","(Sample subtitle) A haenyeo's real story will go here."],
+    dive:["(Sample subtitle) Underwater, the sound fades.","(Sample subtitle) Holding breath, going down slowly.","(Sample subtitle) A haenyeo's real story will go here."],
+    exhale:["(Sample subtitle) Back above water, breathing out long.","(Sample subtitle) Gathering at the stone shelter to warm up.","(Sample subtitle) A haenyeo's real story will go here."]},
+zh:{inhale:["（示例字幕）清晨，在水边做准备。","（示例字幕）带上浮瓢和网袋。","（示例字幕）这里将放入海女的真实故事。"],
+    dive:["（示例字幕）水下，声音渐渐变小。","（示例字幕）屏住呼吸，慢慢下潜。","（示例字幕）这里将放入海女的真实故事。"],
+    exhale:["（示例字幕）浮出水面，长长地呼气。","（示例字幕）聚在石墙边取暖。","（示例字幕）这里将放入海女的真实故事。"]}};
+var DUR=24,sims=[];
+function mmss(s){s=Math.floor(s);return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2);}
+$$(".voice").forEach(function(v){
+  var s={zone:v.closest("section").id,pos:0,on:false,iv:null,btn:$(".play",v),fill:$(".track i",v),tm:$(".time",v),cap:$("[data-cap]",v)};
+  s.paint=function(){
+    s.fill.style.width=(s.pos/DUR*100)+"%";
+    s.tm.textContent=mmss(s.pos)+(ds?" · "+t("ds_low"):"");
+    s.btn.textContent=s.on?"❚❚":"▶";
+    s.cap.textContent=(s.on||s.pos>0)?CAP[lang][s.zone][Math.min(2,Math.floor(s.pos/8))]:t("cap_txt");
+  };
+  s.stop=function(){s.on=false;clearInterval(s.iv);s.paint();};
+  s.btn.onclick=function(){
+    if(s.on){s.stop();return;}
+    sims.forEach(function(o){if(o!==s)o.stop();});
+    if(s.pos>=DUR)s.pos=0;
+    s.on=true;s.iv=setInterval(function(){s.pos+=0.25;if(s.pos>=DUR){s.pos=DUR;s.stop();return;}s.paint();},250);s.paint();
+  };
+  sims.push(s);
+});
+window.refreshSims=function(){sims.forEach(function(s){s.paint();});};
+
+/* 물숨: 숨 참기 (누르고 있는 동안 어두워짐) */
+var hb=$("#holdBtn"),hm=$("#holdMsg"),hv=null,hs=0,holding=false;
+function hstart(){if(holding)return;holding=true;hs=0;$("#dive").classList.add("holding");hm.textContent=t("h_hold").replace("{s}",0);
+  hv=setInterval(function(){hs+=0.1;hm.textContent=t("h_hold").replace("{s}",Math.floor(hs));},100);}
+function hend(){if(!holding)return;holding=false;clearInterval(hv);$("#dive").classList.remove("holding");
+  var m=t("h_done").replace("{s}",Math.floor(hs));hm.removeAttribute("data-i");hm.textContent=m;toast(m);}
+hb.addEventListener("pointerdown",function(e){e.preventDefault();hstart();});
+["pointerup","pointerleave","pointercancel"].forEach(function(n){hb.addEventListener(n,hend);});
+hb.addEventListener("keydown",function(e){if((e.key===" "||e.key==="Enter")&&!e.repeat){e.preventDefault();hstart();}});
+hb.addEventListener("keyup",function(e){if(e.key===" "||e.key==="Enter")hend();});
+hb.addEventListener("blur",hend);hb.addEventListener("contextmenu",function(e){e.preventDefault();});
+
+$("#xl").setAttribute("aria-pressed",xl);
+apply();onScroll();
+})();
+</script>
+</body>
+</html>

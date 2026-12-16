@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>숨 — 콘셉트 보드</title>
+<style>
+  :root{--stone:#25343A;--deep:#173A41;--sea:#3F6A71;--mist:#9DB0B1;--sand:#DCEAEA;--bg:#EEF4F4;--tewak:#BF6B3A;--ink:#25343a;--mu:#5b7075;--line:#BFD1D3}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+  .serif{font-family:"Noto Serif KR","Batang","Nanum Myeongjo",serif}
+  .wrap{max-width:1360px;margin:0 auto;padding:22px 44px 12px}
+  header{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding-bottom:12px}
+  .eyebrow{font-size:12px;letter-spacing:3px;color:var(--mu);margin-bottom:6px}
+  h1{margin:0;font-weight:600;font-size:34px;letter-spacing:1px;color:var(--deep)}
+  .one{max-width:560px;font-size:15px;color:var(--ink);text-align:right}
+  .kw{margin-top:6px;font-size:13px;letter-spacing:6px;color:var(--sea)}
+  .wave{display:block;width:100%;height:14px;margin:2px 0 16px}
+  .grid{display:grid;grid-template-columns:1fr 1.25fr 1.1fr;gap:44px}
+  h2{margin:0 0 12px;font-weight:500;font-size:12.5px;letter-spacing:3px;color:var(--mu);border-bottom:1px solid var(--line);padding-bottom:6px}
+  /* 색 */
+  .sw{display:flex;flex-direction:column}
+  .c{display:flex;align-items:center;gap:14px;padding:7px 0;border-bottom:1px solid #D3E2E3}
+  .chip{flex:none;width:52px;height:34px;border-radius:2px}
+  .c b{font-weight:600;font-size:14.5px;color:var(--ink)} .c small{display:block;font-size:12px;color:var(--mu);line-height:1.3}
+  .c code{margin-left:auto;font-size:12px;color:var(--mu);letter-spacing:1px}
+  .note{font-size:12.5px;color:var(--mu);margin:8px 0 0}
+  .zones{display:flex;height:54px;margin-top:14px;border-radius:2px;overflow:hidden}
+  .zones div{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 14px;font-size:14px;letter-spacing:2px}
+  .zones small{font-size:11.5px;letter-spacing:0;opacity:.85}
+  .z1{background:linear-gradient(90deg,#DCEAEA,#B9D3D5);color:var(--stone)}
+  .z2{background:linear-gradient(90deg,#3F6A71,#0f2a30);color:#e8f0f0}
+  .z3{background:linear-gradient(90deg,#3F6A71,#A9C7C9);color:#fff}
+  /* 버튼 */
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+  .btn{font:500 14.5px inherit;font-family:inherit;letter-spacing:1px;padding:10px 20px;border-radius:3px;cursor:pointer;transition:background .25s,color .25s}
+  .b1{background:var(--deep);color:#F4FAFA;border:1px solid var(--deep)} .b1:hover{background:var(--sea);border-color:var(--sea)}
+  .b2{background:transparent;color:var(--deep);border:1px solid var(--deep)} .b2:hover{background:var(--deep);color:#F4FAFA}
+  .b3{background:transparent;color:var(--sea);border:none;border-bottom:1px solid var(--sea);border-radius:0;padding:10px 2px}
+  .b4{background:transparent;color:var(--tewak);border:1px solid var(--tewak)} .b4:hover{background:var(--tewak);color:#fff}
+  .lang{display:flex;gap:18px;margin-bottom:12px;font-size:14px}
+  .lang button{border:0;background:none;padding:2px 0;font:inherit;font-family:inherit;color:var(--mu);cursor:pointer;letter-spacing:1px}
+  .lang button.on{color:var(--deep);border-bottom:1px solid var(--deep)}
+  .nav{display:flex;gap:26px;align-items:center;font-size:13.5px;letter-spacing:2px;color:var(--mu);padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .nav .cur{color:var(--deep);font-weight:700} .nav .cur:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--tewak);margin-right:8px}
+  .nav .sp{margin-left:auto;letter-spacing:1px}
+  /* 카드 */
+  .cards{display:flex;gap:14px}
+  .tc{flex:1;background:#F8FBFB;border:1px solid var(--line);padding:14px 14px 10px;position:relative;transition:box-shadow .3s,transform .3s}
+  .tc:hover{box-shadow:0 8px 20px rgba(23,58,65,.12);transform:translateY(-2px)}
+  .tc:before{content:"";position:absolute;left:14px;top:0;width:22px;height:2px;background:var(--tewak)}
+  .tc .z{font-size:11.5px;letter-spacing:2px;color:var(--mu);margin-top:4px}
+  .tc .w{font-size:27px;font-weight:600;color:var(--deep);margin:6px 0 0;line-height:1.25}
+  .tc .p{font-size:12px;color:var(--mu);letter-spacing:1px;margin-bottom:8px}
+  .tc .m{font-size:13.5px;color:var(--ink);line-height:1.55}
+  .tc .tr{margin-top:8px;font-size:11.5px;color:var(--mu);border-top:1px solid #D3E2E3;padding-top:6px;line-height:1.5}
+  .tc.lock{background:transparent;border-style:dashed;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--mist)}
+  .tc.lock:before{display:none} .tc.lock .w{color:var(--mist);font-weight:400;font-size:34px;margin:0}
+  /* 안내 */
+  .say{display:flex;flex-direction:column;gap:0}
+  .say div{padding:9px 0 9px 20px;border-left:1px solid var(--sea);position:relative}
+  .say div:before{content:"";position:absolute;left:-4px;top:19px;width:7px;height:7px;border-radius:50%;background:var(--bg);border:1px solid var(--sea)}
+  .say div.w:before{background:var(--tewak);border-color:var(--tewak)}
+  .say p{margin:0;font-size:17px;color:var(--deep);font-weight:500}
+  .say small{font-size:11.5px;letter-spacing:2px;color:var(--mu)}
+  .eg{font-size:12.5px;color:var(--mu);margin-top:10px;line-height:1.7}
+  .dont{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:12.5px;color:var(--mu);line-height:1.7}
+  .dont b{color:#8a4a3a;font-weight:600;letter-spacing:1px} .dont s{text-decoration-color:#b88}
+  footer{margin-top:14px;padding-top:8px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mu);display:flex;justify-content:space-between;letter-spacing:.5px}
+  @media(max-width:1000px){.grid{grid-template-columns:1fr;gap:26px}header{flex-direction:column;align-items:flex-start}.one{text-align:left}.cards{flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><div class="eyebrow">CONCEPT BOARD · 온라인 전시 웹사이트</div><h1 class="serif">숨 — 바당이 내어 준 시간</h1></div>
+    <div class="one">숨의 리듬을 따라 스크롤하며 해녀의 목소리를 듣고,<br>제주어 용어 카드를 모아 내 카드로 남기는 온라인 전시.
+      <div class="kw">고요 · 깊이 · 온기</div></div>
+  </header>
+  <svg class="wave" viewBox="0 0 1280 14" preserveAspectRatio="none"><path d="M0 7 Q 40 0 80 7 T 160 7 T 240 7 T 320 7 T 400 7 T 480 7 T 560 7 T 640 7 T 720 7 T 800 7 T 880 7 T 960 7 T 1040 7 T 1120 7 T 1200 7 T 1280 7" fill="none" stroke="#9DB0B1" stroke-width="1"/></svg>
+
+  <div class="grid">
+    <section>
+      <h2>색</h2>
+      <div class="sw">
+        <div class="c"><span class="chip" style="background:var(--sea)"></span><div><b>바다</b><small>링크 · 안내 문구</small></div><code>#3F6A71</code></div>
+        <div class="c"><span class="chip" style="background:var(--deep)"></span><div><b>깊은 바다</b><small>물숨 · 주요 버튼 · 푸터</small></div><code>#173A41</code></div>
+        <div class="c"><span class="chip" style="background:var(--mist)"></span><div><b>해무</b><small>보조 · 선 · 잠긴 카드</small></div><code>#9DB0B1</code></div>
+        <div class="c"><span class="chip" style="background:var(--sand);border:1px solid var(--line)"></span><div><b>물빛</b><small>카드 · 들숨 바탕 (글자 #25343A)</small></div><code>#DCEAEA</code></div>
+        <div class="c"><span class="chip" style="background:var(--tewak)"></span><div><b>바랜 테왁</b><small>작은 점 하나로만 강조</small></div><code>#BF6B3A</code></div>
+      </div>
+      <div class="zones"><div class="z1 serif">들숨<small>맑은 새벽 물빛</small></div><div class="z2 serif">물숨<small>깊고 조용함</small></div><div class="z3 serif">날숨<small>밝아 오는 바다</small></div></div>
+      <p class="note">강한 색은 쓰지 않고, 주황은 표식으로만 둡니다.</p>
+    </section>
+
+    <section>
+      <h2>버튼과 카드</h2>
+      <div class="btns">
+        <button class="btn b1">숨 고르고 시작하기</button>
+        <button class="btn b2">다음 존으로</button>
+        <button class="btn b3">자막 켜기</button>
+        <button class="btn b4">내 카드 보기</button>
+      </div>
+      <div class="lang" id="lang"><button class="on">한국어</button><button>English</button><button>中文</button></div>
+      <div class="nav serif"><span class="cur">들숨</span><span>물숨</span><span>날숨</span><span class="sp">내 카드 3 · 언어</span></div>
+      <div class="cards" style="margin-top:16px">
+        <div class="tc"><div class="z">들숨 · 도구</div><div class="w serif">테왁</div><div class="p">te-wak</div><div class="m">바다에 띄워 몸을 기대는 박</div><div class="tr">EN float gourd<br>中文 浮瓢</div></div>
+        <div class="tc"><div class="z">날숨 · 소리</div><div class="w serif">숨비소리</div><div class="p">sum-bi-so-ri</div><div class="m">물 밖으로 나와 내쉬는 숨소리</div><div class="tr">EN breath-release whistle<br>中文 出水呼气声</div></div>
+        <div class="tc lock"><div class="w serif">·</div><div style="font-size:12.5px;letter-spacing:1px">물숨에서 만나요</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>안내 문구 · 테왁의 한 줄</h2>
+      <div class="say">
+        <div class="w"><p class="serif">숨을 고르고, 천천히 내려가 보세요.</p><small>시작</small></div>
+        <div><p class="serif">여기서부터는 어두워져요.</p><small>물숨</small></div>
+        <div><p class="serif">카드 한 장을 주웠어요.</p><small>카드 줍기</small></div>
+        <div><p class="serif">오늘의 숨을 카드에 담아 가세요.</p><small>공유</small></div>
+      </div>
+      <div class="eg">EN · Take a breath, and go down slowly.<br>中文 · 先深呼吸，再慢慢潜下去。</div>
+      <div class="dont"><b>쓰지 않아요</b><br><s>"사라져 가는 전통을 지켜 주세요!"</s><br><s>"축하해요! 카드 3장 획득!"</s><br>한 번에 한 문장, 느낌표 없이, 해녀의 말을 가로채지 않기.</div>
+    </section>
+  </div>
+
+  <footer><span>근거: docs/콘셉트.md · 색과 문구는 제안(확정 전) · 용어 뜻·번역은 샘플(검증 전)</span><span>한 방향 스크롤 · 존마다 주소 · 한국어 / English / 中文</span></footer>
+</div>
+<script>
+document.querySelectorAll('#lang button').forEach(function(b){b.onclick=function(){document.querySelectorAll('#lang button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');};});
+</script>
+</body>
+</html>
