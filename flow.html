@@ -1,0 +1,227 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>숨 — 메뉴 구조도 (길 지도)</title>
+<style>
+  :root{--bas:#2C2D2F;--teal:#1B464E;--orange:#E9732A;--wood:#8B5E3C;--paper:#E8DFCF;--bg:#F6F1E7;--mu:#7a756b}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--bas);font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;line-height:1.5}
+  .wrap{max-width:1280px;margin:0 auto;padding:28px 18px 48px}
+  h1{margin:0 0 4px;font-size:28px;color:var(--teal)}
+  .sub{margin:0 0 16px;color:var(--mu);font-size:15px}
+
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+  .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
+  .chip i{width:22px;height:14px;border-radius:4px;display:inline-block}
+
+  .global{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:2px dashed var(--wood);border-radius:16px;background:#fff;padding:10px 16px;margin-bottom:18px}
+  .global b{color:var(--wood);font-size:15px}
+  .g{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
+  .g span{font-size:26px}
+
+  .route{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .stop{display:flex;flex-direction:column;gap:12px}
+  .head{position:relative;text-align:center;padding-bottom:6px}
+  .head .no{width:48px;height:48px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:800;position:relative;z-index:1}
+  .head h3{margin:0;font-size:18px}
+  .head p{margin:0;font-size:13px;color:var(--mu)}
+  .stop:not(:last-child) .head::after{content:"";position:absolute;top:21px;left:calc(50% + 28px);right:calc(-50% - 14px + 28px);height:5px;background:var(--teal);border-radius:3px}
+  .stop:not(:last-child) .head::before{content:"";position:absolute;top:13px;right:calc(-50% - 14px + 22px);border-left:14px solid var(--teal);border-top:11px solid transparent;border-bottom:11px solid transparent;z-index:2}
+
+  .tile{border-radius:16px;background:#fff;padding:14px 8px 12px;text-align:center;position:relative}
+  .tile .ic{font-size:44px;line-height:1.1}
+  .tile .t{margin-top:6px;font-size:17px;font-weight:800}
+  .tile .d{font-size:13.5px;color:#555}
+  .tile .n{position:absolute;top:8px;left:8px;width:24px;height:24px;border-radius:50%;color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .must{border:3.5px solid var(--teal)} .must .n{background:var(--teal)}
+  .nice{border:2.5px dashed var(--wood)} .nice .n{background:var(--wood)}
+  .base{border:1.5px solid #bdb6a6;background:var(--paper)} .base .t,.base .d{color:var(--mu)}
+
+  .tabs{margin:26px auto 0;max-width:560px;background:var(--paper);border:3px solid var(--teal);border-radius:22px;padding:10px 12px 12px}
+  .tabs .cap{text-align:center;font-size:14px;font-weight:800;color:var(--teal);margin-bottom:8px}
+  .tabrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .tab{background:#fff;border:2.5px solid var(--teal);border-radius:14px;text-align:center;padding:8px 4px}
+  .tab span{font-size:30px;display:block;line-height:1.2}
+  .tab b{font-size:15px}
+
+  .why{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .why h2{grid-column:1/-1;margin:0;font-size:20px;color:var(--teal)}
+  .why div{background:#fff;border-radius:16px;padding:16px;border-top:5px solid var(--orange)}
+  .why .em{font-size:34px}
+  .why b{display:block;font-size:17px;margin:4px 0 2px}
+  .why p{margin:0;font-size:14.5px;color:#444}
+  .note{margin-top:16px;font-size:12.5px;color:var(--mu)}
+
+  .sec{margin:44px 0 4px;font-size:24px;color:var(--teal)}
+  .uflow{max-width:860px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+  .fn{width:100%;max-width:340px;background:#fff;border:2.5px solid var(--teal);border-radius:18px;padding:12px 14px;text-align:center;position:relative}
+  .fn .ic{font-size:34px;line-height:1.1;display:block}
+  .fn b{display:block;font-size:17px}
+  .fn span.s{display:block;font-size:13.5px;color:#555}
+  .fn.start{background:#dfe9ec;border-color:#5b7f88}
+  .fn.dec{background:#FFF1E3;border:3px solid var(--orange);border-radius:999px;padding:12px 22px}
+  .fn.dec b{color:#b8500f}
+  .fn.lost{border:3.5px solid #d93025;background:#fff6f5}
+  .fn.end{background:var(--teal);color:#fff;border-color:var(--teal)}
+  .fn.end span.s{color:#cfe0e0}
+  .bang{position:absolute;top:-12px;right:-10px;width:30px;height:30px;border-radius:50%;background:#d93025;color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  .pain{display:block;margin-top:6px;font-style:normal;font-size:13.5px;font-weight:800;color:#d93025}
+  .ar{font-size:26px;line-height:1;color:var(--teal);padding:4px 0}
+  .branches{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:2px 0}
+  .col{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.55);border-radius:20px;padding:12px 10px}
+  .col .lab{font-size:15px;font-weight:800;background:var(--orange);color:#fff;border-radius:999px;padding:4px 16px;margin-bottom:10px}
+  .col .fn{max-width:none}
+  .fixes{margin-top:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .fixes h3{grid-column:1/-1;margin:0;font-size:19px;color:#d93025}
+  .fixes div{background:#fff;border-radius:14px;border-top:5px solid #d93025;padding:12px 14px}
+  .fixes b{display:block;font-size:15.5px}
+  .fixes p{margin:2px 0 0;font-size:14px;color:#444}
+  .chip.red{color:#d93025}
+  .chip.grn{color:#1e7e34}
+  .fn.fixed{border:3.5px solid #1e7e34;background:#f2faf4}
+  .bang.ok{background:#1e7e34}
+  .was{display:block;margin-top:6px;font-size:12.5px;color:#d93025;text-decoration:line-through;font-style:normal}
+  .now{display:block;font-size:14px;font-weight:800;color:#1e7e34;font-style:normal}
+  .fixes.ok h3{color:#1e7e34}
+  .fixes.ok div{border-top-color:#1e7e34}
+  @media (max-width:900px){
+    .branches{grid-template-columns:1fr}
+    .fixes{grid-template-columns:1fr 1fr}
+    .route{grid-template-columns:1fr;gap:10px}
+    .stop{flex-direction:row;align-items:center;flex-wrap:wrap;gap:10px;background:rgba(255,255,255,.55);border-radius:18px;padding:10px}
+    .stop:not(:last-child) .head::after,.stop:not(:last-child) .head::before{display:none}
+    .head{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:0}
+    .head .no{margin:0;flex:none}
+    .tile{flex:1 1 130px}
+    .why{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>숨 — 앱 메뉴 구조도</h1>
+  <p class="sub">전시를 걷는 순서가 곧 메뉴입니다 · 핵심 페르소나 한서윤</p>
+
+  <div class="legend">
+    <span class="chip"><i style="border:3px solid var(--teal);background:#fff"></i>꼭 필요</span>
+    <span class="chip"><i style="border:2px dashed var(--wood);background:#fff"></i>있으면 좋음</span>
+    <span class="chip"><i style="border:1.5px solid #bdb6a6;background:var(--paper)"></i>기존 기획 화면</span>
+  </div>
+
+  <div class="global">
+    <b>어디서나 · 화면 위쪽</b>
+    <div class="g"><span>🌐</span>언어 전환 <small style="color:var(--wood)">③</small></div>
+    <div class="g"><span>🔠</span>큰 글씨 <small style="color:var(--wood)">⑨</small></div>
+    <small style="color:var(--mu);margin-left:auto">있으면 좋음</small>
+  </div>
+
+  <div class="route">
+    <div class="stop">
+      <div class="head"><div class="no" style="background:var(--mu)">1</div><div><h3>입구</h3><p>링크로 들어옴</p></div></div>
+      <div class="tile base"><div class="ic">📱</div><div class="t">SNS 카드</div><div class="d">링크로 입장</div></div>
+      <div class="tile nice"><span class="n">6</span><div class="ic">📷</div><div class="t">현장 QR</div><div class="d">이어 보기</div></div>
+      <div class="tile nice"><span class="n">11</span><div class="ic">📍</div><div class="t">오늘 가기</div><div class="d">시간·위치·실내</div></div>
+    </div>
+    <div class="stop">
+      <div class="head"><div class="no" style="background:var(--teal)">2</div><div><h3>시작</h3><p>처음 만나기</p></div></div>
+      <div class="tile must"><span class="n">1</span><div class="ic">🌱</div><div class="t">처음 만나기</div><div class="d">3분 입문</div></div>
+      <div class="tile must"><span class="n">1</span><div class="ic">▶️</div><div class="t">이어 걷기</div><div class="d">어제 본 곳부터</div></div>
+      <div class="tile must"><span class="n">2</span><div class="ic">⏱️</div><div class="t">코스 고르기</div><div class="d">3분·10분·전체</div></div>
+    </div>
+    <div class="stop">
+      <div class="head"><div class="no" style="background:var(--orange)">3</div><div><h3>들숨</h3><p>숨을 모은다</p></div></div>
+      <div class="tile must"><span class="n">2</span><div class="ic">🎙️</div><div class="t">해녀 이야기</div><div class="d">인터뷰·음성</div></div>
+      <div class="tile nice"><span class="n">7</span><div class="ic">🧺</div><div class="t">도구 만져 보기</div><div class="d">돌려 보기</div></div>
+    </div>
+    <div class="stop">
+      <div class="head"><div class="no" style="background:var(--teal)">4</div><div><h3>물숨</h3><p>숨을 참는다</p></div></div>
+      <div class="tile must"><span class="n">2</span><div class="ic">🎙️</div><div class="t">해녀 이야기</div><div class="d">인터뷰·음성</div></div>
+      <div class="tile base"><div class="ic">🌊</div><div class="t">몰입 연출</div><div class="d">점점 깊어짐</div></div>
+    </div>
+    <div class="stop">
+      <div class="head"><div class="no" style="background:var(--wood)">5</div><div><h3>날숨</h3><p>숨을 터뜨린다</p></div></div>
+      <div class="tile must"><span class="n">2</span><div class="ic">🎙️</div><div class="t">해녀 이야기</div><div class="d">인터뷰·음성</div></div>
+      <div class="tile must"><span class="n">4</span><div class="ic">🃏</div><div class="t">용어 카드 줍기</div><div class="d">눌러서 모으기</div></div>
+    </div>
+    <div class="stop">
+      <div class="head"><div class="no" style="background:var(--bas)">6</div><div><h3>마무리</h3><p>내 카드</p></div></div>
+      <div class="tile must"><span class="n">4</span><div class="ic">🗂️</div><div class="t">내 컬렉션</div><div class="d">모은 카드</div></div>
+      <div class="tile must"><span class="n">5</span><div class="ic">📤</div><div class="t">공유 카드</div><div class="d">SNS에 올리기</div></div>
+      <div class="tile nice"><span class="n">12</span><div class="ic">📝</div><div class="t">오늘 일정</div><div class="d">저장·링크 보내기</div></div>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <div class="cap">하단 탭 3개 · 어디서든 이동</div>
+    <div class="tabrow">
+      <div class="tab"><span>🚶</span><b>걷기</b></div>
+      <div class="tab"><span>🗂️</span><b>내 카드</b></div>
+      <div class="tab"><span>📤</span><b>공유</b></div>
+    </div>
+  </div>
+
+  <div class="why">
+    <h2>왜 이렇게 만들었나</h2>
+    <div><span class="em">🚶</span><b>길을 따라 걷기</b><p>전시가 한 방향이라 메뉴도 한 길입니다. 고를 필요 없이 앞으로만 가면 됩니다.</p></div>
+    <div><span class="em">🔁</span><b>서윤의 흐름 그대로</b><p>입문 → 이야기 → 카드 → 공유. SNS로 들어와 SNS로 나갑니다.</p></div>
+    <div><span class="em">🧭</span><b>길을 잃지 않게</b><p>하단 탭 3개로 언제든 돌아옵니다. 점선 기능은 길을 막지 않게 얹었습니다.</p></div>
+  </div>
+  <h2 class="sec">☔ 둘째 날 아침, 비 오는 날 — 오늘 일정 정하기</h2>
+  <p class="sub">한서윤 · 숙소 침대 · 밖 일정이 비로 막힌 상황에서 앱을 열어 오늘 할 일을 정할 때까지</p>
+  <div class="legend">
+    <span class="chip"><i style="border:2.5px solid var(--teal);background:#fff"></i>화면</span>
+    <span class="chip"><i style="border:3px solid var(--orange);background:#FFF1E3;border-radius:999px"></i>선택 지점</span>
+    <span class="chip grn"><i style="border:3px solid #1e7e34;background:#f2faf4"></i>고친 지점 (전에는 헤맬 지점)</span>
+  </div>
+
+  <div class="uflow">
+    <div class="fn start"><span class="ic">🌧️</span><b>비 오는 둘째 날 아침</b><span class="s">밖 일정 취소, 뭐 하지?</span></div>
+    <div class="ar">↓</div>
+    <div class="fn"><span class="ic">📱</span><b>앱 열기</b><span class="s">어제 본 SNS 카드 링크</span></div>
+    <div class="ar">↓</div>
+    <div class="fn fixed"><span class="bang ok">✓</span><span class="ic">🚶</span><b>홈 · 걷기 탭</b><span class="s">▶️ 이어 걷기 버튼</span><em class="was">어제 본 곳 이어 보기 없음</em><em class="now">어제 본 곳부터 바로 시작</em></div>
+    <div class="ar">↓</div>
+    <div class="fn dec"><b>◆ 오늘 어디서 볼까?</b><span class="s">비 오는 날</span></div>
+    <div class="ar">↓</div>
+
+    <div class="branches">
+      <div class="col">
+        <div class="lab">A · 숙소에서 웹으로</div>
+        <div class="fn"><span class="ic">🌱</span><b>처음 만나기</b><span class="s">3분 입문</span></div>
+        <div class="ar">↓</div>
+        <div class="fn fixed"><span class="bang ok">✓</span><span class="ic">⏱️</span><b>코스 고르기</b><span class="s">3분 · 10분 · 전체</span><em class="was">시간 모름, 건너뛸 수 없음</em><em class="now">시간 보고 골라서 걷기</em></div>
+        <div class="ar">↓</div>
+        <div class="fn"><span class="ic">🃏</span><b>카드 줍기</b><span class="s">마음에 든 용어 모으기</span></div>
+      </div>
+      <div class="col">
+        <div class="lab">B · 현장 팝업으로</div>
+        <div class="fn"><span class="ic">📍</span><b>팝업 가 볼까?</b><span class="s">비 오는 날 실내 전시</span></div>
+        <div class="ar">↓</div>
+        <div class="fn fixed"><span class="bang ok">✓</span><span class="ic">📍</span><b>오늘 가기 카드</b><span class="s">운영시간 · 위치 · 실내 여부</span><em class="was">확인할 화면 없음</em><em class="now">한 카드에서 바로 확인</em></div>
+        <div class="ar">↓</div>
+        <div class="fn"><span class="ic">📷</span><b>현장 QR 안내</b><span class="s">가서 웹과 이어 보기</span></div>
+      </div>
+    </div>
+
+    <div class="ar">↓</div>
+    <div class="fn dec"><b>◆ 오늘 일정은?</b><span class="s">웹만 · 팝업만 · 둘 다</span></div>
+    <div class="ar">↓</div>
+    <div class="fn fixed"><span class="bang ok">✓</span><span class="ic">📝</span><b>오늘 일정</b><span class="s">예: 오전 웹 → 오후 팝업</span><em class="was">저장·전달할 곳 없음</em><em class="now">저장하고 링크로 보내기</em></div>
+    <div class="ar">↓</div>
+    <div class="fn end"><span class="ic">✅</span><b>오늘 계획 끝</b><span class="s">앱 닫고 움직이기</span></div>
+  </div>
+
+  <div class="fixes ok">
+    <h3>✓ 헤맬 지점 4개를 모두 반영했습니다</h3>
+    <div><b>① 이어 걷기</b><p>홈에 버튼을 두어 어제 본 곳부터 시작합니다. (메뉴 구조도 '시작'에 추가)</p></div>
+    <div><b>② 코스 고르기</b><p>"3분 · 10분 · 전체"로 시간을 보고 고릅니다. (메뉴 구조도 '시작'에 추가)</p></div>
+    <div><b>③ 오늘 가기 카드</b><p>운영시간·위치·실내 여부를 한 카드에 둡니다. (메뉴 구조도 '입구'에 추가, 점선)</p></div>
+    <div><b>④ 오늘 일정</b><p>정한 일정을 저장하고 링크로 보냅니다. (메뉴 구조도 '마무리'에 추가, 점선)</p></div>
+  </div>
+
+  <p class="note">번호는 docs/기능목록.md 기준 · 아직 구현 전의 계획 · 근거 숫자는 AI 가상 응답 50건</p>
+</div>
+</body>
+</html>
