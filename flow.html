@@ -16,12 +16,12 @@
   .chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700}
   .chip i{width:22px;height:14px;border-radius:4px;display:inline-block}
 
-  .global{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:2px dashed var(--wood);border-radius:16px;background:#fff;padding:10px 16px;margin-bottom:18px}
+  .global{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:3.5px solid var(--teal);border-radius:16px;background:#fff;padding:10px 16px;margin-bottom:18px}
   .global b{color:var(--wood);font-size:15px}
   .g{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700}
   .g span{font-size:26px}
 
-  .route{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .route{display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
   .stop{display:flex;flex-direction:column;gap:12px}
   .head{position:relative;text-align:center;padding-bottom:6px}
   .head .no{width:48px;height:48px;border-radius:50%;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:800;position:relative;z-index:1}
@@ -84,6 +84,12 @@
   .bang.ok{background:#1e7e34}
   .was{display:block;margin-top:6px;font-size:12.5px;color:#d93025;text-decoration:line-through;font-style:normal}
   .now{display:block;font-size:14px;font-weight:800;color:#1e7e34;font-style:normal}
+  .addm{display:block;margin-top:8px;padding:6px 8px;border-radius:10px;background:#e7f5ea;border:2px solid #1e7e34;color:#1e7e34;font-style:normal;font-weight:800;font-size:13.5px}
+  .chk{width:100%;max-width:860px;margin:10px auto 0;border-collapse:collapse;background:#fff;font-size:14.5px}
+  .chk th,.chk td{border:1px solid #ddd3bf;padding:8px 12px;text-align:left}
+  .chk thead th{background:var(--paper);color:var(--teal)}
+  .chk td:last-child{text-align:center;color:#1e7e34;font-weight:800;width:44px}
+  .fixes.five{grid-template-columns:repeat(5,1fr)}
   .fixes.ok h3{color:#1e7e34}
   .fixes.ok div{border-top-color:#1e7e34}
   @media (max-width:900px){
@@ -111,18 +117,18 @@
   </div>
 
   <div class="global">
-    <b>어디서나 · 화면 위쪽</b>
-    <div class="g"><span>🌐</span>언어 전환 <small style="color:var(--wood)">③</small></div>
-    <div class="g"><span>🔠</span>큰 글씨 <small style="color:var(--wood)">⑨</small></div>
-    <small style="color:var(--mu);margin-left:auto">있으면 좋음</small>
+    <b style="color:var(--teal)">어디서나 · 화면 위쪽</b>
+    <div class="g"><span>🌐</span>언어 전환 <small style="color:var(--teal)">③ 꼭 필요</small></div>
+    <div class="g"><span>🔠</span>큰 글씨 <small style="color:var(--wood)">⑨ 있으면 좋음</small></div>
+    <div class="g"><span>📶</span>데이터 절약 <small style="color:var(--teal)">⑰ 꼭 필요</small></div>
+    
   </div>
 
   <div class="route">
     <div class="stop">
       <div class="head"><div class="no" style="background:var(--mu)">1</div><div><h3>입구</h3><p>링크로 들어옴</p></div></div>
       <div class="tile base"><div class="ic">📱</div><div class="t">SNS 카드</div><div class="d">링크로 입장</div></div>
-      <div class="tile nice"><span class="n">6</span><div class="ic">📷</div><div class="t">현장 QR</div><div class="d">이어 보기</div></div>
-      <div class="tile nice"><span class="n">11</span><div class="ic">📍</div><div class="t">오늘 가기</div><div class="d">시간·위치·실내</div></div>
+      <div class="tile must"><span class="n">13</span><div class="ic">🌐</div><div class="t">언어 고르기</div><div class="d">첫 화면에서 EN·中·한</div></div>
     </div>
     <div class="stop">
       <div class="head"><div class="no" style="background:var(--teal)">2</div><div><h3>시작</h3><p>처음 만나기</p></div></div>
@@ -144,12 +150,20 @@
       <div class="head"><div class="no" style="background:var(--wood)">5</div><div><h3>날숨</h3><p>숨을 터뜨린다</p></div></div>
       <div class="tile must"><span class="n">2</span><div class="ic">🎙️</div><div class="t">해녀 이야기</div><div class="d">인터뷰·음성</div></div>
       <div class="tile must"><span class="n">4</span><div class="ic">🃏</div><div class="t">용어 카드 줍기</div><div class="d">눌러서 모으기</div></div>
+      <div class="tile must"><span class="n">14</span><div class="ic">🔤</div><div class="t">용어 읽기·번역</div><div class="d">발음·영어 뜻</div></div>
     </div>
     <div class="stop">
-      <div class="head"><div class="no" style="background:var(--bas)">6</div><div><h3>마무리</h3><p>내 카드</p></div></div>
+      <div class="head"><div class="no" style="background:#5b7f88">6</div><div><h3>현장 가기</h3><p>팝업 방문</p></div></div>
+      <div class="tile must"><span class="n">11</span><div class="ic">📍</div><div class="t">오늘 가기</div><div class="d">시간·위치·실내</div></div>
+      <div class="tile must"><span class="n">15</span><div class="ic">🗺️</div><div class="t">길 안내</div><div class="d">지도·택시 주소</div></div>
+      <div class="tile must"><span class="n">16</span><div class="ic">🎫</div><div class="t">예약·입장</div><div class="d">입장료·결제</div></div>
+      <div class="tile nice"><span class="n">6</span><div class="ic">📷</div><div class="t">현장 QR</div><div class="d">이어 보기</div></div>
+    </div>
+    <div class="stop">
+      <div class="head"><div class="no" style="background:var(--bas)">7</div><div><h3>마무리</h3><p>내 카드</p></div></div>
       <div class="tile must"><span class="n">4</span><div class="ic">🗂️</div><div class="t">내 컬렉션</div><div class="d">모은 카드</div></div>
       <div class="tile must"><span class="n">5</span><div class="ic">📤</div><div class="t">공유 카드</div><div class="d">SNS에 올리기</div></div>
-      <div class="tile nice"><span class="n">12</span><div class="ic">📝</div><div class="t">오늘 일정</div><div class="d">저장·링크 보내기</div></div>
+      <div class="tile must"><span class="n">12</span><div class="ic">📝</div><div class="t">오늘 일정</div><div class="d">저장·링크 보내기</div></div>
     </div>
   </div>
 
@@ -217,9 +231,74 @@
     <h3>✓ 헤맬 지점 4개를 모두 반영했습니다</h3>
     <div><b>① 이어 걷기</b><p>홈에 버튼을 두어 어제 본 곳부터 시작합니다. (메뉴 구조도 '시작'에 추가)</p></div>
     <div><b>② 코스 고르기</b><p>"3분 · 10분 · 전체"로 시간을 보고 고릅니다. (메뉴 구조도 '시작'에 추가)</p></div>
-    <div><b>③ 오늘 가기 카드</b><p>운영시간·위치·실내 여부를 한 카드에 둡니다. (메뉴 구조도 '입구'에 추가, 점선)</p></div>
-    <div><b>④ 오늘 일정</b><p>정한 일정을 저장하고 링크로 보냅니다. (메뉴 구조도 '마무리'에 추가, 점선)</p></div>
+    <div><b>③ 오늘 가기 카드</b><p>운영시간·위치·실내 여부를 한 카드에 둡니다. (메뉴 구조도 '현장 가기'에 추가, 꼭 필요)</p></div>
+    <div><b>④ 오늘 일정</b><p>정한 일정을 저장하고 링크로 보냅니다. (메뉴 구조도 '마무리'에 추가, 꼭 필요)</p></div>
   </div>
+
+  <h2 class="sec">🌏 외국인 여행자 에밀리가 같은 흐름을 따라가면</h2>
+  <p class="sub">에밀리 첸 · 싱가포르 · 혼자 · 해외 데이터 사용 · 비 오는 둘째 날 아침 · 전에는 막히던 칸이고, 초록 띠가 추가한 꼭 필요 메뉴입니다</p>
+  <div class="legend">
+    <span class="chip red"><i style="border:3px solid #1e7e34;background:#f2faf4"></i>고친 지점 (전에는 막힘)</span>
+    <span class="chip grn"><i style="border:3px solid #1e7e34;background:#e7f5ea"></i>추가한 메뉴</span>
+  </div>
+
+  <div class="uflow">
+    <div class="fn start"><span class="ic">🌧️</span><b>비 오는 둘째 날 아침</b><span class="s">혼자 · 영어·중국어만 가능</span></div>
+    <div class="ar">↓</div>
+    <div class="fn"><span class="ic">📱</span><b>앱 열기</b><span class="s">유튜브에서 본 해녀 영상 링크</span></div>
+    <div class="ar">↓</div>
+    <div class="fn fixed"><span class="bang ok">✓</span><span class="ic">🌐</span><b>첫 화면</b><span class="s">전부 한국어</span><em class="was">언어 버튼이 어디 있는지 모름</em><em class="addm">＋ ⑬ 언어 고르기 (첫 화면)</em></div>
+    <div class="ar">↓</div>
+    <div class="fn dec"><b>◆ 오늘 어디서 볼까?</b><span class="s">비 오는 날</span></div>
+    <div class="ar">↓</div>
+
+    <div class="branches">
+      <div class="col">
+        <div class="lab">A · 숙소에서 웹으로</div>
+        <div class="fn fixed"><span class="bang ok">✓</span><span class="ic">▶️</span><b>영상·이야기 보기</b><span class="s">자막 있어도 해외 데이터로</span><em class="was">영상이 무거워 데이터가 걱정됨</em><em class="addm">＋ ⑰ 데이터 절약</em></div>
+        <div class="ar">↓</div>
+        <div class="fn fixed"><span class="bang ok">✓</span><span class="ic">🃏</span><b>용어 카드 줍기</b><span class="s">테왁 · 망사리 · 불턱</span><em class="was">한국어 단어를 읽을 수 없음</em><em class="addm">＋ ⑭ 용어 읽기·번역</em></div>
+      </div>
+      <div class="col">
+        <div class="lab">B · 현장 팝업으로</div>
+        <div class="fn fixed"><span class="bang ok">✓</span><span class="ic">🗺️</span><b>가는 길 찾기</b><span class="s">대중교통·택시</span><em class="was">한국 지도앱을 못 쓰고 기사에게 말이 안 통함</em><em class="addm">＋ ⑮ 길 안내</em></div>
+        <div class="ar">↓</div>
+        <div class="fn fixed"><span class="bang ok">✓</span><span class="ic">🎫</span><b>예약·입장</b><span class="s">입장료 · 결제</span><em class="was">영어 안내와 해외 카드 결제 여부를 모름</em><em class="addm">＋ ⑯ 예약·입장 안내</em></div>
+      </div>
+    </div>
+
+    <div class="ar">↓</div>
+    <div class="fn dec"><b>◆ 오늘 일정은?</b><span class="s">웹만 · 팝업만 · 둘 다</span></div>
+    <div class="ar">↓</div>
+    <div class="fn end"><span class="ic">✅</span><b>오늘 계획 끝</b><span class="s">⑪ 오늘 가기 · ⑫ 오늘 일정은 그대로 사용</span></div>
+  </div>
+
+  <div class="fixes ok five">
+    <h3>✓ 막힌 5곳에 추가한 메뉴 (모두 꼭 필요)</h3>
+    <div><b>⑬ 언어 고르기</b><p>첫 화면에서 EN · 中 · 한을 고릅니다. 기기 언어를 보고 먼저 제안합니다.</p></div>
+    <div><b>⑭ 용어 읽기·번역</b><p>용어 카드에 발음(로마자)과 영어·중국어 뜻을 붙입니다.</p></div>
+    <div><b>⑮ 길 안내</b><p>구글 지도 링크와 택시 기사에게 보여 줄 한국어 주소 카드를 둡니다.</p></div>
+    <div><b>⑯ 예약·입장 안내</b><p>입장료, 예약 방법, 해외 카드 사용 여부를 영어·중국어로 안내합니다.</p></div>
+    <div><b>⑰ 데이터 절약</b><p>영상 화질을 낮추거나 숙소 Wi-Fi에서 미리 저장합니다.</p></div>
+  </div>
+
+  <h2 class="sec">✅ 두 페르소나 불편 점검표</h2>
+  <p class="sub">서윤 4개 + 에밀리 5개 = 불편 9개를 모두 꼭 필요 기능으로 해결했습니다</p>
+  <table class="chk">
+    <thead><tr><th>페르소나</th><th>불편</th><th>해결 기능</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>서윤</td><td>어제 본 곳 이어 보기 없음</td><td>▶️ 이어 걷기 (1)</td><td>✓</td></tr>
+      <tr><td>서윤</td><td>소요 시간 모름</td><td>⏱️ 코스 고르기 (1)</td><td>✓</td></tr>
+      <tr><td>서윤</td><td>현장 정보 확인 화면 없음</td><td>📍 오늘 가기 (11)</td><td>✓</td></tr>
+      <tr><td>서윤</td><td>일정 저장·전달 없음</td><td>📝 오늘 일정 (12)</td><td>✓</td></tr>
+      <tr><td>에밀리</td><td>첫 화면 전부 한국어</td><td>🌐 언어 고르기 (13)</td><td>✓</td></tr>
+      <tr><td>에밀리</td><td>영상 데이터 부담</td><td>📶 데이터 절약 (17) + 자막 (3)</td><td>✓</td></tr>
+      <tr><td>에밀리</td><td>한국어 용어를 못 읽음</td><td>🔤 용어 읽기·번역 (14)</td><td>✓</td></tr>
+      <tr><td>에밀리</td><td>길 찾기·택시 소통</td><td>🗺️ 길 안내 (15)</td><td>✓</td></tr>
+      <tr><td>에밀리</td><td>예약·입장·결제 모름</td><td>🎫 예약·입장 (16)</td><td>✓</td></tr>
+    </tbody>
+  </table>
+  <p class="sub" style="margin-top:8px">운영시간·입장료·해외 카드 사용 여부는 팝업 운영 방식이 정해져야 채울 수 있고, 번역은 공식 자료로 검증해야 합니다. 상세는 docs/기능목록.md를 보세요.</p>
 
   <p class="note">번호는 docs/기능목록.md 기준 · 아직 구현 전의 계획 · 근거 숫자는 AI 가상 응답 50건</p>
 </div>
