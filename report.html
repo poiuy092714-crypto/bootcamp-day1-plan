@@ -57,6 +57,30 @@
   .sb{display:flex;height:44px;border-radius:10px;overflow:hidden}
   .sb div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px}
   .sbl{margin-top:14px}
+  /* PDF 저장 버튼 */
+  .pdfbar{display:flex;align-items:center;gap:12px;justify-content:flex-end;margin:0 0 18px;flex-wrap:wrap}
+  .pdfbar small{font-size:12px;color:#9fd9df}
+  .pdfbtn{font:inherit;font-weight:700;font-size:14px;color:var(--teal);background:#fff;border:0;border-radius:999px;padding:9px 20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  a.pdfbtn{display:inline-block;text-decoration:none;line-height:1.5}
+  .pdfbtn:hover{background:#e8f5f6}
+  .pdfbtn:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+  /* 인쇄(A4) */
+  @page{size:A4;margin:12mm}
+  @media print{
+    html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    body{font-size:14px}
+    .no-print{display:none !important}
+    header{padding:28px 20px 24px}
+    .wrap,footer{max-width:none}
+    main{padding:16px 0 0}
+    header .wrap{padding:0 6px}
+    .card,.ix,.gc,.kpi,.quotes blockquote,.gs .gl,.gb .gl{break-inside:avoid;page-break-inside:avoid}
+    .card.big{break-inside:auto;page-break-inside:auto}
+    .sec{break-after:avoid;page-break-after:avoid}
+    .card h2,.tag,.note{break-after:avoid;page-break-after:avoid}
+    .chart,.hb,.vb,.vbl,.dn,.gs,.gb,.sb,.lg,.lgrow,.gshare{break-inside:avoid;page-break-inside:avoid}
+    .card,.ix,.gc{box-shadow:none}
+  }
   /* 핵심 인사이트 */
   .ix{display:flex;gap:16px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:14px;padding:18px 20px;margin:0 0 12px}
   .ix .no{flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
@@ -65,6 +89,23 @@
   .ix .ev b,.ix .ap b{display:inline-block;min-width:74px;font-size:12px;border-radius:999px;padding:1px 10px;margin-right:8px;text-align:center}
   .ix .ev b{background:#dcecee;color:var(--teal)}
   .ix .ap b{background:#fbe3d2;color:#a24a14}
+  /* 대표 그룹 */
+  .gshare{display:flex;height:40px;border-radius:10px;overflow:hidden;margin:0 0 6px}
+  .gshare div{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:13px}
+  .gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:14px;margin-top:14px}
+  .gc{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--teal);border-radius:14px;padding:18px 20px}
+  .gc .gh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
+  .gc .gk{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.06em}
+  .gc .gp{font-size:22px;font-weight:700;white-space:nowrap}
+  .gc .gp small{font-size:13px;font-weight:400;color:var(--sub)}
+  .gc h3{font-size:18px;line-height:1.4;margin:0 0 10px}
+  .gc ul{margin:0 0 12px;padding-left:18px;font-size:14px}
+  .gc li{margin:3px 0}
+  .gc .gr{border-top:1px dashed var(--line);padding:8px 0 0;margin-top:8px;font-size:14px}
+  .gc .gr b{display:block;font-size:12px;margin-bottom:2px}
+  .gc .pain b{color:#a24a14}
+  .gc .want b{color:var(--teal)}
+  @media (max-width:560px){ .gcards{grid-template-columns:1fr} }
   /* 유형별 비교 */
   .lgrow{list-style:none;display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 12px;padding:0;font-size:13px}
   .lgrow li{display:flex;align-items:center;gap:6px}
@@ -96,6 +137,12 @@
 <body>
 <header>
   <div class="wrap">
+    <div class="pdfbar no-print">
+      <small>PDF는 인쇄 창에서 "대상"을 "PDF로 저장"으로 고르세요.</small>
+      <a class="pdfbtn" href="report.docx" download="report.docx">Word로 받기</a>
+      <a class="pdfbtn" href="report.xlsx" download="report.xlsx">Excel로 받기</a>
+      <button type="button" class="pdfbtn" onclick="window.print()">PDF로 저장</button>
+    </div>
     <p class="eyebrow">「숨 — 바당이 내어 준 시간」 사전 설문</p>
     <h1>해녀 문화 인식 설문 리포트</h1>
     <p>해녀에 대한 인식과 전시 관심도를 알아본 설문 결과입니다. 문항별 그래프 아래에 분석을 붙였습니다.</p>
@@ -263,6 +310,36 @@ h += card('유형별 ③', '해녀를 아는 정도별 보고 싶은 내용 (Q3 
   gbar([['해녀들의 삶과 이야기', [14, 5]], ['물질 과정', [10, 4]], ['제주어 용어', [8, 3]], ['해녀 도구', [5, 7]], ['불턱 같은 공동체 공간', [5, 6]], ['해녀 수 감소와 보존 현황', [5, 3]]],
        ['거의 모름', '아는 편'], ['#2fa8b4', '#8b5e3c'], [31, 19]),
   '<strong>거의 모르는 사람은 삶과 이야기(45%)와 물질 과정(32%)을, 아는 편인 사람은 도구(37%)와 불턱(32%)을 더 많이 골랐습니다.</strong> 입문자에게는 사람 이야기로 시작하고, 이미 아는 사람에게는 도구·공간 같은 구체적 소재를 더하면 좋겠습니다. 수 감소·보존 현황은 두 집단 모두 낮았습니다.');
+
+h += '<p class="sec">대표 응답자 그룹 4가지</p>';
+var GROUPS = [
+  {k:'그룹 1', name:'여행길에 만난 20~30대 경험 탐색층', n:23, color:'#1b464e',
+   f:['20~30대 22명과 10대 1명, 수도권 거주 61%', '해녀를 거의 모른다 65%, 알게 된 경로는 제주 여행 48%·SNS 35%', '방문 의향 100%(꼭 가 보고 싶다 52%), 웹을 포함한 방식 선호 61%'],
+   pain:'스치듯 본 인상뿐이라 깊이 알 계기가 없고, 다녀온 뒤 다시 볼 곳이 마땅치 않습니다. (거의 모름 65%, 자유 의견 중 "웹으로 다시 보고 싶다" 2건)',
+   want:'해녀의 삶과 이야기를 듣는 것(52%, 인터뷰 요청 3건)과 사진 찍고 함께 즐기는 체험 공간(포토존·커플 체험·SNS 5건)입니다.'},
+  {k:'그룹 2', name:'아이와 함께 제대로 배우려는 중장년층', n:11, color:'#e9732a',
+   f:['40대 8명·50대 이상 3명이고, 제주 거주 응답자 3명이 모두 여기에 속함', '해녀를 어느 정도 안다 73%, 학교 교육 45%·가족·지인 36%로 접했고 SNS는 0명', '방문 의향 100%, 도구(45%)를 가장 보고 싶어 하며 웹을 포함한 선택은 9%(1명)'],
+   pain:'해녀의 삶이 얕게 소비되거나 왜곡될까 하는 걱정입니다. (자유 의견 10건 중 정확성·존중·기록 4건)',
+   want:'아이와 함께 만져 보며 배우는 체험 코너(아이·가족 관련 3건)와 실제 도구·옛 사진 같은 정확한 자료입니다.'},
+  {k:'그룹 3', name:'말이 통해야 오는 해외 호기심층', n:9, color:'#8b5e3c',
+   f:['해외 거주 20~30대 8명, 전원이 해녀를 거의 모름(전혀 5·이름만 4)', 'SNS·유튜브로 접한 경우 67%, 방문 의향 100%(꼭 2·기회가 되면 7)', '웹·영상을 포함한 방식 선호 89%, 오프라인 팝업만 고른 사람 0명'],
+   pain:'한국어 위주 안내를 이해하기 어렵습니다. (9명 중 6명이 자유 의견에 영어·중국어 안내와 자막을 직접 요청)',
+   want:'자막·다국어 설명이 붙은 영상으로 해녀가 실제로 물질하는 모습을 보는 것입니다. (물질 과정 67%)'},
+  {k:'그룹 4', name:'끌림이 약한 관망층', n:7, color:'#8a8a80',
+   f:['50대 이상 3명·30대 3명·40대 1명, 모두 국내 거주', '"크게 관심 없다" 5명·"가지 않겠다" 2명, "보고 싶은 내용이 없다"를 고른 3명이 전원 여기에 속함', '웹을 포함한 방식 선호 71%(웹 3·오프라인+웹 2)'],
+   pain:'끌리는 소재가 없고, 현장에서 오래 보는 것이 부담스럽습니다. (자유 의견 5건 중 큰 글씨·쉴 자리 2건, 둘 다 50대 이상)',
+   want:'부담 없이 가볍게 볼 수 있는 웹 전시와 큰 글씨·쉴 자리 같은 접근성 배려입니다. 소재로는 수 감소·보존 현황(29%)이 상대적으로 높았습니다.'}
+];
+h += '<section class="card big"><span class="tag">그룹 분류</span><h2>응답자 50명을 4개 대표 그룹으로 나눴습니다</h2>' +
+  '<p class="note">거주지·방문 의향·연령으로 나눈 규칙 기반 분류이며 통계적 군집 분석은 아닙니다. 설문에서 불편을 직접 묻지 않았으므로 "가장 큰 불편"은 자유 의견과 응답 패턴에서 추정한 것입니다.</p>' +
+  '<div class="gshare" role="img" aria-label="그룹별 비율">' + GROUPS.map(function(g){ return '<div style="width:' + (g.n / N * 100) + '%;background:' + g.color + '">' + pct(g.n) + '%</div>'; }).join('') + '</div>' +
+  '<p class="note" style="margin:6px 0 0">' + GROUPS.map(function(g){ return g.k + ' ' + g.n + '명'; }).join(' · ') + '</p>' +
+  '<div class="gcards">' + GROUPS.map(function(g){
+    return '<article class="gc" style="border-top-color:' + g.color + '"><div class="gh"><span class="gk">' + g.k + '</span><span class="gp">' + pct(g.n) + '% <small>(' + g.n + '명)</small></span></div>' +
+      '<h3>' + esc(g.name) + '</h3><ul>' + g.f.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+      '<div class="gr pain"><b>가장 큰 불편 (추정)</b>' + esc(g.pain) + '</div>' +
+      '<div class="gr want"><b>가장 원하는 것</b>' + esc(g.want) + '</div></article>';
+  }).join('') + '</div></section>';
 
 h += '<p class="sec">자유 의견</p>';
 var themes = [['체험·참여 프로그램', 10], ['외국어·자막 안내', 6], ['정확성·존중·기록', 5], ['인터뷰·실물 자료', 5], ['영상·웹 콘텐츠', 3], ['아이와 함께 보기', 3], ['편의·접근성', 3], ['기타', 2]];
