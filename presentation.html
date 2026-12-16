@@ -1,0 +1,508 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>숨 — 바당이 내어 준 시간 · 발표자료</title>
+<style>
+  :root{--bas:#2C2D2F;--teal:#1B464E;--orange:#E9732A;--wood:#8B5E3C;--paper:#E8DFCF;--bg:#F6F1E7;--mu:#6f6a60;--red:#d93025;--grn:#1e7e34}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#111;overflow:hidden}
+  body{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:var(--bas)}
+  #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+  .slide{position:absolute;inset:0;background:var(--bg);padding:48px 64px 44px;display:none;flex-direction:column;overflow:hidden}
+  .slide.on{display:flex}
+  .slide h2{margin:0 0 6px;font-size:40px;color:var(--teal);line-height:1.2}
+  .slide .lead{margin:0 0 20px;font-size:21px;color:var(--mu)}
+  .slide .tag{font-size:15px;font-weight:800;color:var(--orange);letter-spacing:1px;margin-bottom:6px}
+  .dark{background:linear-gradient(135deg,#0f2a2f,#1B464E 60%,#2d6b75);color:#fff}
+  .dark h2{color:#fff} .dark .lead{color:#cfe0e0}
+  .center{justify-content:center;align-items:center;text-align:center}
+  .num{position:absolute;right:28px;bottom:16px;font-size:14px;color:var(--mu)} .dark .num{color:#9fc0c4}
+  .foot{position:absolute;left:64px;bottom:16px;font-size:13px;color:var(--mu)}
+  .row{display:flex;gap:18px} .row>*{flex:1} .col{display:flex;flex-direction:column;gap:14px}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:18px} .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px} .g4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px} .g5{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .card{background:#fff;border-radius:18px;padding:18px 20px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+  .card h3{margin:0 0 6px;font-size:23px;color:var(--teal)} .card p{margin:0;font-size:18.5px;line-height:1.5;color:#444}
+  .card .big{font-size:44px;line-height:1.1}
+  .tb{border-top:6px solid var(--teal)} .tor{border-top:6px solid var(--orange)} .tw{border-top:6px solid var(--wood)} .tr{border-top:6px solid var(--red)} .tg{border-top:6px solid var(--grn)}
+  .kpi{font-size:56px;font-weight:800;color:var(--teal);line-height:1} .kpi small{font-size:20px;font-weight:700;color:var(--mu)}
+  .chip{display:inline-block;border-radius:999px;padding:4px 14px;font-size:20px;font-weight:800;background:var(--paper);color:var(--bas)}
+  .warn{background:#FFF1E3;border:2px solid var(--orange);color:#8a4a12;border-radius:14px;padding:12px 18px;font-size:25px;font-weight:700}
+  .quote{font-size:27px;line-height:1.5;color:var(--teal);border-left:8px solid var(--orange);padding-left:20px;margin:6px 0 20px}
+  table{border-collapse:collapse;width:100%;background:#fff;font-size:21px} th,td{border:1px solid #ddd3bf;padding:9px 12px;text-align:left} th{background:var(--paper);color:var(--teal)}
+  .bars{display:flex;flex-direction:column;gap:8px}
+  .br{display:grid;grid-template-columns:230px 1fr 92px;align-items:center;gap:10px;font-size:21px}
+  .br .t{height:22px;background:#e9e2d2;border-radius:11px;overflow:hidden} .br .t i{display:block;height:100%;background:var(--teal);border-radius:11px}
+  .br.hi .t i{background:var(--orange)} .br .v{font-weight:800;text-align:right}
+  .btitle{font-size:21px;font-weight:800;color:var(--teal);margin:0 0 10px}
+  .tile{background:#fff;border-radius:14px;padding:10px 6px;text-align:center;font-weight:800;font-size:20px;border:3px solid var(--teal);margin-bottom:8px}
+  .tile .ic{font-size:30px;display:block;line-height:1.2} .tile small{display:block;font-weight:600;color:var(--mu);font-size:13px}
+  .tile.nice{border:2.5px dashed var(--wood)} .tile.base{border:1.5px solid #bdb6a6;background:var(--paper);color:var(--mu)}
+  .stopno{width:44px;height:44px;border-radius:50%;margin:0 auto 6px;color:#fff;font-weight:800;font-size:25px;display:flex;align-items:center;justify-content:center}
+  .stop{text-align:center} .stop h4{margin:0;font-size:21px} .stop p{margin:0 0 8px;font-size:13px;color:var(--mu)}
+  .chain{display:flex;align-items:stretch;gap:8px} .chain .n{flex:1;background:#fff;border-radius:14px;padding:12px 8px;text-align:center;font-size:21px;font-weight:700;border:2.5px solid var(--teal)}
+  .chain .ar{align-self:center;font-size:26px;color:var(--teal)} .chain .n.dec{background:#FFF1E3;border-color:var(--orange)} .chain .n.bad{border:3px solid var(--red);background:#fff6f5} .chain .n.ok{border:3px solid var(--grn);background:#f2faf4}
+  .chain .n small{display:block;font-weight:600;color:var(--mu);font-size:13.5px}
+  .chain .n .x{display:block;color:var(--red);font-size:13.5px;font-weight:800;margin-top:4px} .chain .n .y{display:block;color:var(--grn);font-size:13.5px;font-weight:800;margin-top:2px}
+  .share{display:flex;height:46px;border-radius:12px;overflow:hidden;margin-bottom:14px;font-weight:800;color:#fff;font-size:21px}
+  .share div{display:flex;align-items:center;justify-content:center}
+  .dots{display:flex;gap:8px;flex-wrap:wrap} .pal{display:flex;gap:10px;align-items:center;font-size:15px;font-weight:700}
+  .pal i{width:34px;height:34px;border-radius:8px;display:inline-block;border:1px solid #0002}
+  a{color:var(--teal);font-weight:800} .dark a{color:#9fe0ea}
+  .btnlink{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;border-radius:12px;padding:8px 16px;font-size:21px;font-weight:800} .dark .btnlink{background:#fff;color:var(--teal)}
+  .ifwrap{position:relative;width:380px;height:500px;margin:0 auto}
+  .ifph{position:absolute;left:0;top:0;width:380px;height:500px;border:10px solid #1d1d1f;border-radius:30px;background:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:28px;color:var(--mu);font-weight:700;font-size:21px;line-height:1.5}
+  iframe{position:relative;border:10px solid #1d1d1f;border-radius:30px;background:transparent;width:380px;height:500px;display:block}
+
+
+  /* ---- 가독성 보강: 화면을 꽉 채우고 글자를 키움 ---- */
+  .slide h2{font-size:46px;margin-bottom:8px}
+  .slide .lead{font-size:25px;margin-bottom:22px}
+  .slide>.g2,.slide>.g3,.slide>.g4,.slide>.g5,.slide>.col{flex:1;align-content:stretch!important}
+  .card{font-size:22px;display:flex;flex-direction:column;justify-content:center;padding:22px 26px}
+  .card h3{font-size:29px;margin-bottom:10px} .card p{font-size:22px;line-height:1.55}
+  .card .big{font-size:48px;margin-bottom:4px}
+  table{font-size:23px} th,td{padding:16px 18px}
+  .slide>table{margin-top:10px}
+  .bars{flex:1;justify-content:space-evenly;gap:6px}
+  .br{grid-template-columns:270px 1fr 150px;font-size:22px;gap:14px} .br .t{height:34px;border-radius:17px} .br .t i{border-radius:17px}
+  .btitle{font-size:26px;margin-bottom:14px}
+  .g2>div:has(>.bars){display:flex;flex-direction:column}
+  .chain{flex:none} .slide>.chain{flex:1}
+  .chain .n{font-size:21px;padding:18px 10px;display:flex;flex-direction:column;justify-content:center}
+  .chain .n small{font-size:17px} .chain .n .x,.chain .n .y{font-size:17px}
+  .chain .ar{font-size:32px}
+  .warn{font-size:23px;padding:16px 22px}
+  .kpi{font-size:64px}
+  .quote{font-size:31px;margin-bottom:26px}
+  .tile{font-size:19px;padding:12px 6px;margin-bottom:10px} .tile .ic{font-size:38px} .tile small{font-size:15px}
+  .stop .tile{font-size:17px;padding:7px 4px;margin-bottom:7px} .stop .tile .ic{font-size:28px} .stop .stopno{width:38px;height:38px;font-size:17px}
+  .stop h4{font-size:21px} .stop p{font-size:15px}
+  .share{height:60px;font-size:24px}
+  .chip{font-size:20px;padding:6px 18px}
+  .pal{font-size:18px} .pal i{width:40px;height:40px}
+  .btnlink{font-size:21px;padding:12px 22px}
+  .slide .tag{font-size:17px}
+  .ins{flex:1;display:flex;flex-direction:column;gap:12px;margin-top:6px}
+  .irow{flex:1;display:flex;align-items:center;gap:22px;background:#fff;border-radius:18px;padding:0 26px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+  .ino{flex:none;width:60px;height:60px;border-radius:50%;background:var(--orange);color:#fff;font-size:32px;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .itx b{display:block;font-size:30px;color:var(--teal)} .itx em{display:block;font-style:normal;font-size:22px;color:#555;margin-top:2px}
+  .pr{flex:1;display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto 1fr auto;gap:12px 18px;margin-top:6px}
+  .prh{font-size:28px;font-weight:800;border-radius:12px;padding:8px 18px;color:#fff} .prh small{font-size:19px;font-weight:700;opacity:.9;margin-left:8px}
+  .prh.must{background:var(--teal);grid-column:1} .prh.nice{background:var(--wood)} .prh.later{background:#8a8a80}
+  .prc{grid-column:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .pb{background:#fff;border-radius:16px;border-top:6px solid var(--teal);padding:14px 20px;box-shadow:0 2px 8px rgba(0,0,0,.07);display:flex;flex-direction:column;justify-content:center}
+  .pb b{font-size:27px;color:var(--teal);margin-bottom:6px} .pb span{font-size:22px;line-height:1.5}
+  .prr{grid-column:2;grid-row:1/4;display:flex;flex-direction:column;gap:12px}
+  .prl{background:#fff;border-radius:16px;padding:16px 20px;font-size:22px;line-height:1.8;box-shadow:0 2px 8px rgba(0,0,0,.07);flex:1;display:flex;align-items:center}
+  .prh.must{grid-row:1} .prc{grid-row:2/4}
+
+  /* ---- 여백 정리: 칸은 내용 크기, 바깥 여백은 넉넉히, 전체는 위아래 균형 ---- */
+  .slide{padding:60px 96px 56px;justify-content:center}
+  .slide.dark,.slide.center{padding:60px 96px}
+  .slide h2{font-size:42px;margin-bottom:10px}
+  .slide .lead{font-size:23px;margin-bottom:26px}
+  .slide>.g2,.slide>.g3,.slide>.g4,.slide>.g5,.slide>.col,.slide>.row{flex:none!important;align-content:start!important;gap:22px}
+  .card{display:block;padding:18px 22px;font-size:20px}
+  .card h3{font-size:26px;margin-bottom:8px} .card p{font-size:20px;line-height:1.6}
+  .card .big{font-size:44px}
+  table{font-size:21px} th,td{padding:11px 16px}
+  .bars{flex:none;justify-content:flex-start;gap:12px}
+  .br{grid-template-columns:240px 1fr 140px;font-size:20px} .br .t{height:26px;border-radius:13px} .br .t i{border-radius:13px}
+  .btitle{font-size:24px;margin-bottom:16px}
+  .slide>.chain{flex:none} .chain .n{font-size:20px;padding:14px 10px}
+  .chain .n small,.chain .n .x,.chain .n .y{font-size:16px}
+  .warn{font-size:21px;margin-top:26px!important}
+  .quote{font-size:28px}
+  .ins{flex:none;gap:14px;margin-top:14px} .irow{flex:none;height:84px} .ino{width:52px;height:52px;font-size:28px} .itx b{font-size:27px} .itx em{font-size:20px}
+  .pr{flex:none;margin-top:14px;gap:14px 22px} .pb{padding:16px 22px} .pb b{font-size:25px} .pb span{font-size:20px} .prl{font-size:20px;flex:none;padding:16px 20px} .prh{font-size:25px} .prr{gap:14px}
+  .tile{font-size:17px} .stop .tile{font-size:16px}
+  .share{height:48px;font-size:21px;margin-bottom:22px}
+  .slide .tag{margin-bottom:8px}
+
+  /* ---- 제목 위치 통일: 제목 영역은 위에 고정, 본문만 남은 공간의 가운데 ---- */
+  .slide:not(.center){justify-content:flex-start;padding-top:56px}
+  .slide .head{flex:none;min-height:0}
+  .slide .body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding-bottom:8px}
+  .body>*{flex:none}
+  .body>.g2,.body>.g3,.body>.g4,.body>.g5,.body>.col,.body>.row{gap:22px;align-content:start}
+  .body>table{margin-top:0}
+  #bar{position:fixed;left:0;top:0;height:4px;background:var(--orange);width:0;z-index:5;transition:width .2s}
+  #hud{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);z-index:5;display:flex;gap:8px;opacity:.0;transition:opacity .2s}
+  body:hover #hud{opacity:.85}
+  #hud button{background:#000a;color:#fff;border:0;border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer}
+
+  @media print{
+    @page{size:1280px 720px;margin:0}
+    html,body{overflow:visible;height:auto;background:#fff}
+    #stage{position:static;transform:none!important;width:1280px;height:auto}
+    .slide{display:flex!important;position:relative;width:1280px;height:720px;page-break-after:always;break-after:page}
+    #bar,#hud{display:none}
+    iframe{display:none}
+    .ifnote{display:block!important}
+  }
+  .ifnote{display:none}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage">
+
+<!-- 1 표지 -->
+<section class="slide dark center">
+  <div style="font-size:150px;font-weight:800;line-height:1;letter-spacing:6px">숨</div>
+  <h2 style="font-size:48px;margin-top:8px">바당이 내어 준 시간</h2>
+  <p class="lead" style="font-size:26px;margin-top:10px">해녀 문화를 숨의 리듬으로 읽는 팝업 전시 + 웹 전시</p>
+  <p style="margin-top:34px;font-size:25px;color:#9fc0c4">제주 콘텐츠 AI 부트캠프 · 자율주제 · 개인 프로젝트 · 2026.12<br>공간 디자인 · UX/UI · 웹 개발 · AI 활용</p>
+</section>
+
+<!-- 2 목차 -->
+<section class="slide">
+  <div class="tag">AGENDA</div><h2>발표 순서</h2><p class="lead">기획에서 시작해 사람들의 반응을 확인하고, 기능과 화면까지 만들어 본 과정입니다.</p>
+  <div class="g3" style="flex:1;align-content:start">
+    <div class="card tb"><div class="big">1</div><h3>기획</h3><p>문제 정의 · 주제 선정 · 전시 콘셉트 · 공간과 웹 설계</p></div>
+    <div class="card tor"><div class="big">2</div><h3>조사</h3><p>설문 10문항 · 가상 응답 50건 분석 · 인사이트 5가지</p></div>
+    <div class="card tw"><div class="big">3</div><h3>사람</h3><p>대표 그룹 4개 · 페르소나 4명</p></div>
+    <div class="card tb"><div class="big">4</div><h3>기능</h3><p>기능 후보 · 꼭 필요 / 있으면 좋음 / 나중에</p></div>
+    <div class="card tor"><div class="big">5</div><h3>화면</h3><p>메뉴 구조도 · 이용 흐름 점검 · 클릭형 프로토타입</p></div>
+    <div class="card tw"><div class="big">6</div><h3>현황</h3><p>완성한 것 · 남은 것 · 한계와 다음 단계</p></div>
+  </div>
+</section>
+
+<!-- 3 문제 -->
+<section class="slide">
+  <div class="tag">PROBLEM</div><h2>해녀 문화는 지금 "안 보이게" 되고 있습니다</h2>
+  <p class="quote">2016년 유네스코 인류무형문화유산으로 등재될 만큼 가치를 인정받았지만, 일상에서는 점점 눈에 띄지 않는 문화가 되고 있습니다.</p>
+  <div class="g3">
+    <div class="card tr"><h3>단편적인 이미지</h3><p>"바다에서 물질하는 사람" 정도로 소비되고, 숨 조절 기술과 공동체 규칙, 도구와 공간의 의미는 전해지지 않습니다.</p></div>
+    <div class="card tr"><h3>체험 접점 부족</h3><p>젊은 관람객이 스스로 찾아가 몰입할 만한 전시 경험이 제한적입니다.</p></div>
+    <div class="card tr"><h3>홍보와 경험의 분리</h3><p>전시를 알리는 화면과 전시 경험이 따로 설계되어 웹의 분위기가 현장으로 이어지지 않습니다.</p></div>
+  </div>
+  <div class="warn" style="margin-top:22px"><b>문제 정의</b> 해녀 문화를 젊은 관람객이 "보는 것"이 아니라 "느끼는 것"으로 만나게 하고, 그 경험을 현장과 웹에서 하나로 이어 줄 수 있을까?</div>
+</section>
+
+<!-- 4 주제 선정 -->
+<section class="slide">
+  <div class="tag">PROCESS</div><h2>주제는 이렇게 좁혀졌습니다</h2><p class="lead">흥미 · 활용성 · 융합 가능성을 기준으로 다섯 번 바꿨습니다.</p>
+  <div class="chain" style="flex-direction:column;gap:10px;align-items:stretch">
+    <div class="n" style="text-align:left;display:flex;flex-direction:row;gap:14px;align-items:center;padding:8px 18px"><span class="chip">1</span><span><b>신화·자연을 걷는 AI 해설 웹</b> — 흥미가 부족해 보류</span></div>
+    <div class="n" style="text-align:left;display:flex;flex-direction:row;gap:14px;align-items:center;padding:8px 18px"><span class="chip">2</span><span><b>해녀의 하루 스크롤 스토리 웹</b> — 형태가 단순하고 활용성이 불분명</span></div>
+    <div class="n" style="text-align:left;display:flex;flex-direction:row;gap:14px;align-items:center;padding:8px 18px"><span class="chip">3</span><span><b>구옥 리모델링 시뮬레이터 등 실용 서비스</b> — 제주 이야기가 없어 제외</span></div>
+    <div class="n" style="text-align:left;display:flex;flex-direction:row;gap:14px;align-items:center;padding:8px 18px"><span class="chip">4</span><span><b>퇴색된 제주 문화 전시</b> — 팝업·전시 공간 디자인 + 웹 전시 + 홍보 화면으로 방향 전환</span></div>
+    <div class="n" style="text-align:left;display:flex;flex-direction:row;gap:14px;align-items:center;padding:8px 18px;border-color:var(--orange);background:#FFF1E3"><span class="chip" style="background:var(--orange);color:#fff">5</span><span><b>해녀 문화로 확정</b> — 제주어는 용어 카드로만 보조 활용</span></div>
+  </div>
+</section>
+
+<!-- 5 프로젝트 요약 -->
+<section class="slide">
+  <div class="tag">OVERVIEW</div><h2>프로젝트 한눈에 보기</h2><p class="lead">숨을 모으고, 숨을 참고, 숨을 터뜨리는 해녀의 하루를 걷는다.</p>
+  <div class="g2" style="align-content:start">
+    <div class="card tb"><h3>핵심 메시지</h3><p>해녀의 삶은 숨의 리듬으로 읽을 수 있고, 지금도 이어지지만 점점 보이지 않는 일상이 되고 있다.</p></div>
+    <div class="card tor"><h3>목표 3가지</h3><p>① 해녀의 하루를 숨의 리듬으로 공간 동선에 번역<br>② 현장과 웹이 같은 구조와 브랜드로 연결<br>③ 웹·홍보 화면이 현장 방문으로 이어지는 흐름</p></div>
+    <div class="card tw" style="grid-column:1/-1"><h3>산출물</h3><div class="dots"><span class="chip">① 현장 팝업 전시 공간</span><span class="chip">② 웹 전시 프로토타입</span><span class="chip">③ 홍보 화면</span><span class="chip">④ 콘셉트북</span></div><p style="margin-top:10px">여기에 설문 조사와 분석, 페르소나, 기능 설계, 클릭형 프로토타입이 더해졌습니다.</p></div>
+  </div>
+</section>
+
+<!-- 6 3존 -->
+<section class="slide">
+  <div class="tag">CONCEPT</div><h2>숨의 리듬 = 관람 동선</h2><p class="lead">입구에서 출구까지 한 방향으로 흐르는 3개의 존</p>
+  <div class="g3" style="flex:1;align-content:start">
+    <div class="card" style="background:linear-gradient(160deg,#E9732A,#f0a060);color:#fff"><div class="big">🌅</div><h3 style="color:#fff;font-size:30px">들숨</h3><p style="color:#fff"><b>숨을 모은다</b><br>따뜻하고 밝은 준비의 시간<br>테왁·망사리·물소중이 같은 도구, 하루의 시작</p></div>
+    <div class="card" style="background:linear-gradient(160deg,#1B464E,#0f2a2f);color:#fff"><div class="big">🌊</div><h3 style="color:#fff;font-size:30px">물숨</h3><p style="color:#dfeff1"><b>숨을 참는다</b><br>어둡고 깊고 조용한 잠수<br>물속 장면, 숨을 참는 감각을 느끼는 연출</p></div>
+    <div class="card" style="background:linear-gradient(160deg,#8B5E3C,#b98a5a);color:#fff"><div class="big">🔥</div><h3 style="color:#fff;font-size:30px">날숨</h3><p style="color:#fff"><b>숨을 터뜨린다</b><br>열리고 편안한 공동체의 공간<br>숨비소리, 불턱을 모티프로 한 쉼터, 대화와 음식</p></div>
+  </div>
+  <p style="font-size:21px;color:var(--mu);margin:0">연출 원칙: 숨을 동선으로 · 설명보다 신체 감각 · 제주어는 조용한 장치로 · 박제가 아니라 지금의 이야기로</p>
+</section>
+
+<!-- 7 공간 설계 -->
+<section class="slide">
+  <div class="tag">SPACE</div><h2>공간 설계: 존마다 빛·소리·높이가 달라집니다</h2>
+  <table style="margin:8px 0 14px"><tr><th></th><th>1. 들숨</th><th>2. 물숨</th><th>3. 날숨</th></tr>
+    <tr><th>빛</th><td>이른 아침의 따뜻한 색</td><td>청록 계열의 낮은 조도</td><td>불턱의 불빛 같은 따뜻한 간접광</td></tr>
+    <tr><th>소리</th><td>파도, 준비하는 소리</td><td>소리를 줄인 물속의 울림</td><td>숨비소리, 대화</td></tr>
+    <tr><th>재료</th><td>거친 돌담 질감, 천, 그물</td><td>반투명 막, 어두운 마감</td><td>돌담, 원목 벤치</td></tr>
+    <tr><th>볼륨</th><td>보통 높이</td><td>낮고 좁게 압축</td><td>높고 열린 구성</td></tr></table>
+  <div class="row" style="align-items:center">
+    <div class="pal" style="flex:none"><span class="pal"><i style="background:#2C2D2F"></i>현무암</span><span class="pal"><i style="background:#1B464E"></i>물숨 청록</span><span class="pal"><i style="background:#E9732A"></i>테왁 주황</span><span class="pal"><i style="background:#8B5E3C"></i>원목</span><span class="pal"><i style="background:#E8DFCF"></i>카드 종이색</span></div>
+    <div style="text-align:right"><a class="btnlink" href="nalsum-3d.html" target="_blank">날숨 존 3D 시안 열기 →</a></div>
+  </div>
+  <p style="font-size:21px;color:var(--mu);margin:10px 0 0">대표 존은 날숨(불턱 돌담 · 화로와 원목 벤치 · 용어 카드 월 · 테왁 조명). 3D 시안은 개념 시안이며 치수와 재료는 가정입니다.</p>
+</section>
+
+<!-- 8 웹 전시 -->
+<section class="slide">
+  <div class="tag">WEB</div><h2>웹 전시와 홍보 화면: 현장과 같은 구조</h2>
+  <div class="g2" style="margin-top:6px">
+    <div class="card tb"><h3>웹 전시 (5개 화면)</h3><p>인트로 → 들숨(도구 탐색) → 물숨(스크롤로 어두워지는 장면) → 날숨(용어 카드 수집) → 마무리(내 카드 만들기)</p></div>
+    <div class="card tor"><h3>홍보 화면 (5개)</h3><p>전시 소개 홈 · 일정과 예약 · 위치와 방문 안내 · 내 용어 컬렉션 · 공유 카드</p></div>
+  </div>
+  <p class="btitle" style="margin-top:22px">UX 흐름</p>
+  <div class="chain"><div class="n">SNS 카드</div><div class="ar">→</div><div class="n">홍보 화면</div><div class="ar">→</div><div class="n">웹 전시로 미리 보기</div><div class="ar">→</div><div class="n">용어 카드 모으기</div><div class="ar">→</div><div class="n">현장 방문</div><div class="ar">→</div><div class="n dec">공유 카드</div></div>
+</section>
+
+<!-- 9 AI·윤리 -->
+<section class="slide">
+  <div class="tag">AI &amp; ETHICS</div><h2>AI는 시안 도구, 사실은 검증한 자료만</h2>
+  <table style="margin-top:8px"><tr><th>활용 영역</th><th>방식</th><th>검증·표기 원칙</th></tr>
+    <tr><td>공간 무드 이미지</td><td>존별 분위기·재료·빛 시안</td><td>AI 연출 표기, 실존 인물을 닮은 얼굴 금지</td></tr>
+    <tr><td>웹 전시 비주얼</td><td>장면 배경, 일러스트</td><td>사실 묘사는 공식 자료로 대조</td></tr>
+    <tr><td>AI 도슨트 (선택)</td><td>전시물 질문 답변</td><td>확인한 자료 안에서만 답변</td></tr>
+    <tr><td>공유 카드</td><td>용어로 카드 문구 구성</td><td>용어 뜻은 검증 목록에서만</td></tr></table>
+  <div class="warn" style="margin-top:20px">해녀 문화와 제주어는 실제 사람들의 삶과 언어이므로, AI가 새로 지어낸 사실이나 표현은 전시에 쓰지 않습니다.</div>
+</section>
+
+<!-- 10 구분: 조사 -->
+<section class="slide dark center">
+  <div class="tag" style="color:#f4b183">PART 2</div><h2 style="font-size:54px">사람들은 해녀를 어떻게 알고 있을까?</h2><p class="lead" style="font-size:24px">기획이 맞는지 설문으로 확인했습니다</p>
+</section>
+
+<!-- 11 설문 설계 -->
+<section class="slide">
+  <div class="tag">SURVEY</div><h2>설문 설계: 10문항, 10분이면 끝</h2>
+  <div class="g3" style="margin-top:6px">
+    <div class="card tb"><h3>구성</h3><p>기본 정보 2 + 객관식 7 + 주관식 1<br>연령 · 거주지 / 인지도 · 알게 된 경로 · 이미지 · 앞날 · 방문 의향 · 보고 싶은 내용 · 선호 방식 / 자유 의견</p></div>
+    <div class="card tor"><h3>질문 점검</h3><p>유도 질문과 한 번에 두 가지를 묻는 질문이 있는지 점검해 고쳤습니다.</p></div>
+    <div class="card tw"><h3>응답 입력 양식</h3><p>엑셀 양식(드롭다운, 자동 집계)으로 응답을 입력하고 분석했습니다.</p></div>
+  </div>
+  <div class="warn" style="margin-top:24px;font-size:22px"><b>⚠ 중요:</b> 응답 50건은 <b>AI를 사용한 가상의 응답</b>입니다. 실제 관람객 조사가 아니므로, 방향을 점검하는 참고용으로만 읽어 주세요.</div>
+</section>
+
+<!-- 12 응답자 구성 -->
+<section class="slide">
+  <div class="tag">RESPONDENTS · n=50</div><h2>응답자: 젊은 층, 제주 밖 거주</h2>
+  <div class="g2" style="margin-top:10px">
+    <div><p class="btitle">연령대</p><div class="bars" data-n="50" data-hi="0" data-b='[["10대",1],["20대",16],["30대",17],["40대",10],["50대 이상",6]]'></div></div>
+    <div><p class="btitle">거주지</p><div class="bars" data-n="50" data-b='[["수도권",21],["그 외 국내",17],["해외",9],["제주도",3]]'></div></div>
+  </div>
+  <p class="lead" style="margin-top:22px">30대·20대가 3분의 2, 94%가 제주 밖에 삽니다 → 이 결과는 <b>방문객의 시선</b>이며 제주 주민 의견은 따로 들어야 합니다.</p>
+</section>
+
+<!-- 13 인지 -->
+<section class="slide">
+  <div class="tag">AWARENESS</div><h2>62%는 해녀를 거의 모릅니다</h2>
+  <div class="g2" style="margin-top:6px">
+    <div><p class="btitle">해녀 문화를 얼마나 알고 있나요?</p><div class="bars" data-n="50" data-hi="1" data-b='[["전혀 모른다",8],["이름만 들어 봤다",23],["대략적인 내용은 안다",17],["꽤 자세히 안다",2]]'></div></div>
+    <div><p class="btitle">알게 된 경로 (복수 선택)</p><div class="bars" data-n="50" data-hi="0" data-b='[["제주 여행 중 직접 접함",25],["TV·영화·다큐",16],["SNS·유튜브",16],["학교 교육",10],["가족·지인",6],["접한 적 없다",4]]'></div></div>
+  </div>
+  <p class="lead" style="margin-top:20px">→ 절반(50%)은 제주 여행에서 처음 만났습니다. 기초 설명부터 시작하고, 여행 전후로 다시 볼 수 있는 웹 전시가 어울립니다.</p>
+</section>
+
+<!-- 14 방문의향·내용 -->
+<section class="slide">
+  <div class="tag">INTEREST</div><h2>86%가 가 보고 싶고, 궁금한 건 사람 이야기</h2>
+  <div class="g2" style="margin-top:6px">
+    <div><p class="btitle">전시가 열린다면 방문할 의향</p><div class="bars" data-n="50" data-hi="1" data-b='[["기회가 되면 가겠다",24],["꼭 가 보고 싶다",19],["크게 관심 없다",5],["가지 않겠다",2]]'></div>
+      <p style="font-size:21px;margin-top:12px">해녀를 잘 모르는 31명 중 27명(87%)도 방문 의향이 있습니다.</p></div>
+    <div><p class="btitle">가장 보고 싶은 내용 (최대 2개)</p><div class="bars" data-n="50" data-hi="0" data-b='[["해녀들의 삶과 이야기",19],["물질 과정",14],["해녀 도구",12],["제주어 용어",11],["불턱 같은 공동체 공간",11],["해녀 수 감소·보존 현황",8],["보고 싶은 내용이 없다",3]]'></div></div>
+  </div>
+</section>
+
+<!-- 15 선호방식 -->
+<section class="slide">
+  <div class="tag">FORMAT</div><h2>오프라인과 웹을 함께 가는 구성이 무난합니다</h2>
+  <div class="g2" style="margin-top:6px">
+    <div><p class="btitle">선호하는 전시 방식</p><div class="bars" data-n="50" data-hi="0" data-b='[["오프라인과 웹을 모두",15],["스크롤로 보는 웹 전시",10],["영상·다큐멘터리 상영",9],["공간을 걷는 오프라인 팝업",8],["방식은 상관없다",8]]'></div></div>
+    <div><p class="btitle">해녀 문화의 앞날</p><div class="bars" data-n="50" data-hi="0" data-b='[["시대에 맞게 변하면서 이어져야",22],["지금 모습 그대로 이어져야",16],["자연스럽게 사라져도 어쩔 수 없다",8],["잘 모르겠다",4]]'></div></div>
+  </div>
+  <p class="lead" style="margin-top:22px">웹을 포함한 응답 50%, 오프라인 포함 46%, 오프라인만은 16% · 76%가 해녀 문화가 이어져야 한다고 봅니다.</p>
+</section>
+
+<!-- 16 인사이트 -->
+<section class="slide">
+  <div class="tag">INSIGHTS</div><h2>핵심 인사이트 5가지</h2>
+  <div class="ins"><div class="irow"><span class="ino">1</span><span class="itx"><b>해녀를 잘 몰라도 전시에는 가고 싶어 합니다</b><em>거의 모르는 31명 중 27명(87%)이 방문 의향이 있습니다</em></span></div><div class="irow"><span class="ino">2</span><span class="itx"><b>사람의 이야기가 가장 큰 볼거리입니다</b><em>"삶과 이야기" 38%로 1위, 수 감소·보존 현황은 16%로 최하위</em></span></div><div class="irow"><span class="ino">3</span><span class="itx"><b>오프라인과 웹을 함께 가는 구성이 맞습니다</b><em>"둘 다" 30%로 1위, 50%가 제주 여행 중에 해녀를 처음 접함</em></span></div><div class="irow"><span class="ino">4</span><span class="itx"><b>직접 해 보는 체험과 가족 단위 수요가 큽니다</b><em>자유 의견 37건 중 체험·참여가 10건(27%)으로 가장 많음</em></span></div><div class="irow"><span class="ino">5</span><span class="itx"><b>외국어 안내가 빠지면 해외 방문객을 놓칩니다</b><em>해외 거주 9명 중 6명이 자막·외국어 안내를 요청</em></span></div></div>
+</section>
+
+<!-- 17 그룹 -->
+<section class="slide">
+  <div class="tag">SEGMENTS</div><h2>대표 응답자 그룹 4개</h2>
+  <div class="share"><div style="width:46%;background:#1b464e">46%</div><div style="width:22%;background:#e9732a">22%</div><div style="width:18%;background:#8b5e3c">18%</div><div style="width:14%;background:#8a8a80">14%</div></div>
+  <div class="g4">
+    <div class="card tb"><h3 style="font-size:25px">① 여행길에 만난 20~30대 경험 탐색층</h3><p style="font-size:21px"><b>23명 · 46%</b><br>해녀를 거의 모름 65%, 방문 의향 100%<br><b>원하는 것</b> 이야기 듣기, 체험 공간</p></div>
+    <div class="card tor"><h3 style="font-size:25px">② 아이와 함께 제대로 배우려는 중장년층</h3><p style="font-size:21px"><b>11명 · 22%</b><br>40대 이상, 방문 의향 100%, 웹 선호 9%<br><b>원하는 것</b> 가족 체험, 정확한 자료</p></div>
+    <div class="card tw"><h3 style="font-size:25px">③ 말이 통해야 오는 해외 호기심층</h3><p style="font-size:21px"><b>9명 · 18%</b><br>해외 거주 20~30대, 전원 거의 모름<br><b>원하는 것</b> 자막·다국어 영상</p></div>
+    <div class="card" style="border-top:6px solid #8a8a80"><h3 style="font-size:25px">④ 끌림이 약한 관망층</h3><p style="font-size:21px"><b>7명 · 14%</b><br>"크게 관심 없다" 5, "가지 않겠다" 2<br><b>원하는 것</b> 가벼운 웹 전시, 큰 글씨</p></div>
+  </div>
+  <p style="font-size:20px;color:var(--mu);margin-top:14px">거주지·방문 의향·연령으로 나눈 규칙 기반 분류이며, "가장 큰 불편"은 직접 묻지 않고 자유 의견에서 추정했습니다.</p>
+</section>
+
+<!-- 18 페르소나 -->
+<section class="slide">
+  <div class="tag">PERSONAS</div><h2>그룹마다 한 명씩, 페르소나 4명</h2><p class="lead">이름과 상황은 지어낸 것이고, 근거 숫자는 그룹 데이터입니다.</p>
+  <div class="g4">
+    <div class="card tb"><div class="big">🧳</div><h3>한서윤 · 29</h3><p style="font-size:21px">마케터 · 서울<br><b>핵심 페르소나</b><br>"스치듯 본 해녀를 다시 찾아본다"<br><span class="mu">비 오는 둘째 날 아침, 숙소에서 앱을 연다</span></p></div>
+    <div class="card tor"><div class="big">👩‍🏫</div><h3>박정희 · 45</h3><p style="font-size:21px">초등교사 · 제주<br>"아이에게 제대로 보여 주고 싶다"<br><span class="mu">정확성·출처가 중요</span></p></div>
+    <div class="card tw"><div class="big">🌏</div><h3>에밀리 첸 · 27</h3><p style="font-size:21px">디자이너 · 싱가포르<br><b>외국인 여행자</b><br>"한국어 안내를 읽을 수 없다"<br><span class="mu">해외 데이터, 영어·중국어</span></p></div>
+    <div class="card" style="border-top:6px solid #8a8a80"><div class="big">🚶</div><h3>이철수 · 57</h3><p style="font-size:21px">영업 관리직 · 대구<br>"큰 기대 없이 따라온 관망자"<br><span class="mu">큰 글씨·쉴 자리</span></p></div>
+  </div>
+</section>
+
+<!-- 19 구분: 기능 -->
+<section class="slide dark center">
+  <div class="tag" style="color:#f4b183">PART 3</div><h2 style="font-size:54px">그래서 무엇을 만들까?</h2><p class="lead" style="font-size:24px">인사이트와 페르소나에서 기능을 뽑아 우선순위를 정했습니다</p>
+</section>
+
+<!-- 20 기능 우선순위 -->
+<section class="slide">
+  <div class="tag">PRIORITY</div><h2>기능 우선순위: 두 페르소나가 막히지 않는 것부터</h2>
+  <div class="pr">
+    <div class="prh must">꼭 필요 <small>묶음 4개 · 세부 12개</small></div>
+    <div class="prc"><div class="pb"><b>🌱 A 시작하기</b><span>입문 코스 · 이어 걷기<br>코스 고르기<br>첫 화면 언어</span></div>
+      <div class="pb"><b>🎙️ B 이야기 듣기</b><span>인터뷰·구술<br>영어·중국어 자막<br>데이터 절약</span></div>
+      <div class="pb"><b>🃏 C 카드</b><span>용어 카드<br>읽기·번역<br>공유 카드</span></div>
+      <div class="pb"><b>📍 D 오늘 가기</b><span>오늘 가기 카드 · 길 안내<br>예약·입장<br>오늘 일정</span></div></div>
+    <div class="prr">
+      <div class="prh nice">있으면 좋음 <small>3개</small></div>
+      <div class="prl">📷 현장 QR ↔ 웹 이어 보기 · 🧺 도구 만져 보기 · 🔠 큰 글씨·쉬운 보기</div>
+      <div class="prh later">나중에 <small>2개</small></div>
+      <div class="prl">👨‍👩‍👧 가족 모드 · 📊 보존 현황 한 장 요약</div>
+    </div>
+  </div>
+  <div class="warn" style="margin-top:14px">만드는 순서 ① 전시 경험(언어→입문→이야기→자막→카드→공유) → ② 오늘 가기 → ③ 데이터 절약</div>
+</section>
+<!-- 21 메뉴 구조 -->
+<section class="slide">
+  <div class="tag">MENU MAP</div><h2>메뉴 구조: 전시를 걷는 순서가 곧 메뉴</h2>
+  <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:6px">
+    <div class="stop"><div class="stopno" style="background:#7a756b">1</div><h4>입구</h4><p>링크로 들어옴</p><div class="tile base"><span class="ic">📱</span>SNS 카드</div><div class="tile"><span class="ic">🌐</span>언어 고르기</div></div>
+    <div class="stop"><div class="stopno" style="background:var(--teal)">2</div><h4>시작</h4><p>처음 만나기</p><div class="tile"><span class="ic">🌱</span>처음 만나기</div><div class="tile"><span class="ic">▶️</span>이어 걷기</div><div class="tile"><span class="ic">⏱️</span>코스 고르기</div></div>
+    <div class="stop"><div class="stopno" style="background:var(--orange)">3</div><h4>들숨</h4><p>숨을 모은다</p><div class="tile"><span class="ic">🎙️</span>해녀 이야기</div><div class="tile nice"><span class="ic">🧺</span>도구 만져 보기</div></div>
+    <div class="stop"><div class="stopno" style="background:var(--teal)">4</div><h4>물숨</h4><p>숨을 참는다</p><div class="tile"><span class="ic">🎙️</span>해녀 이야기</div><div class="tile base"><span class="ic">🌊</span>몰입 연출</div></div>
+    <div class="stop"><div class="stopno" style="background:var(--wood)">5</div><h4>날숨</h4><p>숨을 터뜨린다</p><div class="tile"><span class="ic">🎙️</span>해녀 이야기</div><div class="tile"><span class="ic">🃏</span>용어 카드 줍기</div><div class="tile"><span class="ic">🔤</span>읽기·번역</div></div>
+    <div class="stop"><div class="stopno" style="background:#5b7f88">6</div><h4>현장 가기</h4><p>팝업 방문</p><div class="tile"><span class="ic">📍</span>오늘 가기</div><div class="tile"><span class="ic">🗺️</span>길 안내</div><div class="tile"><span class="ic">🎫</span>예약·입장</div><div class="tile nice"><span class="ic">📷</span>현장 QR</div></div>
+    <div class="stop"><div class="stopno" style="background:var(--bas)">7</div><h4>마무리</h4><p>내 카드</p><div class="tile"><span class="ic">🗂️</span>내 컬렉션</div><div class="tile"><span class="ic">📤</span>공유 카드</div><div class="tile"><span class="ic">📝</span>오늘 일정</div></div>
+  </div>
+  <p style="font-size:21px;color:var(--mu);margin:2px 0 0">굵은 실선 = 꼭 필요 · 점선 = 있으면 좋음 · 회색 = 기존 기획 화면 · 어디서나: 언어 · 데이터 절약(꼭 필요), 큰 글씨(있으면 좋음) · 하단 탭 3개: 걷기 · 내 카드 · 공유</p>
+</section>
+
+<!-- 22 서윤 흐름 -->
+<section class="slide">
+  <div class="tag">USER FLOW 1</div><h2>서윤의 비 오는 아침: 헤맬 지점 4개를 고쳤습니다</h2>
+  <p class="lead">여행 둘째 날 아침, 비가 와서 밖 일정이 막힘 → 앱을 열어 오늘 일정을 정할 때까지</p>
+  <div class="chain">
+    <div class="n">🌧️ 비 오는 아침<small>뭐 하지?</small></div><div class="ar">→</div>
+    <div class="n ok">🚶 홈·걷기 탭<span class="x"><s>이어 보기 없음</s></span><span class="y">▶️ 이어 걷기</span></div><div class="ar">→</div>
+    <div class="n dec">◆ 어디서 볼까?<small>웹 / 현장</small></div><div class="ar">→</div>
+    <div class="n ok">⏱️ 코스 고르기<span class="x"><s>시간 모름</s></span><span class="y">3분·10분·전체</span></div>
+  </div>
+  <div class="chain" style="margin-top:14px">
+    <div class="n ok">📍 오늘 가기 카드<span class="x"><s>확인할 화면 없음</s></span><span class="y">시간·위치·실내</span></div><div class="ar">→</div>
+    <div class="n dec">◆ 오늘 일정은?<small>웹 · 팝업 · 둘 다</small></div><div class="ar">→</div>
+    <div class="n ok">📝 오늘 일정<span class="x"><s>저장·전달 없음</s></span><span class="y">저장 + 링크 보내기</span></div><div class="ar">→</div>
+    <div class="n" style="background:var(--teal);color:#fff">✅ 오늘 계획 끝</div>
+  </div>
+  <p style="font-size:21px;color:var(--mu);margin-top:18px">※ 이용 흐름은 상황을 가정해 점검한 것이며 실제 사용자 테스트 결과가 아닙니다.</p>
+</section>
+
+<!-- 23 에밀리 흐름 -->
+<section class="slide">
+  <div class="tag">USER FLOW 2</div><h2>에밀리(외국인)는 5곳에서 막혔고, 메뉴를 추가했습니다</h2>
+  <p class="lead">같은 비 오는 아침, 혼자·영어와 중국어만 가능·해외 데이터</p>
+  <div class="g5">
+    <div class="card tr"><h3 style="font-size:25px">① 첫 화면</h3><p style="font-size:20px">전부 한국어, 언어 버튼을 못 찾음</p><p style="margin-top:8px;color:var(--grn);font-weight:800;font-size:20px">＋ 첫 화면 언어 고르기</p></div>
+    <div class="card tr"><h3 style="font-size:25px">② 영상</h3><p style="font-size:20px">해외 데이터로 영상이 부담</p><p style="margin-top:8px;color:var(--grn);font-weight:800;font-size:20px">＋ 데이터 절약 + 자막</p></div>
+    <div class="card tr"><h3 style="font-size:25px">③ 용어 카드</h3><p style="font-size:20px">한국어 단어를 못 읽음</p><p style="margin-top:8px;color:var(--grn);font-weight:800;font-size:20px">＋ 발음·영어·중국어 뜻</p></div>
+    <div class="card tr"><h3 style="font-size:25px">④ 길 찾기</h3><p style="font-size:20px">한국 지도앱, 택시 소통 어려움</p><p style="margin-top:8px;color:var(--grn);font-weight:800;font-size:20px">＋ 길 안내 + 택시용 한국어 주소 카드</p></div>
+    <div class="card tr"><h3 style="font-size:25px">⑤ 예약·입장</h3><p style="font-size:20px">영어 안내, 해외 카드 여부를 모름</p><p style="margin-top:8px;color:var(--grn);font-weight:800;font-size:20px">＋ 예약·입장 안내</p></div>
+  </div>
+  <div class="warn" style="margin-top:24px">이 5개를 '꼭 필요'로 올렸습니다. 서윤 4개 + 에밀리 5개 = <b>불편 9개를 모두 꼭 필요 기능으로 해결</b>했습니다.</div>
+</section>
+
+<!-- 24 프로토타입 -->
+<section class="slide">
+  <div class="tag">PROTOTYPE</div><h2>클릭형 프로토타입: 직접 눌러 보세요</h2>
+  <div class="row" style="align-items:center;gap:36px;flex:1">
+    <div style="flex:none;width:400px;text-align:center">
+      <div class="ifwrap"><div class="ifph">프로토타입을 불러오는 중…<br>안 보이면 오른쪽 "새 창에서 열기"를 눌러 주세요.</div><iframe data-src="prototype.html" title="클릭형 프로토타입"></iframe></div>
+      <div class="ifnote card" style="width:380px;margin:0 auto;font-size:21px">PDF에서는 프로토타입 화면이 빠집니다. prototype.html을 직접 여세요.</div>
+    </div>
+    <div class="col" style="gap:10px">
+      <div class="card tb" style="padding:12px 18px"><h3 style="font-size:20px">꼭 필요 기능 전체</h3><p style="font-size:21px">언어 선택 · 입문·이어 걷기·코스 · 세 존 이야기와 자막 · 데이터 절약 · 용어 카드와 발음·번역 · 공유 카드 · 오늘 가기·길 안내·예약·일정</p></div>
+      <div class="card tw" style="padding:12px 18px"><h3 style="font-size:20px">있으면 좋음 3개</h3><p style="font-size:21px">현장 QR 스캔 시연 · 도구 돌려 보기 · 큰 글씨·쉬운 보기</p></div>
+      <div class="warn" style="font-size:20px">한국어·English·中文 전환. 용어 뜻·번역·운영 정보는 <b>샘플</b>(검증 전)입니다.</div>
+      <a class="btnlink" href="prototype.html" target="_blank" style="align-self:flex-start">새 창에서 열기 →</a>
+    </div>
+  </div>
+</section>
+
+<!-- 25 현황 -->
+<section class="slide">
+  <div class="tag">STATUS</div><h2>지금까지 만든 것 / 아직 남은 것</h2>
+  <div class="g2" style="margin-top:6px">
+    <div class="card tg"><h3 style="color:var(--grn)">✓ 완료</h3><p style="font-size:22px">기획서 (웹 + 문서)<br>날숨 존 3D 시안<br>설문지 10문항 + 응답 양식<br>설문 분석 리포트 (웹 · Word · Excel)<br>페르소나 4명 · 기능 후보·목록<br>메뉴 구조도와 이용 흐름 점검 2개<br>클릭형 프로토타입<br>GitHub Pages 공개</p></div>
+    <div class="card tr"><h3 style="color:var(--red)">☐ 남음</h3><p style="font-size:22px">웹 전시 본 제작 (스크롤형 vs 2.5D 미정)<br>홍보 화면 UI<br>콘셉트북 (브랜드·색·타이포)<br>날숨 존 평면·입면·재료 샘플보드, 들숨·물숨 스케치<br>해녀 현황 수치와 제주어 용어 검증<br>팝업 장소·면적·운영 정보 확정<br>발표일·일정표</p></div>
+  </div>
+</section>
+
+<!-- 26 한계 -->
+<section class="slide">
+  <div class="tag">LIMITS &amp; NEXT</div><h2>솔직한 한계와 다음 단계</h2>
+  <div class="g2" style="margin-top:6px">
+    <div class="card tor"><h3>한계</h3><p style="font-size:22px">• 설문은 <b>AI 가상 응답</b> 50건이라 실제 의견이 아닙니다<br>• 페르소나·이용 흐름은 <b>가정한 상황</b>이고 사용자 테스트 전입니다<br>• 프로토타입의 용어 뜻·번역·운영 정보는 <b>샘플</b>입니다<br>• 해외 9명, 관망층 7명 같은 작은 집단은 경향으로만 읽어야 합니다</p></div>
+    <div class="card tb"><h3>다음 단계</h3><p style="font-size:22px">1. 실제 관람객 대상 소규모 설문·인터뷰로 확인<br>2. 프로토타입으로 사용자 테스트 (서윤·에밀리 유형)<br>3. 공식 자료로 현황 수치·제주어 용어 검증<br>4. 팝업 장소·면적·운영 방식 확정<br>5. 웹 전시 본 제작, 콘셉트북, 날숨 존 상세 설계</p></div>
+  </div>
+</section>
+
+<!-- 27 마무리 -->
+<section class="slide dark center">
+  <div style="font-size:90px;font-weight:800;line-height:1">숨</div>
+  <h2 style="font-size:44px;margin-top:6px">숨을 모으고, 숨을 참고, 숨을 터뜨린다</h2>
+  <p class="lead" style="font-size:23px;margin-top:8px">해녀의 하루를 걷는 경험을 현장과 웹에서 하나로 이어 줍니다.</p>
+  <p style="margin-top:30px;font-size:21px;line-height:2;color:#cfe0e0">
+    <a href="report.html" target="_blank">설문 리포트</a> · <a href="flow.html" target="_blank">메뉴 구조도</a> · <a href="prototype.html" target="_blank">클릭형 프로토타입</a> · <a href="nalsum-3d.html" target="_blank">날숨 존 3D</a> · <a href="plan.html" target="_blank">기획서</a><br>
+    <span style="color:#9fc0c4">https://poiuy092714-crypto.github.io/bootcamp-day1-plan/</span></p>
+  <p style="margin-top:14px;font-size:30px;font-weight:800">감사합니다</p>
+</section>
+
+</div>
+
+<div id="hud"><button id="bPrev">← 이전</button><button id="bNext">다음 →</button><button id="bFs">전체화면</button></div>
+
+<script>
+(function(){
+var slides=[].slice.call(document.querySelectorAll('.slide')), cur=0, stage=document.getElementById('stage');
+// 차트
+[].forEach.call(document.querySelectorAll('.bars'),function(el){
+  var d=JSON.parse(el.getAttribute('data-b')), n=+el.getAttribute('data-n')||50, hi=el.getAttribute('data-hi'), max=Math.max.apply(null,d.map(function(x){return x[1];}));
+  el.innerHTML=d.map(function(x,i){var p=Math.round(x[1]/n*100);return '<div class="br'+(hi!==null&&+hi===i?' hi':'')+'"><span>'+x[0]+'</span><span class="t"><i style="width:'+(x[1]/max*100)+'%"></i></span><span class="v">'+x[1]+'명 ('+p+'%)</span></div>';}).join('');
+});
+// 제목 영역 / 본문 분리
+slides.forEach(function(s){
+  if(s.classList.contains("center"))return;
+  var kids=[].slice.call(s.children),head=document.createElement("div"),body=document.createElement("div");
+  head.className="head";body.className="body";
+  kids.forEach(function(k){
+    if(k.classList.contains("tag")||k.tagName==="H2"||(k.classList.contains("lead")&&!body.firstChild))head.appendChild(k);else body.appendChild(k);
+  });
+  s.appendChild(head);s.appendChild(body);
+  s.insertBefore(head,body);
+});
+// 번호/푸터
+slides.forEach(function(s,i){var e=document.createElement('div');e.className='num';e.textContent=(i+1)+' / '+slides.length;s.appendChild(e);});
+function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);stage.style.transform='translate(-50%,-50%) scale('+s+')';}
+function show(i){
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach(function(s,k){s.classList.toggle('on',k===cur);});
+  document.getElementById('bar').style.width=((cur+1)/slides.length*100)+'%';
+  var f=slides[cur].querySelector('iframe[data-src]');if(f&&!f.src){f.src=f.getAttribute('data-src');}
+  try{history.replaceState(null,'','#'+(cur+1));}catch(e){}
+}
+function next(){show(cur+1);} function prev(){show(cur-1);}
+document.addEventListener('keydown',function(e){
+  var k=e.key;
+  if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();next();}
+  else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev();}
+  else if(k==='Home')show(0); else if(k==='End')show(slides.length-1);
+  else if(k==='f'||k==='F')fs();
+});
+function fs(){var d=document.documentElement;if(!document.fullscreenElement){(d.requestFullscreen||function(){}).call(d);}else{document.exitFullscreen();}}
+document.getElementById('bNext').onclick=next;document.getElementById('bPrev').onclick=prev;document.getElementById('bFs').onclick=fs;
+var tx=null;document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+document.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50){dx<0?next():prev();}tx=null;},{passive:true});
+addEventListener('resize',fit);
+fit();var h=parseInt((location.hash||'').slice(1),10);show(isNaN(h)?0:h-1);
+})();
+</script>
+</body>
+</html>
