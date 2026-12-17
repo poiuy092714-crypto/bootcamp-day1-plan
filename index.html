@@ -270,6 +270,52 @@
   .waves{opacity:.4}
   .steps div{background:rgba(244,250,250,.82);padding:8px 10px 8px}
   @media(max-width:900px){.steps div{padding:8px 7px}.steps small{font-size:13px!important;letter-spacing:-.3px;word-break:keep-all}}
+
+  /* ===== 특별관 3곳 ===== */
+  html[data-course="short"] .special,html[data-course="mid"] .special,
+  html[data-course="short"] nav a[data-s="tools"],html[data-course="mid"] nav a[data-s="tools"]{display:none}
+  .spnote{font-size:14px;color:var(--mu2);margin:-10px 0 26px}
+  .special h2{word-break:keep-all}
+  #tools{background:#E6EFEF} #map{background:#D6E6E7} #day{background:linear-gradient(180deg,#D6E6E7 0,#EEF4F4 100%)}
+  .spicks{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:30px 0 0}
+  /* 도구 */
+  .tl{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:28px;align-items:start}
+  .tl-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .tbtn{border:1px solid var(--line);background:#F8FBFB;padding:12px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:"Noto Serif KR","Batang",serif;color:var(--deep);min-height:44px;cursor:pointer;font-size:16px}
+  .tbtn svg{width:52px;height:52px} .tbtn:hover{border-color:var(--sea)}
+  .tbtn.sel{border-color:var(--deep);box-shadow:0 0 0 1px var(--deep);background:#fff}
+  .tl-panel{background:#F8FBFB;border:1px solid var(--line);border-top:3px solid var(--tewak);padding:26px}
+  .tl-panel h3{margin:0 0 10px;font-family:"Noto Serif KR","Batang",serif;font-size:32px;color:var(--deep);line-height:1.25}
+  .tl-panel p{margin:0}.tl-panel .rl b{color:var(--mu2);margin-right:6px}
+  .era{display:inline-flex;border:1px solid var(--line);margin:18px 0 12px}
+  .era button{border:0;background:none;padding:10px 22px;min-height:44px;color:var(--mu2);cursor:pointer;font-size:15px}
+  .era button.sel{background:var(--deep);color:#F4FAFA}
+  .tl-panel .eb{font-family:"Noto Serif KR","Batang",serif;color:var(--deep);font-size:19px;line-height:1.65}
+  /* 바다밭 */
+  .mp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:start}
+  .mp-art{background:#F8FBFB;border:1px solid var(--line);padding:10px}
+  .mp-art svg{display:block;width:100%;height:auto}
+  .mp-cap{margin:8px 4px 2px;font-size:14px;color:var(--mu2)}
+  .seasons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:22px}
+  .sbtn{border:1px solid var(--line);background:#F8FBFB;min-height:48px;font-family:"Noto Serif KR","Batang",serif;font-size:17px;color:var(--deep);cursor:pointer}
+  .sbtn.sel{background:var(--deep);color:#F4FAFA;border-color:var(--deep)}
+  .mp-h{margin:0 0 10px;color:var(--mu2);font-size:15px}
+  .catch{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  .cchip{background:#F8FBFB;border:1px solid var(--line);border-left:3px solid var(--tewak);padding:10px 16px;font-family:"Noto Serif KR","Batang",serif;font-size:19px;color:var(--deep)}
+  .mp-side .sub{font-size:15px;color:var(--mu2);margin:0}
+  /* 하루 */
+  .dy{background:#F8FBFB;border:1px solid var(--line);padding:26px;max-width:760px}
+  .dy-top{display:flex;align-items:baseline;gap:16px;margin-bottom:6px}
+  .dy-clock{font-family:"Noto Serif KR","Batang",serif;font-size:clamp(44px,8vw,72px);color:var(--deep);line-height:1.1}
+  .dy-breath{border:1px solid var(--sea);color:var(--sea);border-radius:999px;padding:3px 14px;font-size:14px}
+  .dy-breath.b-dive{background:var(--deep);color:#F4FAFA;border-color:var(--deep)}
+  .dy-breath.b-exhale{border-color:var(--tewak-d);color:var(--tewak-d)}
+  #dyRange{width:100%;height:44px;accent-color:var(--deep);margin:6px 0 0}
+  .dy-ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mu2);padding:0 6px;margin-bottom:16px}
+  .dy-card{border-top:1px solid var(--line);padding-top:18px}
+  .dy-card h3{margin:0 0 6px;font-family:"Noto Serif KR","Batang",serif;font-size:26px;color:var(--deep)}
+  .dy-card p{margin:0;font-size:18px}
+  @media(max-width:900px){.tl,.mp{grid-template-columns:1fr;gap:22px}.tl-panel{padding:20px}.tl-panel h3{font-size:28px}.dy{padding:20px}}
 </style>
 </head>
 <body>
@@ -283,6 +329,7 @@
       <a href="#inhale" data-s="inhale"><span data-i="n_inhale"></span><small data-i="st1"></small></a>
       <a href="#dive" data-s="dive"><span data-i="n_dive"></span><small data-i="st2"></small></a>
       <a href="#exhale" data-s="exhale"><span data-i="n_exhale"></span><small data-i="st3"></small></a>
+      <a href="#tools" data-s="tools"><span data-i="n_special"></span><small data-i="ns_special"></small></a>
       <a href="#cards" data-s="cards"><span data-i="n_cards"></span><span class="cnt" id="cnt">0</span><small data-i="ns_cards"></small></a>
       <a href="#share" data-s="share"><span data-i="n_share"></span><small data-i="ns_share"></small></a>
     </nav>
@@ -430,7 +477,71 @@
         <p class="sub" style="margin:12px 0 0" data-i="v_note"></p></div>
       <div class="picks" data-zone="exhale"></div>
     </div>
-    <div class="nextrow"><a class="btn b1" href="#cards" data-i="e_next" style="background:#F4FAFA;color:#173A41;border-color:#F4FAFA"></a></div>
+    <div class="nextrow"><a class="btn b1" id="exNext" href="#tools" data-i="e_next2" style="background:#F4FAFA;color:#173A41;border-color:#F4FAFA"></a></div>
+  </div>
+</section>
+
+<!-- 특별관 1 도구 해부관 -->
+<section id="tools" class="special">
+  <div class="wrap">
+    <p class="tag" data-i="x_tag"></p>
+    <h2 data-i="x_t"></h2>
+    <p class="air" data-i="x_air"></p>
+    <p class="spnote" data-i="sp_note"></p>
+    <div class="tl">
+      <div class="tl-list" id="toolList"></div>
+      <div class="tl-panel" id="toolPanel" aria-live="polite"></div>
+    </div>
+    <div class="picks spicks" data-zone="tools"></div>
+    <div class="nextrow"><a class="btn b1" href="#map" data-i="x_next"></a></div>
+  </div>
+</section>
+
+<!-- 특별관 2 바다밭 지도 -->
+<section id="map" class="special">
+  <div class="wrap">
+    <p class="tag" data-i="y_tag"></p>
+    <h2 data-i="y_t"></h2>
+    <p class="air" data-i="y_air"></p>
+    <p class="spnote" data-i="sp_note"></p>
+    <div class="mp">
+      <div class="mp-art" id="mapArt">
+        <svg viewBox="0 0 400 260" role="img" aria-label="Jeju">
+          <rect x="0" y="0" width="400" height="260" id="seaRect" fill="#C9DDDE"/>
+          <path d="M-10 232Q30 220 70 232T150 232T230 232T310 232T410 232V270H-10Z" fill="#3F6A71" opacity=".18"/>
+          <path d="M40 140C58 92 120 62 190 56C262 50 332 80 366 126C386 156 350 190 290 205C220 222 120 220 70 190C50 176 36 160 40 140Z" fill="#F4FAFA" stroke="#3F6A71" stroke-width="1.6"/>
+          <path d="M200 98l24 42h-48z" fill="#9DB0B1"/>
+          <circle cx="200" cy="48" r="5" fill="#BF6B3A"/><circle cx="378" cy="140" r="5" fill="#BF6B3A"/><circle cx="200" cy="222" r="5" fill="#BF6B3A"/><circle cx="26" cy="140" r="5" fill="#BF6B3A"/>
+        </svg>
+        <p class="mp-cap" data-i="y_coast"></p>
+      </div>
+      <div class="mp-side">
+        <div class="seasons" id="seasonBtns"></div>
+        <p class="serif mp-h" data-i="y_catch"></p>
+        <div class="catch" id="catchBox"></div>
+        <p class="sub" data-i="y_field"></p>
+      </div>
+    </div>
+    <div class="picks spicks" data-zone="map"></div>
+    <div class="nextrow"><a class="btn b1" href="#day" data-i="y_next"></a></div>
+  </div>
+</section>
+
+<!-- 특별관 3 하루 타임라인 -->
+<section id="day" class="special">
+  <div class="wrap">
+    <p class="tag" data-i="z_tag"></p>
+    <h2 data-i="z_t"></h2>
+    <p class="air" data-i="z_air"></p>
+    <p class="spnote" data-i="z_note"></p>
+    <div class="dy">
+      <div class="dy-top"><span class="dy-clock" id="dyClock"></span><span class="dy-breath" id="dyBreath"></span></div>
+      <input type="range" id="dyRange" min="5" max="17" step="1" value="9" aria-label="time">
+      <div class="dy-ticks"><span>05</span><span>08</span><span>11</span><span>14</span><span>17</span></div>
+      <div class="dy-card" id="dyCard" aria-live="polite"></div>
+    </div>
+    <div class="picks spicks" data-zone="day"></div>
+    <div class="nextrow"><a class="btn b1" href="#cards" data-i="z_next"></a></div>
   </div>
 </section>
 
@@ -490,7 +601,7 @@ ko:{
 logo_s:"바당이 내어 준 시간",n_start:"시작",n_inhale:"들숨",n_dive:"물숨",n_exhale:"날숨",n_cards:"내 카드",n_share:"공유",
 hero_tag:"제주 해녀 · 온라인 전시",hero_what:"해녀의 하루를 걷는 온라인 전시",hero_gloss:"바당은 제주어로 바다예요.",
 n_today:"오늘 가기",ns_start:"처음",ns_today:"오늘 일정",ns_cards:"주운 말",ns_share:"한 장으로",
-cn_s_i:"3분 코스 · 이 장면 하나만 듣고 내 카드로 가요.",cn_s_o:"3분 코스에서는 건너뛰어도 돼요.",cn_m:"10분 코스 · 세 존의 첫 이야기만 가볍게 들어요.",cn_f:"전체 코스 · 모든 이야기와 숨 참기까지 천천히 걸어요.",next_short:"여기까지 듣고 내 카드 보기",
+cn_s_i:"3분 코스 · 이 장면 하나만 듣고 내 카드로 가요.",cn_s_o:"3분 코스에서는 건너뛰어도 돼요.",cn_m:"10분 코스 · 세 존의 첫 이야기만 가볍게 들어요. 특별관은 30분 코스에서 열려요.",cn_f:"30분 코스 · 세 존을 지나 특별관 3곳까지 천천히 걸어요.",next_short:"여기까지 듣고 내 카드 보기",
 t_tag:"TODAY",t_t:"오늘은 어떻게 볼까요",t_air:"비 오는 날에도 볼 수 있어요.",
 t_web:"웹으로 지금 보기",t_web_d:"실내 어디서든 휴대폰으로 볼 수 있어요.",t_where:"어디서",t_time:"시간",t_book:"예약",t_web_where:"어디서나 (실내 가능)",t_web_time:"3분부터, 원하는 만큼",t_web_book:"필요 없어요",t_web_b:"걸으러 가기",
 t_pop:"팝업 전시 가 보기",t_pop_d:"현장에서 같은 이야기를 몸으로 만나요. 장소와 시간이 정해지면 이 자리에 알려 드려요.",t_tbd:"준비 중",t_pop_b:"곧 알려 드려요",
@@ -498,9 +609,13 @@ p_t:"오늘 일정에 담기",p_am:"오전",p_pm:"오후",p_web:"웹으로 보�
 hero_lead:"해녀의 목소리를 듣고, 제주어 용어 카드를 모아 내 카드로 남겨요.",
 hero_air:"숨을 고르고, 천천히 내려가 보세요.",hero_cta:"숨 고르고 시작하기",hero_skip:"오늘 어떻게 볼까요?",
 hero_note:"소리는 켜지 않아도 괜찮아요. 자막으로 들을 수 있어요.",st1:"숨을 모은다",st2:"숨을 참는다",st3:"숨을 터뜨린다",
+n_special:"특별관",ns_special:"도구·바다밭·하루",e_next2:"특별관으로 가기",sp_note:"이 장의 설명은 샘플이에요. 검수 후 정확한 내용으로 바꿔요.",
+x_tag:"특별관 1/3 · 도구",x_t:"바다에 가져가는 것들",x_air:"하나씩 눌러서 살펴봐요.",x_then:"예전",x_now:"지금",x_role:"하는 일",x_next:"바다밭 보러 가기",before_tools:"도구 곁에 카드가 놓여 있어요.",
+y_tag:"특별관 2/3 · 바다밭",y_t:"바다는 철마다 다른 밭이에요",y_air:"계절을 바꿔 가며 거두는 것을 봐요.",y_coast:"동서남북 바닷가 · 마을 이름은 준비 중",y_catch:"이 철에 거두는 것",y_field:"바다밭은 마을 바다를 나눠 함께 돌보는 일터예요. 마을 이름과 이야기는 검수 후 채워요.",y_next:"하루 따라가기",before_map:"바다밭 가장자리에 카드가 놓여 있어요.",
+z_tag:"특별관 3/3 · 하루",z_t:"하루를 시간으로 따라가요",z_air:"시간을 움직여 보세요.",z_note:"시간대는 샘플이에요. 실제로는 물때와 날씨에 따라 달라요.",z_next:"주운 것을 펼쳐 보기",before_day:"물때표 옆에 카드가 놓여 있어요.",
 walk_tag:"WALK",walk_t:"오늘은 어디까지 걸어 볼까요",walk_air:"시간에 맞는 길이 있어요.",
 cont_t:"멈춘 곳에서 이어 걸어요.",cont_btn:"이어서 내려가기",
-c1_t:"3분",c1_d:"들숨 한 장면만 듣고 마무리",c2_t:"10분",c2_d:"세 존의 첫 이야기만 가볍게",c3_t:"전체",c3_d:"모든 이야기와 숨 참기까지",
+c1_t:"3분",c1_d:"들숨 한 장면만 듣고 마무리",c2_t:"10분",c2_d:"세 존의 첫 이야기만 가볍게",c3_t:"30분",c3_d:"세 존과 특별관 3곳까지 천천히",
 new_p:"처음이라면, 짧은 소개부터 들려 드려요.",new_btn:"처음 만나기",
 in1:"해녀는 숨을 참고 바다에 들어가 일하는 사람들이에요.",in2:"이 전시는 그 하루를 세 번의 숨으로 걸어요. 숨을 모으고, 참고, 내쉬어요.",in3:"가는 길에 낯선 제주어를 카드로 주울 수 있어요.",
 i_tag:"INHALE · 들숨",i_t:"하루는 숨을 모으는 데서 시작해요",i_air:"바다에 들어가기 전, 준비하는 시간이에요.",i_next:"물속으로 내려가기",
@@ -523,7 +638,7 @@ en:{
 logo_s:"The time the sea gave",n_start:"Start",n_inhale:"Inhale",n_dive:"Dive",n_exhale:"Exhale",n_cards:"My cards",n_share:"Share",
 hero_tag:"Jeju haenyeo · Online exhibition",hero_what:"An online exhibition that walks through a day of the haenyeo",hero_gloss:"Badang means “sea” in the Jeju language.",
 n_today:"Today",ns_start:"Begin",ns_today:"Plan",ns_cards:"Words",ns_share:"One card",
-cn_s_i:"3-min course · Listen to this one scene, then go to your cards.",cn_s_o:"You can skip this in the 3-min course.",cn_m:"10-min course · A first story from each of the three zones.",cn_f:"Full course · Every story, even holding your breath, slowly.",next_short:"Done here — see my cards",
+cn_s_i:"3-min course · Listen to this one scene, then go to your cards.",cn_s_o:"You can skip this in the 3-min course.",cn_m:"10-min course · A first story from each of the three zones. The special halls open in the 30-min course.",cn_f:"30-min course · Through the three zones and on to the three special halls.",next_short:"Done here — see my cards",
 t_tag:"TODAY",t_t:"How would you like to see it today?",t_air:"You can enjoy it even on a rainy day.",
 t_web:"See it on the web now",t_web_d:"Watch on your phone, indoors, anywhere.",t_where:"Where",t_time:"Time",t_book:"Booking",t_web_where:"Anywhere (indoors is fine)",t_web_time:"From 3 min, as long as you like",t_web_book:"Not needed",t_web_b:"Go for a walk",
 t_pop:"Visit the pop-up",t_pop_d:"Meet the same stories in person. We will post the place and hours here once decided.",t_tbd:"Coming soon",t_pop_b:"We will tell you soon",
@@ -531,9 +646,13 @@ p_t:"Add to today's plan",p_am:"AM",p_pm:"PM",p_web:"See it on the web",p_pop:"V
 hero_lead:"Listen to the haenyeo, collect Jeju-language word cards, and keep them as a card of your own.",
 hero_air:"Take a breath, and go down slowly.",hero_cta:"Breathe in, begin",hero_skip:"How should I see it today?",
 hero_note:"No sound needed. You can follow along with subtitles.",st1:"Gather breath",st2:"Hold breath",st3:"Release breath",
+n_special:"Special halls",ns_special:"Tools · Sea · A day",e_next2:"On to the special halls",sp_note:"Descriptions on this page are samples. They will be replaced after review.",
+x_tag:"Special hall 1/3 · Tools",x_t:"What they carry to the sea",x_air:"Tap each one to look closer.",x_then:"Then",x_now:"Now",x_role:"What it does",x_next:"See the sea fields",before_tools:"A card lies beside the tools.",
+y_tag:"Special hall 2/3 · Sea fields",y_t:"The sea is a different field each season",y_air:"Change the season and see what is gathered.",y_coast:"North, south, east and west coasts · village names coming",y_catch:"Gathered this season",y_field:"A sea field is a workplace in the village waters, tended together. Village names and stories will be added after review.",y_next:"Follow a day",before_map:"A card rests at the edge of the sea field.",
+z_tag:"Special hall 3/3 · A day",z_t:"Follow the day by the hour",z_air:"Move the time.",z_note:"The hours are samples. In reality they follow the tide and the weather.",z_next:"Look at what you gathered",before_day:"A card lies beside the tide table.",
 walk_tag:"WALK",walk_t:"How far will you walk today?",walk_air:"There is a path for every amount of time.",
 cont_t:"Continue where you stopped.",cont_btn:"Continue down",
-c1_t:"3 min",c1_d:"One Inhale scene, then wrap up",c2_t:"10 min",c2_d:"A first story from each zone, lightly",c3_t:"Full",c3_d:"Every story, even holding your breath",
+c1_t:"3 min",c1_d:"One Inhale scene, then wrap up",c2_t:"10 min",c2_d:"A first story from each zone, lightly",c3_t:"30 min",c3_d:"Three zones and three special halls, slowly",
 new_p:"New here? Start with a short introduction.",new_btn:"Meet the sea",
 in1:"Haenyeo are women who hold their breath and dive into the sea to work.",in2:"This exhibition walks through that day in three breaths: gathering, holding, and releasing.",in3:"Along the way you can pick up unfamiliar Jeju words as cards.",
 i_tag:"INHALE",i_t:"The day starts by gathering breath",i_air:"Before the sea, there is a time to prepare.",i_next:"Go down into the water",
@@ -556,7 +675,7 @@ zh:{
 logo_s:"海所给予的时间",n_start:"开始",n_inhale:"吸气",n_dive:"水息",n_exhale:"呼气",n_cards:"我的卡片",n_share:"分享",
 hero_tag:"济州海女 · 线上展览",hero_what:"走过海女一天的线上展览",hero_gloss:"“바당”在济州语中是“大海”的意思。",
 n_today:"今天",ns_start:"开始",ns_today:"安排",ns_cards:"拾到的词",ns_share:"一张卡",
-cn_s_i:"3分钟路线 · 只听这一个场景，然后去看卡片。",cn_s_o:"3分钟路线可以跳过这里。",cn_m:"10分钟路线 · 轻轻听三个区域的第一个故事。",cn_f:"完整路线 · 慢慢听完所有故事，包括屏息。",next_short:"听到这里，看我的卡片",
+cn_s_i:"3分钟路线 · 只听这一个场景，然后去看卡片。",cn_s_o:"3分钟路线可以跳过这里。",cn_m:"10分钟路线 · 轻轻听三个区域的第一个故事。特别展厅在30分钟路线开放。",cn_f:"30分钟路线 · 走过三个区域，再到三个特别展厅。",next_short:"听到这里，看我的卡片",
 t_tag:"今天",t_t:"今天打算怎么看？",t_air:"下雨天也能欣赏。",
 t_web:"现在用网页看",t_web_d:"在室内用手机随时随地观看。",t_where:"地点",t_time:"时间",t_book:"预约",t_web_where:"随处可看（室内也行）",t_web_time:"3分钟起，想看多久都行",t_web_book:"无需预约",t_web_b:"去走走",
 t_pop:"去快闪展",t_pop_d:"现场亲身感受同样的故事。地点和时间确定后会在这里告知。",t_tbd:"准备中",t_pop_b:"很快告知",
@@ -564,9 +683,13 @@ p_t:"加入今天的安排",p_am:"上午",p_pm:"下午",p_web:"用网页看",p_p
 hero_lead:"聆听海女的声音，收集济州语词卡，留成属于自己的卡片。",
 hero_air:"先深呼吸，再慢慢潜下去。",hero_cta:"深呼吸，开始",hero_skip:"今天怎么看？",
 hero_note:"不开声音也可以，有字幕。",st1:"积蓄呼吸",st2:"屏住呼吸",st3:"释放呼吸",
+n_special:"特别展厅",ns_special:"工具·海田·一天",e_next2:"前往特别展厅",sp_note:"本页说明为示例，核实后会改为准确内容。",
+x_tag:"特别展厅 1/3 · 工具",x_t:"带去大海的东西",x_air:"逐一点开看看。",x_then:"从前",x_now:"现在",x_role:"用途",x_next:"去看海田",before_tools:"工具旁放着一张卡片。",
+y_tag:"特别展厅 2/3 · 海田",y_t:"大海每个季节都是不同的田",y_air:"切换季节，看看收获什么。",y_coast:"东西南北海岸 · 村名准备中",y_catch:"这个季节的收获",y_field:"海田是村庄海域中共同照看的作业场。村名和故事核实后补充。",y_next:"跟随一天",before_map:"海田边放着一张卡片。",
+z_tag:"特别展厅 3/3 · 一天",z_t:"按时间跟随一天",z_air:"拖动时间看看。",z_note:"时间段为示例，实际取决于潮汐和天气。",z_next:"看看拾到的东西",before_day:"潮汐表旁放着一张卡片。",
 walk_tag:"WALK",walk_t:"今天想走多远？",walk_air:"每段时间都有一条路。",
 cont_t:"从停下的地方继续。",cont_btn:"继续下行",
-c1_t:"3分钟",c1_d:"只听一个吸气场景后收尾",c2_t:"10分钟",c2_d:"轻轻听三个区域的第一个故事",c3_t:"完整",c3_d:"听完所有故事，还可屏息",
+c1_t:"3分钟",c1_d:"只听一个吸气场景后收尾",c2_t:"10分钟",c2_d:"轻轻听三个区域的第一个故事",c3_t:"30分钟",c3_d:"三个区域加三个特别展厅，慢慢走",
 new_p:"第一次来？先听简短介绍。",new_btn:"初次相遇",
 in1:"海女是屏住呼吸潜入大海劳作的人。",in2:"本展览用三次呼吸走过她们的一天：积蓄、屏住、释放。",in3:"途中可以把陌生的济州语拾成卡片。",
 i_tag:"吸气",i_t:"一天从积蓄呼吸开始",i_air:"下海之前，是准备的时间。",i_next:"潜入水中",
@@ -586,14 +709,21 @@ s_saved:"卡片已保存。",s_copied:"链接已复制。",s_end:"大海今天�
 f_sample:"示例内容，尚未核实。词义、发音和翻译需对照真实资料确认。",f_proto:"숨 — 海所给予的时间 · 线上展览原型 · 海女的声音与快闪信息准备中。"
 }};
 
-var ZN={inhale:{ko:"들숨",en:"Inhale",zh:"吸气"},dive:{ko:"물숨",en:"Dive",zh:"水息"},exhale:{ko:"날숨",en:"Exhale",zh:"呼气"}};
+var ZN={inhale:{ko:"들숨",en:"Inhale",zh:"吸气"},dive:{ko:"물숨",en:"Dive",zh:"水息"},exhale:{ko:"날숨",en:"Exhale",zh:"呼气"},
+ tools:{ko:"도구 해부관",en:"Tools",zh:"工具"},map:{ko:"바다밭 지도",en:"Sea fields",zh:"海田地图"},day:{ko:"하루 타임라인",en:"A day",zh:"一天"}};
+var BASE={inhale:1,dive:1,exhale:1};
 var CARDS=[
  {id:"tewak",zone:"inhale",w:"테왁",p:"te-wak",m:{ko:"바다에 띄워 몸을 기대는 박",en:"A float gourd that helps haenyeo stay afloat",zh:"浮在海面供海女倚靠的浮瓢"}},
  {id:"mangsari",zone:"inhale",w:"망사리",p:"mang-sa-ri",m:{ko:"캐낸 것을 담는 그물 주머니",en:"A net bag for what is gathered",zh:"盛放采获物的网袋"}},
  {id:"mulsojungi",zone:"dive",w:"물소중이",p:"mul-so-jung-i",m:{ko:"물속에서 입던 작업복",en:"Work clothes worn in the water",zh:"下水时穿的工作服"}},
  {id:"sumbi",zone:"exhale",w:"숨비소리",p:"sum-bi-so-ri",m:{ko:"물 밖으로 나와 내쉬는 숨소리",en:"The breath-release whistle on surfacing",zh:"浮出水面时呼气的声音"}},
- {id:"buldeok",zone:"exhale",w:"불턱",p:"bul-deok",m:{ko:"해녀들이 불을 쬐며 쉬던 돌담 쉼터",en:"A stone-walled place to warm up and rest",zh:"海女取暖歇息的石墙场所"}}
+ {id:"buldeok",zone:"exhale",w:"불턱",p:"bul-deok",m:{ko:"해녀들이 불을 쬐며 쉬던 돌담 쉼터",en:"A stone-walled place to warm up and rest",zh:"海女取暖歇息的石墙场所"}},
+ {id:"bitchang",zone:"tools",w:"빗창",p:"bit-chang",m:{ko:"전복을 바위에서 떼어 내는 납작한 쇠 도구",en:"A flat iron tool for prying abalone off rocks",zh:"把鲍鱼从岩石上撬下来的扁平铁器"}},
+ {id:"golgaengi",zone:"tools",w:"골갱이",p:"gol-gaeng-i",m:{ko:"바위틈의 해산물을 캐는 작은 쇠 호미",en:"A small iron hand-hoe for digging shellfish out of rock crevices",zh:"挖取岩缝里海产的小铁锄"}},
+ {id:"badabat",zone:"map",w:"바다밭",p:"ba-da-bat",m:{ko:"마을이 함께 돌보는 바닷속 일터",en:"The sea grounds a village tends together",zh:"村庄共同守护的海中作业场"}},
+ {id:"multtae",zone:"day",w:"물때",p:"mul-ttae",m:{ko:"바닷물이 들고 나는 때, 물질할 시간을 정해요",en:"The rise and fall of the tide, which sets when to dive",zh:"潮水涨落的时刻，决定下海的时间"}}
 ];
+function vis(c){return !(course==="short"||course==="mid")||BASE[c.zone];}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
 var lang=ls("sum_lang");
 if(!T[lang]){var nl=(navigator.language||"ko").toLowerCase();lang=nl.indexOf("zh")===0?"zh":nl.indexOf("en")===0?"en":"ko";}
@@ -618,7 +748,8 @@ function renderPicks(){
 }
 function renderCards(){
   var g=$("#cgrid");g.innerHTML="";
-  CARDS.forEach(function(c){
+  var list=CARDS.filter(vis);
+  list.forEach(function(c){
     var b=document.createElement(got[c.id]?"button":"div");b.className="tc"+(got[c.id]?"":" lock");
     if(got[c.id]){b.dataset.open=c.id;
       b.innerHTML='<div class="z">'+ZN[c.zone][lang]+'</div><span class="w">'+c.w+'</span><div class="p">'+c.p+'</div><div class="m">'+c.m[lang]+'</div>';
@@ -628,7 +759,8 @@ function renderCards(){
     g.appendChild(b);
   });
   var n=nGot();
-  $("#ccount").textContent=t("c_count").replace("{n}",n).replace("{t}",CARDS.length);
+  var nv=list.filter(function(c){return got[c.id];}).length;
+  $("#ccount").textContent=t("c_count").replace("{n}",nv).replace("{t}",list.length);
   $("#cempty").style.display=n?"none":"block";
   $("#cnt").textContent=n;
 }
@@ -665,7 +797,69 @@ function applyCourse(){
     e.textContent=k?t(k):"";
   });
   var n=$("#inNext");if(course==="short"){n.setAttribute("href","#cards");n.textContent=t("next_short");}else{n.setAttribute("href","#dive");n.textContent=t("i_next");}
+  var ex=$("#exNext");if(course==="short"||course==="mid"){ex.setAttribute("href","#cards");ex.textContent=t("e_next");}else{ex.setAttribute("href","#tools");ex.textContent=t("e_next2");}
+  renderCards();
 }
+/* 특별관: 도구 · 바다밭 · 하루 (설명은 모두 샘플, 검수 전) */
+var ICONS={
+tewak:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="38" r="17" fill="#BF6B3A"/><rect x="29" y="14" width="6" height="9" rx="2" fill="#8c4a26"/></svg>',
+mangsari:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 22h36l-4 28a6 6 0 0 1-6 5H24a6 6 0 0 1-6-5z" fill="none" stroke="#3F6A71" stroke-width="2"/><path d="M20 30h24M22 40h20M28 22l-2 32M36 22l2 32" stroke="#3F6A71" stroke-width="1.4"/></svg>',
+bitchang:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 52L44 14l6 5-32 38z" fill="#9DB0B1" stroke="#3F6A71" stroke-width="1.6"/><rect x="40" y="8" width="14" height="6" rx="2" transform="rotate(40 47 11)" fill="#173A41"/></svg>',
+golgaengi:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M16 50L40 20c6-7 14-2 10 6" fill="none" stroke="#3F6A71" stroke-width="4" stroke-linecap="round"/><path d="M12 54l8-8" stroke="#173A41" stroke-width="6" stroke-linecap="round"/></svg>',
+mulgyeong:'<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="22" cy="34" rx="12" ry="9" fill="#DCEAEA" stroke="#173A41" stroke-width="2.4"/><ellipse cx="42" cy="34" rx="12" ry="9" fill="#DCEAEA" stroke="#173A41" stroke-width="2.4"/><path d="M34 34h-4M10 34L4 30M54 34l6-4" stroke="#173A41" stroke-width="2.4" fill="none"/></svg>',
+mulsojungi:'<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 10h20l4 14-6 4 4 26H20l4-26-6-4z" fill="#DCEAEA" stroke="#3F6A71" stroke-width="2"/></svg>'};
+var TOOLS=[
+{id:"tewak",ko:{n:"테왁",r:"물 위에 띄워 두고 숨을 고르며 몸을 기대는 도구예요.",o:"속을 비운 박을 말려 만들었어요.",x:"가볍고 잘 뜨는 스티로폼 같은 재료를 많이 써요."},
+ en:{n:"Tewak",r:"A float left on the water; haenyeo rest and catch their breath against it.",o:"Made from a dried, hollowed gourd.",x:"Often made from light, buoyant foam."},
+ zh:{n:"테왁",r:"漂在水面，供海女调息、倚靠的浮具。",o:"用晒干挖空的葫芦瓢制成。",x:"如今多用轻而浮力好的泡沫材料。"}},
+{id:"mangsari",ko:{n:"망사리",r:"캐낸 것을 담는 그물 주머니예요. 테왁에 달아 함께 띄워요.",o:"풀과 줄 같은 재료로 엮었어요.",x:"질긴 합성 끈으로 만든 그물을 써요."},
+ en:{n:"Mangsari",r:"A net bag for what is gathered, hung from the tewak and floated together.",o:"Woven from grass and cord.",x:"Made from tough synthetic netting."},
+ zh:{n:"망사리",r:"盛放采获物的网袋，挂在浮具上一起漂着。",o:"用草和绳编成。",x:"如今用结实的合成纤维网。"}},
+{id:"bitchang",ko:{n:"빗창",r:"전복을 바위에서 떼어 낼 때 써요.",o:"쇠를 두드려 만든 납작한 날이에요.",x:"단단한 철제 도구로 이어 쓰고 있어요."},
+ en:{n:"Bitchang",r:"Used to pry abalone off the rock.",o:"A flat blade hammered from iron.",x:"Still used, now as a sturdy iron tool."},
+ zh:{n:"빗창",r:"用来把鲍鱼从岩石上撬下来。",o:"用铁锤打成的扁平刃。",x:"如今仍以坚固的铁制工具沿用。"}},
+{id:"golgaengi",ko:{n:"골갱이",r:"바위틈이나 돌 사이의 해산물을 긁어 캘 때 써요.",o:"작은 쇠 호미 모양이에요.",x:"지금도 비슷한 모양으로 써요."},
+ en:{n:"Golgaengi",r:"Used to scrape shellfish and seaweed from crevices between rocks.",o:"Shaped like a small iron hand-hoe.",x:"Still used in a similar shape."},
+ zh:{n:"골갱이",r:"用来刮挖岩缝、石间的海产。",o:"形如小铁锄。",x:"如今仍以相似的形状使用。"}},
+{id:"mulgyeong",ko:{n:"물안경",r:"물속에서 눈을 보호하고 앞을 볼 수 있게 해 줘요.",o:"작은 유리를 끼운 안경을 썼어요.",x:"시야가 넓은 고무 물안경을 써요."},
+ en:{n:"Goggles",r:"They protect the eyes and let divers see underwater.",o:"Small glass lenses set in a frame.",x:"Wide-view rubber goggles."},
+ zh:{n:"水镜",r:"保护眼睛，让人在水下看得见。",o:"镶着小块玻璃的眼镜。",x:"如今用视野宽阔的橡胶水镜。"}},
+{id:"mulsojungi",ko:{n:"물소중이",r:"물속에서 입던 작업복이에요.",o:"무명 같은 천으로 지었어요.",x:"몸을 따뜻하게 지켜 주는 고무 잠수복을 입어요."},
+ en:{n:"Mulsojungi",r:"The work clothes worn in the water.",o:"Sewn from plain cotton cloth.",x:"Now a rubber wetsuit that keeps the body warm."},
+ zh:{n:"물소중이",r:"下水时穿的工作服。",o:"用棉布之类的布料缝制。",x:"如今穿保暖的橡胶潜水服。"}}];
+var toolSel=0,toolEra="o",season=0,dyHour=9;
+var SEAS=[
+{k:"sp",ko:{n:"봄",c:["미역","톳","우뭇가사리"]},en:{n:"Spring",c:["Wakame seaweed","Hijiki","Agar seaweed"]},zh:{n:"春",c:["裙带菜","羊栖菜","石花菜"]},tint:"#CFE3D8"},
+{k:"su",ko:{n:"여름",c:["성게","소라","우뭇가사리"]},en:{n:"Summer",c:["Sea urchin","Turban shell","Agar seaweed"]},zh:{n:"夏",c:["海胆","海螺","石花菜"]},tint:"#BFE0E6"},
+{k:"au",ko:{n:"가을",c:["소라","전복"]},en:{n:"Autumn",c:["Turban shell","Abalone"]},zh:{n:"秋",c:["海螺","鲍鱼"]},tint:"#D6DDE6"},
+{k:"wi",ko:{n:"겨울",c:["미역","감태"]},en:{n:"Winter",c:["Wakame seaweed","Gamtae seaweed"]},zh:{n:"冬",c:["裙带菜","感苔（褐藻）"]},tint:"#C3D3DA"}];
+var DAY={
+ko:[{t:"새벽 준비",d:"집에서 물소중이와 도구를 챙기고 바다로 나설 채비를 해요.",b:"inhale"},{t:"불턱에 모여요",d:"바닷가 불턱에 모여 물때와 날씨를 살펴요.",b:"inhale"},{t:"물질",d:"숨을 참고 물속으로 들어가 바다밭에서 거둬요.",b:"dive"},{t:"숨 고르기",d:"물 밖으로 나와 숨비소리를 내쉬고 잠시 쉬어요.",b:"exhale"},{t:"다시 물속으로",d:"물때에 맞춰 한 번 더 물질을 해요.",b:"dive"},{t:"거둔 것을 가려요",d:"캐낸 것을 가리고 정리한 뒤 돌아가요.",b:"exhale"}],
+en:[{t:"Early preparation",d:"At home, gather the work clothes and tools and get ready for the sea.",b:"inhale"},{t:"Gathering at the shelter",d:"Meet at the stone shelter on the shore and read the tide and weather.",b:"inhale"},{t:"Diving",d:"Hold breath, go under, and gather from the sea field.",b:"dive"},{t:"Catching breath",d:"Back above water, release the whistling breath and rest a while.",b:"exhale"},{t:"Down again",d:"Dive once more, following the tide.",b:"dive"},{t:"Sorting the catch",d:"Sort and tidy what was gathered, then head home.",b:"exhale"}],
+zh:[{t:"清晨准备",d:"在家备好工作服和工具，准备出海。",b:"inhale"},{t:"聚在石墙边",d:"在海边的石墙聚集，查看潮汐和天气。",b:"inhale"},{t:"潜水作业",d:"屏住呼吸下水，在海田里采获。",b:"dive"},{t:"调整呼吸",d:"浮出水面，吐出长长的呼气声，歇一会儿。",b:"exhale"},{t:"再次下水",d:"顺着潮汐再潜一次。",b:"dive"},{t:"整理收获",d:"把采获物分拣整理后回家。",b:"exhale"}]};
+function stageOf(h){return h<7?0:h<9?1:h<12?2:h<14?3:h<16?4:5;}
+function renderSpecials(){
+  var L=$("#toolList");if(!L)return;
+  L.innerHTML=TOOLS.map(function(x,i){return '<button class="tbtn'+(i===toolSel?' sel':'')+'" data-tool="'+i+'" aria-pressed="'+(i===toolSel)+'">'+ICONS[x.id]+'<span>'+x[lang].n+'</span></button>';}).join("");
+  var X=TOOLS[toolSel],D=X[lang];
+  $("#toolPanel").innerHTML='<h3>'+D.n+'</h3><p class="rl"><b>'+t("x_role")+'</b> '+D.r+'</p>'+
+    '<div class="era"><button data-era="o" class="'+(toolEra==="o"?"sel":"")+'">'+t("x_then")+'</button><button data-era="x" class="'+(toolEra==="x"?"sel":"")+'">'+t("x_now")+'</button></div>'+
+    '<p class="eb">'+D[toolEra]+'</p>';
+  $("#seasonBtns").innerHTML=SEAS.map(function(s,i){return '<button class="sbtn'+(i===season?' sel':'')+'" data-season="'+i+'" aria-pressed="'+(i===season)+'">'+s[lang].n+'</button>';}).join("");
+  $("#catchBox").innerHTML=SEAS[season][lang].c.map(function(c){return '<span class="cchip">'+c+'</span>';}).join("");
+  $("#seaRect").setAttribute("fill",SEAS[season].tint);
+  var st=DAY[lang][stageOf(dyHour)];
+  $("#dyClock").textContent=("0"+dyHour).slice(-2)+":00";
+  $("#dyBreath").textContent=t("n_"+st.b);$("#dyBreath").className="dy-breath b-"+st.b;
+  $("#dyCard").innerHTML='<h3>'+st.t+'</h3><p>'+st.d+'</p>';
+  $("#dyRange").value=dyHour;
+}
+document.addEventListener("click",function(e){
+  var el=e.target.closest("[data-tool]");if(el){toolSel=+el.dataset.tool;renderSpecials();return;}
+  el=e.target.closest("[data-era]");if(el){toolEra=el.dataset.era;renderSpecials();return;}
+  el=e.target.closest("[data-season]");if(el){season=+el.dataset.season;renderSpecials();return;}
+});
+document.addEventListener("input",function(e){if(e.target.id==="dyRange"){dyHour=+e.target.value;renderSpecials();}});
 /* 오늘 일정 */
 var plan={};try{plan=JSON.parse(ls("sum_plan")||"{}")||{};}catch(e){plan={};}
 function renderToday(){
@@ -684,7 +878,7 @@ function apply(){
   document.documentElement.lang=lang;
   $$("[data-i]").forEach(function(e){if(!e.classList.contains("capbtn"))e.textContent=t(e.dataset.i);});
   $$("#langs button").forEach(function(b){b.classList.toggle("on",b.dataset.l===lang);});
-  renderPicks();renderCards();renderShare();renderIntro();setCap();applyCourse();renderToday();
+  renderPicks();renderCards();renderShare();renderIntro();setCap();applyCourse();renderToday();renderSpecials();
 }
 
 /* 이벤트 */
@@ -761,6 +955,7 @@ function onScroll(){
   var cur=secs[0].id,mid=sc+innerHeight*0.35;
   secs.forEach(function(s){if(s.offsetTop<=mid)cur=s.id;});
   if(cur==="walk")cur="start";
+  if(cur==="map"||cur==="day")cur="tools";
   links.forEach(function(a){a.classList.toggle("on",a.dataset.s===cur);});
   if(ZN[cur]&&cur!==onScroll.last){onScroll.last=cur;ls("sum_last",cur);}
 }
