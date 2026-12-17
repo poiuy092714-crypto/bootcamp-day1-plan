@@ -272,10 +272,43 @@
   @media(max-width:900px){.steps div{padding:8px 7px}.steps small{font-size:13px!important;letter-spacing:-.3px;word-break:keep-all}}
 
   /* ===== 특별관 3곳 ===== */
-  html[data-course="short"] .special,html[data-course="mid"] .special,
-  html[data-course="short"] nav a[data-s="tools"],html[data-course="mid"] nav a[data-s="tools"]{display:none}
-  html[data-course="short"] #dive,html[data-course="short"] #exhale,
-  html[data-course="short"] nav a[data-s="dive"],html[data-course="short"] nav a[data-s="exhale"]{display:none}
+  .skip{display:none!important}
+  .local-only{display:none} html.local .local-only{display:block} html.local .nonlocal{display:none}
+  .intake textarea{display:block;width:100%;max-width:640px;min-height:88px;padding:12px 14px;border:1px solid var(--line);border-radius:3px;font:inherit;font-size:16px;line-height:1.6;background:#fff;color:var(--ink);resize:vertical}
+  .ai-q{margin:0 0 8px;padding-left:16px;border-left:3px solid var(--sea);font-family:"Noto Serif KR","Batang",serif;font-size:18px;line-height:1.7;color:var(--deep)}
+  .ai-choices{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+  .ai-choices button{min-height:44px;padding:8px 16px;border:1px solid var(--sea);background:#fff;color:var(--deep);border-radius:3px;font-size:15px;cursor:pointer;font-family:inherit;transition:background .25s,color .25s}
+  .ai-choices button:hover{background:var(--deep);color:#F4FAFA}
+  .rbox{margin:26px 0 0;max-width:720px}
+  .rbox .csum{margin:0 0 12px}
+  .rlist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .rlist li{border-bottom:1px solid var(--line)}
+  .rlist a{display:flex;gap:14px;align-items:baseline;padding:12px 4px;text-decoration:none;color:var(--deep);min-height:44px}
+  .rlist a:hover{background:#F8FBFB}
+  .rlist .rmin{flex:0 0 auto;min-width:44px;font-family:"Noto Serif KR","Batang",serif;font-size:18px;color:var(--tewak-d)}
+  .rlist b{font-family:"Noto Serif KR","Batang",serif;font-weight:700}
+  .rlist small{display:block;color:var(--mu2);font-size:14px;line-height:1.5}
+  #ask{display:none;background:#F8FBFB;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  html.local #ask{display:block}
+  .aim{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 12px}
+  .aim button{min-height:44px;padding:10px 16px;border:1px solid var(--deep);background:transparent;color:var(--deep);border-radius:3px;font-size:15px;cursor:pointer;font-family:inherit;transition:background .25s,color .25s}
+  .aim button.on{background:var(--deep);color:#F4FAFA}
+  .ai-hint{font-size:14px;color:var(--mu2);margin:0 0 10px}
+  #aiText{display:block;width:100%;max-width:640px;min-height:88px;padding:12px 14px;border:1px solid var(--line);border-radius:3px;font:inherit;font-size:16px;line-height:1.6;background:#fff;color:var(--ink);resize:vertical}
+  #aiText[hidden]{display:none}
+  .ai-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:14px 0 0}
+  .ai-stat{font-size:13px;color:var(--mu2)}
+  #aiGo[disabled]{opacity:.55;cursor:default}
+  .ai-load{margin:18px 0 0;font-family:"Noto Serif KR","Batang",serif;font-size:17px;color:var(--sea);animation:aipulse 1.8s ease-in-out infinite}
+  .ai-load[hidden]{display:none}
+  @keyframes aipulse{0%,100%{opacity:.45}50%{opacity:1}}
+  .ai-out{margin:18px 0 0;max-width:640px}
+  .ai-out:empty{display:none}
+  .ai-out p{margin:0 0 8px;padding-left:16px;border-left:3px solid var(--tewak);font-family:"Noto Serif KR","Batang",serif;font-size:17px;line-height:1.7;color:var(--deep)}
+  .ai-out p.ai-note{border-left-color:var(--line);font-family:inherit;font-size:14px;color:var(--mu2)}
+  .ai-route{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+  .ai-route a{min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border:1px solid var(--sea);border-radius:3px;color:var(--deep);text-decoration:none;font-size:15px}
+  .ai-route a:hover{background:var(--deep);color:#F4FAFA}
   .est{font-size:14px;color:var(--mu2);margin:14px 0 0}
   .csum{margin:10px 0 28px;padding:12px 16px;border-left:3px solid var(--tewak);background:#F8FBFB;font-family:"Noto Serif KR","Batang",serif;color:var(--deep);font-size:17px}
   .spnote{font-size:14px;color:var(--mu2);margin:-10px 0 26px}
@@ -414,18 +447,42 @@
     <h2 data-i="walk_t"></h2>
     <p class="air" data-i="walk_air"></p>
     <div class="cont" id="cont"><p><b data-i="cont_t"></b><br><span id="contZone"></span></p><a class="btn b1" id="contBtn" href="#inhale" data-i="cont_btn"></a></div>
-    <div class="courses">
-      <a class="course" href="#inhale" data-course="short"><b data-i="c1_t"></b><span data-i="c1_d"></span></a>
-      <a class="course" href="#inhale" data-course="mid"><b data-i="c2_t"></b><span data-i="c2_d"></span></a>
-      <a class="course" href="#inhale" data-course="full"><b data-i="c3_t"></b><span data-i="c3_d"></span></a>
+    <div class="intake local-only">
+      <p class="ai-hint" data-i="pl_hint"></p>
+      <textarea id="plText" maxlength="200" rows="3" aria-label="AI"></textarea>
+      <div class="ai-row"><button type="button" class="btn b1" id="plGo" data-i="pl_go"></button><button type="button" class="btn b2 plall" data-i="pl_all"></button></div>
+      <p class="ai-load" id="plLoad" role="status" aria-live="polite" hidden></p>
+      <div class="ai-out" id="plOut" aria-live="polite"></div>
     </div>
+    <div class="intake nonlocal">
+      <p class="ai-hint" data-i="pl_off"></p>
+      <div class="ai-row"><button type="button" class="btn b2 plall" data-i="pl_all"></button></div>
+    </div>
+    <div class="rbox" id="routeBox" aria-live="polite"></div>
     <p class="est" data-i="walk_est"></p>
-    <p class="csum" id="courseSum" aria-live="polite"></p>
     <div class="newbie">
       <p data-i="new_p" style="margin:0 0 14px"></p>
       <button class="btn b2" id="newBtn" data-i="new_btn"></button>
       <div class="intro" id="intro"><p data-i="in1"></p><p data-i="in2"></p><p data-i="in3"></p></div>
     </div>
+  </div>
+</section>
+
+<!-- AI 안내 (테스트 서버에서 열었을 때만 보임) -->
+<section id="ask">
+  <div class="wrap">
+    <p class="tag" data-i="ai_tag"></p>
+    <h2 data-i="ai_t"></h2>
+    <p class="air" data-i="ai_air"></p>
+    <div class="aim" id="aiModes" role="group">
+      <button type="button" data-m="sum" data-i="ai_m_sum"></button>
+      <button type="button" data-m="qa" data-i="ai_m_qa"></button>
+    </div>
+    <p class="ai-hint" id="aiHint"></p>
+    <textarea id="aiText" maxlength="200" rows="3" aria-label="AI"></textarea>
+    <div class="ai-row"><button type="button" class="btn b1" id="aiGo" data-i="ai_go"></button><span class="ai-stat" id="aiStat"></span></div>
+    <p class="ai-load" id="aiLoad" role="status" aria-live="polite" hidden></p>
+    <div class="ai-out" id="aiOut" aria-live="polite"></div>
   </div>
 </section>
 
@@ -464,7 +521,7 @@
       <div class="picks" data-zone="dive"></div>
     </div>
     <div class="hold"><button class="btn b2" id="holdBtn" data-i="h_btn"></button><p class="holdmsg" id="holdMsg" data-i="h_hint"></p></div>
-    <div class="nextrow"><a class="btn b1" href="#exhale" data-i="d_next"></a></div>
+    <div class="nextrow"><a class="btn b1" id="nxDive" href="#exhale" data-i="d_next"></a></div>
   </div>
 </section>
 
@@ -499,7 +556,7 @@
       <div class="tl-panel" id="toolPanel" aria-live="polite"></div>
     </div>
     <div class="picks spicks" data-zone="tools"></div>
-    <div class="nextrow"><a class="btn b1" href="#map" data-i="x_next"></a></div>
+    <div class="nextrow"><a class="btn b1" id="nxTools" href="#map" data-i="x_next"></a></div>
   </div>
 </section>
 
@@ -529,7 +586,7 @@
       </div>
     </div>
     <div class="picks spicks" data-zone="map"></div>
-    <div class="nextrow"><a class="btn b1" href="#day" data-i="y_next"></a></div>
+    <div class="nextrow"><a class="btn b1" id="nxMap" href="#day" data-i="y_next"></a></div>
   </div>
 </section>
 
@@ -608,7 +665,7 @@ logo_s:"바당이 내어 준 시간",n_start:"시작",n_inhale:"들숨",n_dive:"
 hero_tag:"제주 해녀 · 온라인 전시",hero_what:"해녀의 하루를 걷는 온라인 전시",hero_gloss:"바당은 제주어로 바다예요.",
 n_today:"오늘 가기",ns_start:"처음",ns_today:"오늘 일정",ns_cards:"주운 말",ns_share:"한 장으로",
 cn_s_i:"3분 코스 · 이 장면 하나만 듣고 내 카드로 가요.",cn_s_o:"3분 코스에서는 건너뛰어도 돼요.",cn_m:"5분 코스 · 세 존의 첫 이야기만 가볍게 들어요. 특별관은 15분 코스에서 열려요.",cn_f:"15분 코스 · 세 존을 지나 특별관 3곳까지 천천히 걸어요.",
-walk_est:"시간은 처음 보는 사람 기준 예상이에요. 해녀의 실제 이야기가 들어오면 더 길어져요.",cs_pre:"이 코스에서 볼 곳",cs_none:"코스를 고르지 않으면 모두 보여요.",cs_sp:"특별관 3곳",next_short:"여기까지 듣고 내 카드 보기",
+walk_est:"시간은 처음 보는 사람 기준 예상이에요. 해녀의 실제 이야기가 들어오면 더 길어져요.",cs_pre:"이 코스에서 볼 곳",cs_none:"코스를 고르지 않으면 모두 보여요.",cs_sp:"특별관 3곳",ai_tag:"AI 안내 · 테스트",ai_t:"묻고 싶은 게 있나요",ai_air:"남은 길을 알려 드리거나 용어와 도구를 설명해 드려요. 시험 중인 답이고, 이 전시 안의 내용만 말해요.",ai_m_plan:"코스 짜 주기",ai_m_sum:"지금까지와 남은 길",ai_m_qa:"용어·도구 묻기",ai_ph_plan:"예: 20분쯤 있고 도구가 궁금해요",ai_ph_qa:"예: 빗창은 무엇인가요",ai_h_plan:"시간과 관심을 한두 줄로 적어 주세요.",ai_h_sum:"지나온 곳과 남은 곳, 남은 시간을 알려 드려요.",ai_h_qa:"이 전시에 있는 용어와 도구만 답해요.",ai_go:"추천 받기",ai_load:"추천을 고르는 중…",ai_empty:"한두 줄만 적어 주세요.",ai_fail:"답이 오지 않았어요. 잠시 뒤에 다시 눌러 주세요.",ai_on:"테스트 서버 연결됨 · AI 안내자 대기 중",ai_off:"테스트 서버는 연결됐고, AI 안내자는 아직 대기하지 않아요.",pl_ph:"예: 지하철 안이고 5분쯤 볼 수 있어요",pl_ph_a:"위 질문에 답해 주세요",pl_hint:"시간, 궁금한 것, 보는 곳(이동 중·실내)을 한두 줄로 적어 주세요. 필요하면 테왁이 한두 가지만 되물어요.",pl_go:"내 길 받기",pl_all:"전체 다 보기",pl_off:"맞춤 안내는 테스트 서버에서만 열려요. 지금은 전시 전체를 볼 수 있어요.",rt_sum:"나만의 길 · 약 {n}분 (예상)",rt_none:"지금은 전시를 모두 볼 수 있어요.",rt_walk:"이 길로 걷기",rt_min:"{n}분",go_next:"다음은 {n}",next_short:"여기까지 듣고 내 카드 보기",
 t_tag:"TODAY",t_t:"오늘은 어떻게 볼까요",t_air:"비 오는 날에도 볼 수 있어요.",
 t_web:"웹으로 지금 보기",t_web_d:"실내 어디서든 휴대폰으로 볼 수 있어요.",t_where:"어디서",t_time:"시간",t_book:"예약",t_web_where:"어디서나 (실내 가능)",t_web_time:"3분부터, 원하는 만큼",t_web_book:"필요 없어요",t_web_b:"걸으러 가기",
 t_pop:"팝업 전시 가 보기",t_pop_d:"현장에서 같은 이야기를 몸으로 만나요. 장소와 시간이 정해지면 이 자리에 알려 드려요.",t_tbd:"준비 중",t_pop_b:"곧 알려 드려요",
@@ -620,7 +677,7 @@ n_special:"특별관",ns_special:"도구·바다밭·하루",e_next2:"특별관�
 x_tag:"특별관 1/3 · 도구",x_t:"바다에 가져가는 것들",x_air:"하나씩 눌러서 살펴봐요.",x_then:"예전",x_now:"지금",x_role:"하는 일",x_next:"바다밭 보러 가기",before_tools:"도구 곁에 카드가 놓여 있어요.",
 y_tag:"특별관 2/3 · 바다밭",y_t:"바다는 철마다 다른 밭이에요",y_air:"계절을 바꿔 가며 거두는 것을 봐요.",y_coast:"동서남북 바닷가 · 마을 이름은 준비 중",y_catch:"이 철에 거두는 것",y_field:"바다밭은 마을 바다를 나눠 함께 돌보는 일터예요. 마을 이름과 이야기는 검수 후 채워요.",y_next:"하루 따라가기",before_map:"바다밭 가장자리에 카드가 놓여 있어요.",
 z_tag:"특별관 3/3 · 하루",z_t:"하루를 시간으로 따라가요",z_air:"시간을 움직여 보세요.",z_note:"시간대는 샘플이에요. 실제로는 물때와 날씨에 따라 달라요.",z_next:"주운 것을 펼쳐 보기",before_day:"물때표 옆에 카드가 놓여 있어요.",
-walk_tag:"WALK",walk_t:"오늘은 어디까지 걸어 볼까요",walk_air:"시간에 맞는 길이 있어요.",
+walk_tag:"WALK",walk_t:"오늘은 어떻게 걸어 볼까요",walk_air:"여건을 알려 주면 테왁이 나만의 길을 골라 드려요.",
 cont_t:"멈춘 곳에서 이어 걸어요.",cont_btn:"이어서 내려가기",
 c1_t:"3분",c1_d:"들숨 한 장면만 듣고 마무리",c2_t:"5분",c2_d:"세 존의 첫 이야기만 가볍게",c3_t:"15분",c3_d:"세 존과 특별관 3곳까지 천천히",
 new_p:"처음이라면, 짧은 소개부터 들려 드려요.",new_btn:"처음 만나기",
@@ -646,7 +703,7 @@ logo_s:"The time the sea gave",n_start:"Start",n_inhale:"Inhale",n_dive:"Dive",n
 hero_tag:"Jeju haenyeo · Online exhibition",hero_what:"An online exhibition that walks through a day of the haenyeo",hero_gloss:"Badang means “sea” in the Jeju language.",
 n_today:"Today",ns_start:"Begin",ns_today:"Plan",ns_cards:"Words",ns_share:"One card",
 cn_s_i:"3-min course · Listen to this one scene, then go to your cards.",cn_s_o:"You can skip this in the 3-min course.",cn_m:"5-min course · A first story from each of the three zones. The special halls open in the 15-min course.",cn_f:"15-min course · Through the three zones and on to the three special halls.",
-walk_est:"Times are estimates for a first visit. They will grow once real haenyeo stories are added.",cs_pre:"On this course",cs_none:"If you pick no course, everything is shown.",cs_sp:"3 special halls",next_short:"Done here — see my cards",
+walk_est:"Times are estimates for a first visit. They will grow once real haenyeo stories are added.",cs_pre:"On this course",cs_none:"If you pick no course, everything is shown.",cs_sp:"3 special halls",ai_tag:"AI GUIDE · TEST",ai_t:"Anything you want to ask?",ai_air:"Tewak tells you the road ahead or explains a term or tool. These answers are on trial and only use what is in this exhibition.",ai_m_plan:"Plan a course",ai_m_sum:"So far and what is left",ai_m_qa:"Ask about a term or tool",ai_ph_plan:"e.g. I have about 20 minutes and like the tools",ai_ph_qa:"e.g. What is a bitchang?",ai_h_plan:"Write your time and interests in a line or two.",ai_h_sum:"We tell you where you have been, what is left and how long it takes.",ai_h_qa:"Only terms and tools in this exhibition are answered.",ai_go:"Get a pick",ai_load:"Choosing a recommendation…",ai_empty:"Please write a line or two.",ai_fail:"No answer came. Please try again in a moment.",ai_on:"Test server connected · AI guide ready",ai_off:"Test server connected, but the AI guide is not waiting yet.",pl_ph:"e.g. I am on the subway with about 5 minutes",pl_ph_a:"Please answer the question above",pl_hint:"Write your time, what you are curious about and where you are (on the move, indoors) in a line or two. Tewak may ask one or two things back.",pl_go:"Get my path",pl_all:"See everything",pl_off:"A personal path is only available on the test server. For now you can see the whole exhibition.",rt_sum:"Your path · about {n} min (estimate)",rt_none:"For now the whole exhibition is open.",rt_walk:"Walk this path",rt_min:"{n} min",go_next:"Next: {n}",next_short:"Done here — see my cards",
 t_tag:"TODAY",t_t:"How would you like to see it today?",t_air:"You can enjoy it even on a rainy day.",
 t_web:"See it on the web now",t_web_d:"Watch on your phone, indoors, anywhere.",t_where:"Where",t_time:"Time",t_book:"Booking",t_web_where:"Anywhere (indoors is fine)",t_web_time:"From 3 min, as long as you like",t_web_book:"Not needed",t_web_b:"Go for a walk",
 t_pop:"Visit the pop-up",t_pop_d:"Meet the same stories in person. We will post the place and hours here once decided.",t_tbd:"Coming soon",t_pop_b:"We will tell you soon",
@@ -658,7 +715,7 @@ n_special:"Special halls",ns_special:"Tools · Sea · A day",e_next2:"On to the 
 x_tag:"Special hall 1/3 · Tools",x_t:"What they carry to the sea",x_air:"Tap each one to look closer.",x_then:"Then",x_now:"Now",x_role:"What it does",x_next:"See the sea fields",before_tools:"A card lies beside the tools.",
 y_tag:"Special hall 2/3 · Sea fields",y_t:"The sea is a different field each season",y_air:"Change the season and see what is gathered.",y_coast:"North, south, east and west coasts · village names coming",y_catch:"Gathered this season",y_field:"A sea field is a workplace in the village waters, tended together. Village names and stories will be added after review.",y_next:"Follow a day",before_map:"A card rests at the edge of the sea field.",
 z_tag:"Special hall 3/3 · A day",z_t:"Follow the day by the hour",z_air:"Move the time.",z_note:"The hours are samples. In reality they follow the tide and the weather.",z_next:"Look at what you gathered",before_day:"A card lies beside the tide table.",
-walk_tag:"WALK",walk_t:"How far will you walk today?",walk_air:"There is a path for every amount of time.",
+walk_tag:"WALK",walk_t:"How would you like to walk today?",walk_air:"Tell us your situation and Tewak picks a path just for you.",
 cont_t:"Continue where you stopped.",cont_btn:"Continue down",
 c1_t:"3 min",c1_d:"One Inhale scene, then wrap up",c2_t:"5 min",c2_d:"A first story from each zone, lightly",c3_t:"15 min",c3_d:"Three zones and three special halls, slowly",
 new_p:"New here? Start with a short introduction.",new_btn:"Meet the sea",
@@ -684,7 +741,7 @@ logo_s:"海所给予的时间",n_start:"开始",n_inhale:"吸气",n_dive:"水息
 hero_tag:"济州海女 · 线上展览",hero_what:"走过海女一天的线上展览",hero_gloss:"“바당”在济州语中是“大海”的意思。",
 n_today:"今天",ns_start:"开始",ns_today:"安排",ns_cards:"拾到的词",ns_share:"一张卡",
 cn_s_i:"3分钟路线 · 只听这一个场景，然后去看卡片。",cn_s_o:"3分钟路线可以跳过这里。",cn_m:"5分钟路线 · 轻轻听三个区域的第一个故事。特别展厅在15分钟路线开放。",cn_f:"15分钟路线 · 走过三个区域，再到三个特别展厅。",
-walk_est:"时间按首次参观估算。加入海女的真实故事后会更长。",cs_pre:"这条路线会看",cs_none:"不选路线则全部显示。",cs_sp:"3个特别展厅",next_short:"听到这里，看我的卡片",
+walk_est:"时间按首次参观估算。加入海女的真实故事后会更长。",cs_pre:"这条路线会看",cs_none:"不选路线则全部显示。",cs_sp:"3个特别展厅",ai_tag:"AI 向导 · 测试",ai_t:"有想问的吗",ai_air:"Tewak 会告诉你接下来的路，或解释词语和工具。这些回答仍在试验中，只会用到本展览里的内容。",ai_m_plan:"安排路线",ai_m_sum:"已走过与剩下的路",ai_m_qa:"询问词语或工具",ai_ph_plan:"例如：我有20分钟左右，想看工具",ai_ph_qa:"例如：bitchang 是什么",ai_h_plan:"请用一两句话写下时间和兴趣。",ai_h_sum:"告诉你走过哪里、还剩哪里以及大约还要多久。",ai_h_qa:"只回答本展览里有的词语和工具。",ai_go:"获取推荐",ai_load:"正在挑选推荐…",ai_empty:"请写一两句话。",ai_fail:"没有收到回答，请稍后再试。",ai_on:"测试服务器已连接 · AI 向导待命中",ai_off:"测试服务器已连接，但 AI 向导尚未待命。",pl_ph:"例如：我在地铁上，大约有5分钟",pl_ph_a:"请回答上面的问题",pl_hint:"请用一两句话写下时间、想了解的内容和所在场合（路上、室内）。必要时 Tewak 会追问一两件事。",pl_go:"获取我的路线",pl_all:"查看全部",pl_off:"专属路线仅在测试服务器上开放。目前可以查看整个展览。",rt_sum:"你的路线 · 约{n}分钟（预估）",rt_none:"目前整个展览都开放。",rt_walk:"沿这条路走",rt_min:"{n}分钟",go_next:"下一站：{n}",next_short:"听到这里，看我的卡片",
 t_tag:"今天",t_t:"今天打算怎么看？",t_air:"下雨天也能欣赏。",
 t_web:"现在用网页看",t_web_d:"在室内用手机随时随地观看。",t_where:"地点",t_time:"时间",t_book:"预约",t_web_where:"随处可看（室内也行）",t_web_time:"3分钟起，想看多久都行",t_web_book:"无需预约",t_web_b:"去走走",
 t_pop:"去快闪展",t_pop_d:"现场亲身感受同样的故事。地点和时间确定后会在这里告知。",t_tbd:"准备中",t_pop_b:"很快告知",
@@ -696,7 +753,7 @@ n_special:"特别展厅",ns_special:"工具·海田·一天",e_next2:"前往特�
 x_tag:"特别展厅 1/3 · 工具",x_t:"带去大海的东西",x_air:"逐一点开看看。",x_then:"从前",x_now:"现在",x_role:"用途",x_next:"去看海田",before_tools:"工具旁放着一张卡片。",
 y_tag:"特别展厅 2/3 · 海田",y_t:"大海每个季节都是不同的田",y_air:"切换季节，看看收获什么。",y_coast:"东西南北海岸 · 村名准备中",y_catch:"这个季节的收获",y_field:"海田是村庄海域中共同照看的作业场。村名和故事核实后补充。",y_next:"跟随一天",before_map:"海田边放着一张卡片。",
 z_tag:"特别展厅 3/3 · 一天",z_t:"按时间跟随一天",z_air:"拖动时间看看。",z_note:"时间段为示例，实际取决于潮汐和天气。",z_next:"看看拾到的东西",before_day:"潮汐表旁放着一张卡片。",
-walk_tag:"WALK",walk_t:"今天想走多远？",walk_air:"每段时间都有一条路。",
+walk_tag:"WALK",walk_t:"今天想怎么走？",walk_air:"告诉我们你的情况，Tewak 为你挑一条专属的路。",
 cont_t:"从停下的地方继续。",cont_btn:"继续下行",
 c1_t:"3分钟",c1_d:"只听一个吸气场景后收尾",c2_t:"5分钟",c2_d:"轻轻听三个区域的第一个故事",c3_t:"15分钟",c3_d:"三个区域加三个特别展厅，慢慢走",
 new_p:"第一次来？先听简短介绍。",new_btn:"初次相遇",
@@ -732,7 +789,6 @@ var CARDS=[
  {id:"badabat",zone:"map",w:"바다밭",p:"ba-da-bat",m:{ko:"마을이 함께 돌보는 바닷속 일터",en:"The sea grounds a village tends together",zh:"村庄共同守护的海中作业场"}},
  {id:"multtae",zone:"day",w:"물때",p:"mul-ttae",m:{ko:"바닷물이 들고 나는 때, 물질할 시간을 정해요",en:"The rise and fall of the tide, which sets when to dive",zh:"潮水涨落的时刻，决定下海的时间"}}
 ];
-function vis(c){return course==="short"?c.zone==="inhale":course==="mid"?!!BASE[c.zone]:true;}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
 var lang=ls("sum_lang");
 if(!T[lang]){var nl=(navigator.language||"ko").toLowerCase();lang=nl.indexOf("zh")===0?"zh":nl.indexOf("en")===0?"en":"ko";}
@@ -795,23 +851,45 @@ function setCap(){
   $$(".dsnote").forEach(function(e){e.textContent=ds?t("ds_note"):"";});
   if(window.refreshSims)window.refreshSims();
 }
-/* 코스 선택: 3분·10분·전체가 실제로 다르게 동작 */
-var course=ls("sum_course")||"";
-function applyCourse(){
-  var h=document.documentElement;if(course)h.setAttribute("data-course",course);else h.removeAttribute("data-course");
-  $$(".course").forEach(function(a){a.classList.toggle("sel",a.dataset.course===course);});
-  $$("[data-zone-note]").forEach(function(e){
-    var z=e.dataset.zoneNote,k="";
-    if(course==="short")k=z==="inhale"?"cn_s_i":"cn_s_o";else if(course==="mid")k="cn_m";else if(course==="full")k="cn_f";
-    e.textContent=k?t(k):"";
+/* 맞춤 길: AI 안내자가 여건을 묻고 정해 준 구역만 보인다. 길이 없으면 전시 전체가 보인다 */
+var ORDER=["inhale","dive","exhale","tools","map","day"];
+var ROUTE=null;try{ROUTE=JSON.parse(ls("sum_route")||"null");}catch(e){ROUTE=null;}
+if(!ROUTE||!ROUTE.ids||!ROUTE.ids.length)ROUTE=null;
+function inRoute(z){return !ROUTE||ROUTE.ids.indexOf(z)>=0;}
+function vis(c){return inRoute(c.zone);}
+function routeTotal(){var s=0;if(ROUTE)ROUTE.ids.forEach(function(z){s+=ROUTE.min[z]||0;});return s;}
+function applyRoute(){
+  ORDER.forEach(function(z){
+    var s=$("#"+z);if(s)s.classList.toggle("skip",!inRoute(z));
+    var a=$('nav a[data-s="'+z+'"]');if(a)a.classList.toggle("skip",!inRoute(z));
   });
-  var n=$("#inNext");if(course==="short"){n.setAttribute("href","#cards");n.textContent=t("next_short");}else{n.setAttribute("href","#dive");n.textContent=t("i_next");}
-  var ex=$("#exNext");if(course==="short"||course==="mid"){ex.setAttribute("href","#cards");ex.textContent=t("e_next");}else{ex.setAttribute("href","#tools");ex.textContent=t("e_next2");}
-  var parts=[];
-  if(course){parts.push(ZN.inhale[lang]);if(course!=="short"){parts.push(ZN.dive[lang],ZN.exhale[lang]);}if(course==="full")parts.push(t("cs_sp"));parts.push(t("n_cards"));}
-  $("#courseSum").textContent=course?t("cs_pre")+" · "+parts.join(" · "):t("cs_none");
-  renderCards();
+  var sp=["tools","map","day"].filter(inRoute),nt=$('nav a[data-s="tools"]');
+  if(nt){nt.classList.toggle("skip",!sp.length);if(sp.length)nt.setAttribute("href","#"+sp[0]);}
+  $$("[data-zone-note]").forEach(function(e){var w=ROUTE&&ROUTE.why&&ROUTE.why[e.dataset.zoneNote];e.textContent=w||"";});
+  var list=ORDER.filter(inRoute),dflt={inhale:["dive","i_next"],dive:["exhale","d_next"],exhale:["tools","e_next2"],tools:["map","x_next"],map:["day","y_next"]};
+  [["inNext","inhale"],["nxDive","dive"],["exNext","exhale"],["nxTools","tools"],["nxMap","map"]].forEach(function(p){
+    var b=$("#"+p[0]);if(!b)return;
+    var nx=list[list.indexOf(p[1])+1];
+    if(!nx){b.setAttribute("href","#cards");b.textContent=t("e_next");}
+    else{b.setAttribute("href","#"+nx);b.textContent=dflt[p[1]][0]===nx?t(dflt[p[1]][1]):t("go_next").replace("{n}",ZN[nx][lang]);}
+  });
+  renderRoute();renderCards();
 }
+function renderRoute(){
+  var box=$("#routeBox");box.textContent="";
+  if(!ROUTE){var p=document.createElement("p");p.className="ai-hint";p.textContent=t("rt_none");box.appendChild(p);return;}
+  var s=document.createElement("p");s.className="csum";s.textContent=t("rt_sum").replace("{n}",routeTotal());box.appendChild(s);
+  var ul=document.createElement("ul");ul.className="rlist";
+  ROUTE.ids.forEach(function(z){
+    var li=document.createElement("li"),a=document.createElement("a");a.href="#"+z;
+    var m=document.createElement("span");m.className="rmin";m.textContent=t("rt_min").replace("{n}",ROUTE.min[z]||0);
+    var w=document.createElement("span"),b=document.createElement("b");b.textContent=ZN[z][lang];w.appendChild(b);
+    if(ROUTE.why&&ROUTE.why[z]){var sm=document.createElement("small");sm.textContent=ROUTE.why[z];w.appendChild(sm);}
+    a.appendChild(m);a.appendChild(w);li.appendChild(a);ul.appendChild(li);
+  });
+  box.appendChild(ul);
+}
+function setRoute(r){ROUTE=r;ls("sum_route",r?JSON.stringify(r):"");applyRoute();}
 /* 특별관: 도구 · 바다밭 · 하루 (설명은 모두 샘플, 검수 전) */
 var ICONS={
 tewak:'<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="38" r="17" fill="#BF6B3A"/><rect x="29" y="14" width="6" height="9" rx="2" fill="#8c4a26"/></svg>',
@@ -886,11 +964,115 @@ function renderToday(){
   var lab={web:t("p_web"),other:t("p_other")};
   $("#planSum").textContent=(plan.am||plan.pm)?t("p_sum").replace("{a}",lab[plan.am]||t("p_unset")).replace("{p}",lab[plan.pm]||t("p_unset")):t("p_none");
 }
+/* AI 안내 (테스트): 127.0.0.1 테스트 서버에서 열었을 때만 보이며, 요청은 /api/ask 로 간다 */
+var LOCAL=/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+var AI={mode:"qa",busy:false,seen:{},cur:"",on:null};
+if(LOCAL)document.documentElement.classList.add("local");
+function renderAI(){
+  $$("#aiModes button").forEach(function(b){var on=b.dataset.m===AI.mode;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on?"true":"false");});
+  var ta=$("#aiText");ta.hidden=AI.mode==="sum";ta.placeholder=t("ai_ph_qa");
+  $("#aiHint").textContent=t(AI.mode==="sum"?"ai_h_sum":"ai_h_qa");
+  $("#plText").placeholder=t(PL.q?"pl_ph_a":"pl_ph");  $("#aiStat").textContent=AI.on===null?"":t(AI.on?"ai_on":"ai_off");
+  if(AI.busy)$("#aiLoad").textContent=t("ai_load");
+}
+function aiLoading(on){
+  AI.busy=on;var l=$("#aiLoad");l.hidden=!on;l.textContent=on?t("ai_load"):"";
+  $("#aiGo").disabled=on;$("#aiOut").setAttribute("aria-busy",on?"true":"false");
+  if(on)$("#aiOut").textContent="";
+}
+function aiMsg(k){var o=$("#aiOut");o.textContent="";var p=document.createElement("p");p.className="ai-note";p.textContent=t(k);o.appendChild(p);}
+function aiFail(){aiLoading(false);aiMsg("ai_fail");}
+function aiShow(d){
+  aiLoading(false);
+  var out=$("#aiOut");out.textContent="";
+  String(d&&d.text||"").split("\n").slice(0,8).forEach(function(l){
+    if(!l.trim())return;var p=document.createElement("p");p.textContent=l.slice(0,300);out.appendChild(p);
+  });
+  var box=document.createElement("div");box.className="ai-route";
+  (d&&d.route||[]).slice(0,4).forEach(function(x){
+    if(!x||typeof x.href!=="string"||!/^#(start|today|walk|inhale|dive|exhale|tools|map|day|cards|share)$/.test(x.href))return;
+    var a=document.createElement("a");a.href=x.href;a.textContent=String(x.label||x.href).slice(0,30);box.appendChild(a);
+  });
+  if(box.children.length)out.appendChild(box);
+  if(!out.children.length)aiMsg("ai_fail");
+}
+/* 에이전트 호출 공통: 요청을 보내고 답이 올 때까지 1초마다 확인 */
+function callAgent(mode,text,extra,ok,bad){
+  var ctx={lang:lang,route:ROUTE?{ids:ROUTE.ids,min:ROUTE.min}:null,seen:Object.keys(AI.seen),got:Object.keys(got),plan:plan,current:AI.cur};
+  for(var k in extra)ctx[k]=extra[k];
+  function poll(id,n){
+    if(n>150){bad();return;}
+    fetch("/api/result?id="+id).then(function(r){return r.json();}).then(function(j){
+      if(j.status==="done")ok(j.data);
+      else if(j.status==="pending")setTimeout(function(){poll(id,n+1);},1000);
+      else bad();
+    }).catch(bad);
+  }
+  fetch("/api/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode:mode,text:text,context:ctx})})
+    .then(function(r){return r.ok?r.json():Promise.reject();})
+    .then(function(j){poll(j.id,0);}).catch(bad);
+}
+function aiAsk(){
+  if(AI.busy)return;
+  var txt=$("#aiText").value.trim().slice(0,200);
+  if(AI.mode!=="sum"&&!txt){aiMsg("ai_empty");return;}
+  aiLoading(true);
+  callAgent(AI.mode,AI.mode==="sum"?"":txt,{},aiShow,aiFail);
+}
+/* 맞춤 길 짜기: 테왁이 시간·관심을 묻고(모자라면 되묻기), 사람마다 다른 구역 목록과 시간을 준다 */
+var PL={first:"",hist:[],q:"",busy:false};
+function plLoading(on){PL.busy=on;var l=$("#plLoad");l.hidden=!on;l.textContent=on?t("ai_load"):"";$("#plGo").disabled=on;if(on)$("#plOut").textContent="";}
+function plNote(k){var o=$("#plOut");o.textContent="";var p=document.createElement("p");p.className="ai-note";p.textContent=t(k);o.appendChild(p);}
+function plSubmit(answer){
+  if(PL.busy)return;
+  var txt=(answer!==undefined?answer:$("#plText").value).trim().slice(0,200);
+  if(!txt){plNote("ai_empty");return;}
+  if(PL.q)PL.hist.push({q:PL.q,a:txt});else{PL.first=txt;PL.hist=[];}
+  PL.q="";$("#plText").value="";renderAI();
+  plLoading(true);
+  callAgent("plan",PL.first,{history:PL.hist},plShow,function(){plLoading(false);plNote("ai_fail");});
+}
+function plShow(d){
+  plLoading(false);
+  var out=$("#plOut");out.textContent="";
+  String(d&&d.text||"").split("\n").slice(0,6).forEach(function(l){
+    if(!l.trim())return;var p=document.createElement("p");p.textContent=l.slice(0,300);out.appendChild(p);
+  });
+  if(d&&typeof d.ask==="string"&&d.ask.trim()&&PL.hist.length<2){
+    PL.q=d.ask.trim().slice(0,120);
+    var q=document.createElement("p");q.className="ai-q";q.textContent=PL.q;out.appendChild(q);
+    var cb=document.createElement("div");cb.className="ai-choices";
+    (d.choices||[]).slice(0,5).forEach(function(c){var b=document.createElement("button");b.type="button";b.dataset.choice=String(c).slice(0,30);b.textContent=String(c).slice(0,30);cb.appendChild(b);});
+    if(cb.children.length)out.appendChild(cb);
+    renderAI();return;
+  }
+  var ids=[],min={},why={};
+  (d&&d.route||[]).forEach(function(x){
+    var m=x&&typeof x.href==="string"&&/^#(inhale|dive|exhale|tools|map|day)$/.exec(x.href);
+    if(!m||ids.indexOf(m[1])>=0)return;
+    ids.push(m[1]);min[m[1]]=Math.max(1,Math.min(10,Math.round(+x.min)||2));why[m[1]]=String(x.why||"").slice(0,60);
+  });
+  if(!ids.length){plNote("ai_fail");return;}
+  ids.sort(function(a,b){return ORDER.indexOf(a)-ORDER.indexOf(b);});
+  PL.q="";setRoute({ids:ids,min:min,why:why});renderAI();
+  var go=document.createElement("div");go.className="ai-route";
+  var a=document.createElement("a");a.href="#"+ids[0];a.textContent=t("rt_walk");go.appendChild(a);out.appendChild(go);
+}
+function aiPing(){
+  fetch("/api/ping").then(function(r){return r.json();}).then(function(j){AI.on=!!j.agent;renderAI();}).catch(function(){AI.on=false;renderAI();});
+}
+if(LOCAL){
+  $("#aiModes").addEventListener("click",function(e){var b=e.target.closest("button");if(b){AI.mode=b.dataset.m;renderAI();}});
+  $("#aiGo").addEventListener("click",aiAsk);
+  $("#plGo").addEventListener("click",function(){plSubmit();});
+  $("#plOut").addEventListener("click",function(e){var b=e.target.closest("[data-choice]");if(b)plSubmit(b.dataset.choice);});
+  aiPing();setInterval(aiPing,15000);
+}
 function apply(){
   document.documentElement.lang=lang;
   $$("[data-i]").forEach(function(e){if(!e.classList.contains("capbtn"))e.textContent=t(e.dataset.i);});
   $$("#langs button").forEach(function(b){b.classList.toggle("on",b.dataset.l===lang);});
-  renderPicks();renderCards();renderShare();renderIntro();setCap();applyCourse();renderToday();renderSpecials();
+  renderPicks();renderCards();renderShare();renderIntro();setCap();applyRoute();renderToday();renderSpecials();renderAI();
 }
 
 /* 이벤트 */
@@ -912,7 +1094,7 @@ function setNav(o){
 window.addEventListener("resize",function(){if(innerWidth>900)setNav(false);});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeCard();setNav(false);}});
 document.addEventListener("click",function(e){
-  var cs=e.target.closest(".course");if(cs){course=cs.dataset.course;ls("sum_course",course);applyCourse();}
+  if(e.target.closest(".plall")){PL.q="";PL.hist=[];setRoute(null);$("#plOut").textContent="";renderAI();}
   var ch=e.target.closest(".chip[data-v]");if(ch){var s=ch.dataset.slot;plan[s]=(plan[s]===ch.dataset.v)?"":ch.dataset.v;ls("sum_plan",JSON.stringify(plan));renderToday();}
   if(e.target.closest(".dsbtn")){ds=!ds;ls("sum_ds",ds?"1":"0");setCap();toast(ds?t("ds_note"):t("ds_off"));}
   if(e.target.closest("#xl")){xl=!xl;ls("sum_xl",xl?"1":"0");document.documentElement.classList.toggle("xl",xl);$("#xl").setAttribute("aria-pressed",xl);toast(xl?t("xl_on"):t("xl_off"));}
@@ -966,7 +1148,8 @@ function onScroll(){
   $("#bar").style.width=(max>0?sc/max*100:0)+"%";
   var cur=secs[0].id,mid=sc+innerHeight*0.35;
   secs.forEach(function(s){if(s.offsetParent&&s.offsetTop<=mid)cur=s.id;});
-  if(cur==="walk")cur="today";
+  if(cur!=="ask"){AI.cur=cur;AI.seen[cur]=1;}
+  if(cur==="walk"||cur==="ask")cur="today";
   if(cur==="map"||cur==="day")cur="tools";
   links.forEach(function(a){a.classList.toggle("on",a.dataset.s===cur);});
   if(ZN[cur]&&cur!==onScroll.last){onScroll.last=cur;ls("sum_last",cur);}
