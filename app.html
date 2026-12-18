@@ -555,6 +555,78 @@
 .sflow small{margin-top:2px}
 .sflow .sn{display:none}
 .rlist a{grid-template-columns:56px 1fr auto!important}
+/* 가입·로그인 첫 화면 */
+body.gated>*:not(#gate):not(script){display:none!important}
+/* 내 물질 기록 */
+.hist{position:fixed;z-index:90;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);display:flex;flex-direction:column;background:var(--bg);box-shadow:0 0 30px rgba(23,58,65,.25)}
+.hist[hidden]{display:none}
+html.hist-open{overflow:hidden}
+.hist .hh{display:flex;align-items:center;gap:8px;padding:10px 8px 10px 14px;border-bottom:1px solid var(--line);background:#fff}
+.hist .hh h2{flex:1;margin:0;font-size:18px;color:var(--deep);outline:none}
+.hist .hx{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--deep);font-size:28px;line-height:1;cursor:pointer}
+.hist .hback{flex:none;min-height:44px;padding:0 10px;border:0;background:transparent;color:var(--deep);font-size:15px;font-family:inherit;cursor:pointer}
+.hist .hbody{flex:1;overflow-y:auto;padding:12px 14px 28px;text-align:left}
+.hist .hnote{font-size:13px;line-height:1.6;color:var(--mu2);margin:0 0 10px}
+.hist .hmuted{color:var(--mu2);font-size:15px;line-height:1.7;margin:14px 0}
+.hist .herr{color:#9a2f12;font-weight:700;font-size:14.5px}
+.hist .hfil{display:flex;gap:8px;margin-bottom:10px}
+.hist .hchip{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--sea);background:#fff;color:var(--deep);font-size:15px;font-family:inherit;cursor:pointer}
+.hist .hchip.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+.hist .hlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hist .hitem{display:block;width:100%;text-align:left;padding:10px 14px;min-height:64px;border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--ink);font-family:inherit;cursor:pointer}
+.hist .hitem .hd{display:block;font-size:12.5px;color:var(--mu2)}
+.hist .hitem .htags{display:inline-flex;gap:6px;margin-left:8px}
+.hist .hitem em{font-style:normal;font-size:12px;padding:1px 8px;border-radius:999px;background:#DCEAEA;color:var(--deep)}
+.hist .hitem em.k2{background:#F3DFD1;color:var(--tewak-d,#94491F)}
+.hist .hitem .ht{display:block;margin-top:3px;font-size:16px;color:var(--deep)}
+.hist .hdt{font-size:19px;color:var(--deep);margin:4px 0}
+.hist .hmeta{font-size:13px;color:var(--mu2);margin:0 0 6px}
+.hist h4{font-size:14px;color:var(--deep);margin:14px 0 4px}
+.hist .hq{margin:0;padding:10px 12px;border-radius:12px;background:var(--deep);color:#fff;font-size:15.5px;line-height:1.6}
+.hist .hans{padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.hist .hans p{margin:0;font-size:15.5px;line-height:1.65}.hist .hans p+p{margin-top:4px}
+.hist .hcard{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.hist .hcard li{padding:8px 10px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.hist .hcard b{display:block;font-size:15px;color:var(--deep)}
+.hist .hcard small{display:block;font-size:13.5px;line-height:1.5;color:var(--mu2);margin-top:2px}
+.hist .hlinks{display:flex;flex-wrap:wrap;gap:6px}
+.hist .hlinks a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--sea);color:var(--deep);text-decoration:none;font-size:14.5px;background:#fff}
+.hist .hprimary{margin-top:12px;min-height:48px;padding:0 20px;border:0;border-radius:24px;background:var(--deep);color:#fff;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+.hist .hfoot{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
+.hist .hsure{font-weight:700;color:#9a2f12;font-size:15px;margin:0 0 8px}
+.hist .hrow{display:flex;gap:8px}
+.hist .hghost,.hist .hdanger{min-height:46px;padding:0 18px;border-radius:23px;font-size:15px;font-family:inherit;cursor:pointer;border:1.5px solid var(--sea);background:#fff;color:var(--deep)}
+.hist .hdanger{background:#9a2f12;border-color:#9a2f12;color:#fff;font-weight:700}
+.hist button:focus-visible,.hist a:focus-visible{outline:3px solid var(--tewak);outline-offset:2px}
+#gate{position:fixed;inset:0;z-index:100;overflow-y:auto;background:linear-gradient(#EEF4F4,#DCEAEA)}
+#gate[hidden]{display:none}
+#gate .gin{width:min(100%,480px);min-height:100%;margin:0 auto;padding:36px 22px 32px;display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:left}
+#gate .glogo{font-size:56px;font-weight:800;color:var(--deep);text-align:center;line-height:1}
+#gate .gsub{text-align:center;color:var(--mu2);margin:0 0 14px;font-size:15px}
+#gate .gh{font-size:20px;color:var(--deep);margin:4px 0 6px;text-align:center;outline:none}
+#gate .gbtn{display:block;width:100%;min-height:76px;padding:14px 18px;border-radius:16px;border:2px solid var(--deep);background:#fff;color:var(--deep);text-align:left;font-family:inherit;cursor:pointer}
+#gate .gbtn b{display:block;font-size:18px}
+#gate .gbtn small{display:block;margin-top:4px;font-size:14px;line-height:1.5;color:var(--mu2)}
+#gate .gbtn.g2{background:var(--deep);color:#fff}
+#gate .gbtn.g2 small{color:#DCEAEA}
+#gate .gbtn:focus-visible,#gate input:focus-visible,#gate .glink:focus-visible,#gate .gtabs button:focus-visible{outline:3px solid var(--tewak);outline-offset:2px}
+#gate .gbtn.gs{min-height:52px;padding:10px 18px}
+#gate .gbtn:disabled{opacity:.6}
+#gate .gtabs{display:flex;gap:8px}
+#gate .gtabs button{flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--sea);background:transparent;color:var(--deep);font:700 16px inherit;font-family:inherit;cursor:pointer}
+#gate .gtabs button.on{background:var(--deep);color:#fff;border-color:var(--deep)}
+#gate form{display:flex;flex-direction:column;gap:6px}
+#gate label{font-weight:700;font-size:15px;color:var(--deep);margin-top:6px}
+#gate input{height:50px;padding:0 14px;border:1.5px solid var(--mist);border-radius:12px;background:#fff;color:var(--ink);font-size:16px;font-family:inherit}
+#gate form small{font-size:13px;color:var(--mu2)}
+#gate .gerr{min-height:22px;margin:4px 0 0;color:#9a2f12;font-size:14.5px;font-weight:700}
+#gate .gwarn{padding:12px 14px;border-radius:12px;background:#fff;border:1.5px solid var(--tewak);color:var(--ink);font-size:15px;line-height:1.6;margin:0}
+#gate .gnote{font-size:13.5px;line-height:1.6;color:var(--mu2);margin:8px 0 0}
+#gate .glink{align-self:center;min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--deep);text-decoration:underline;font-size:15px;font-family:inherit;cursor:pointer}
+.acct{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 14px;background:#DCEAEA;color:var(--deep);font-size:13px;line-height:1.4;max-width:480px;margin:0 auto}
+.acct[hidden]{display:none}
+.acct .acts{display:flex;gap:6px;flex:none}
+.acct button{flex:none;min-height:40px;padding:0 12px;border:1.5px solid var(--sea);border-radius:999px;background:#fff;color:var(--deep);font-size:13.5px;font-family:inherit;cursor:pointer}
 /* 물질 도우미 대화창 (챗봇) */
 .chatfab{display:inline-flex;position:fixed;z-index:55;right:max(14px,calc(50% - 226px));bottom:calc(var(--tb) + 14px + env(safe-area-inset-bottom));min-height:52px;padding:0 18px 0 14px;border:0;border-radius:999px;background:var(--deep);color:#fff;font-weight:700;font-size:15px;font-family:inherit;align-items:center;gap:8px;cursor:pointer;box-shadow:0 6px 18px rgba(23,58,65,.32)}
 html.chat-open .chatfab{display:none}
@@ -669,6 +741,7 @@ html.chat-open{overflow:hidden}
 </style>
 </head>
 <body>
+<div id="gate" role="region" aria-label="숨" hidden></div>
 
 <header>
   <div class="in">
@@ -689,6 +762,7 @@ html.chat-open{overflow:hidden}
   </div>
   <div id="bar"></div>
 </header>
+<div class="acct" id="acct" hidden></div>
 
 <div id="navShade"></div>
 <div class="zonebar" id="zoneBar" role="tablist"></div>
@@ -991,11 +1065,13 @@ html.chat-open{overflow:hidden}
   <div class="chatsug" id="chatSug" role="group"></div>
   <form class="chatform" id="chatForm" autocomplete="off"><input id="chatIn" type="text" maxlength="200" enterkeyhint="send" aria-label="질문"><button type="submit" id="chatSend" class="btn b1"></button></form>
 </div>
+<section class="hist" id="hist" role="dialog" aria-modal="true" aria-labelledby="histT" hidden></section>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
 
 <script>
-(function(){
+function __sumStart(BOOT){
+var MODE=BOOT.mode,USER=BOOT.user,MEM=BOOT.mem||{},syncT=0;
 var T={
 ko:{
 logo_s:"바당이 내어 준 시간",n_start:"시작",n_inhale:"들숨",n_dive:"물숨",n_exhale:"날숨",n_cards:"내 카드",n_share:"공유",
@@ -1126,7 +1202,15 @@ var CARDS=[
  {id:"badabat",zone:"map",w:"바다밭",p:"ba-da-bat",m:{ko:"마을이 함께 돌보는 바닷속 일터",en:"The sea grounds a village tends together",zh:"村庄共同守护的海中作业场"}},
  {id:"multtae",zone:"day",w:"물때",p:"mul-ttae",m:{ko:"바닷물이 들고 나는 때, 물질할 시간을 정해요",en:"The rise and fall of the tide, which sets when to dive",zh:"潮水涨落的时刻，决定下海的时间"}}
 ];
-function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}}
+/* 저장소: 브라우저(localStorage)에는 아무것도 쓰지 않는다. 로그인 없이 쓰기는 메모리에만 두고(새로고침하면 사라짐),
+   로그인해서 쓰면 같은 값을 서버(/api/record)에 저장한다 */
+function ls(k,v){if(v===undefined)return Object.prototype.hasOwnProperty.call(MEM,k)?MEM[k]:null;MEM[k]=String(v);syncSoon();return null;}
+function syncNow(keep){
+  if(MODE!=="user")return;clearTimeout(syncT);
+  try{fetch("/api/record",{method:"POST",credentials:"same-origin",keepalive:!!keep,headers:{"Content-Type":"application/json"},body:JSON.stringify({state:MEM})}).catch(function(){});}catch(e){}
+}
+function syncSoon(){if(MODE!=="user")return;clearTimeout(syncT);syncT=setTimeout(syncNow,700);}
+window.addEventListener("pagehide",function(){syncNow(true);});
 var lang=ls("sum_lang");
 if(!T[lang]){var nl=(navigator.language||"ko").toLowerCase();lang=nl.indexOf("zh")===0?"zh":nl.indexOf("en")===0?"en":"ko";}
 var got={};try{(JSON.parse(ls("sum_got")||"[]")).forEach(function(i){got[i]=1;});}catch(e){}
@@ -1399,7 +1483,7 @@ function aiAsk(){
   var txt=$("#aiText").value.trim().slice(0,200);
   if(AI.mode!=="sum"&&!txt){aiMsg("ai_empty");return;}
   aiLoading(true);
-  callAgent(AI.mode,AI.mode==="sum"?"":txt,{},aiShow,aiFail);
+  callAgent(AI.mode,AI.mode==="sum"?"":txt,{},function(d){aiShow(d);histFromAsk(AI.mode,txt,d);},aiFail);
 }
 /* 맞춤 길 짜기: 테왁이 시간·관심을 묻고(모자라면 되묻기), 사람마다 다른 구역 목록과 시간을 준다 */
 var PL={first:"",hist:[],q:"",busy:false};
@@ -1451,12 +1535,33 @@ function plShow(d){
   });
   if(!ids.length){plNote("ai_fail");return;}
   ids.sort(function(a,b){return ORDER.indexOf(a)-ORDER.indexOf(b);});
-  PL.q="";setRoute({ids:ids,min:min,why:why});renderAI();try{var rb=$("#routeBox").getBoundingClientRect();window.scrollTo({top:Math.max(0,window.scrollY+rb.top-96),behavior:"smooth"});}catch(e){}
+  PL.q="";setRoute({ids:ids,min:min,why:why});histFromPlan(PL.first,ids,min,why,d);renderAI();try{var rb=$("#routeBox").getBoundingClientRect();window.scrollTo({top:Math.max(0,window.scrollY+rb.top-96),behavior:"smooth"});}catch(e){}
   var go=document.createElement("div");go.className="ai-route";
   var a=document.createElement("a");a.href="#"+ids[0];a.textContent=t("rt_walk");go.appendChild(a);out.appendChild(go);
 }
 /* 물질 도우미: 챗봇 대화창. 묻기(qa)로만 보내고, 되묻기·길 짜기는 하지 않는다. 답은 테스트 서버의 응답 에이전트가 저장된 정보 안에서 만든다 */
 var CH={busy:false,msgs:[{g:1}],tm:0,li:0,tok:0};
+function chatSave(){
+  var a=CH.msgs.filter(function(m){return !m.g;}).slice(-40).map(function(m){return {r:m.r,t:String(m.t||"").slice(0,600),src:m.src,fb:m.fb,routes:m.routes,card:m.card,choices:m.choices};});
+  ls("sum_chat",JSON.stringify(a));
+}
+(function(){
+  var a;try{a=JSON.parse(ls("sum_chat")||"[]");}catch(e){a=[];}
+  if(!Array.isArray(a))return;
+  a.slice(-40).forEach(function(m){
+    if(!m||(m.r!=="me"&&m.r!=="bot")||typeof m.t!=="string")return;
+    var o={r:m.r,t:m.t.slice(0,600)};
+    if(m.src==="ai"||m.src==="rule")o.src=m.src;if(m.fb)o.fb=1;
+    if(Array.isArray(m.routes))o.routes=m.routes.filter(function(x){return x&&/^#(start|today|walk|inhale|dive|exhale|tools|map|day|cards|share)$/.test(x.href);}).slice(0,3).map(function(x){return {href:x.href,label:String(x.label||x.href).slice(0,30)};});
+    if(Array.isArray(m.choices))o.choices=m.choices.slice(0,5).map(function(c){return String(c).slice(0,30);});
+    if(m.card&&Array.isArray(m.card.ids)){
+      var ids=m.card.ids.filter(function(z){return ORDER.indexOf(z)>=0;}),mi={},wy={};
+      ids.forEach(function(z){mi[z]=Math.max(1,Math.min(10,Math.round(+(m.card.min||{})[z])||2));wy[z]=String((m.card.why||{})[z]||"").slice(0,60);});
+      if(ids.length)o.card={ids:ids,min:mi,why:wy};
+    }
+    CH.msgs.push(o);
+  });
+})();
 var CHT={
 ko:{t:"물질 도우미",fab:"물질 도우미",hi:"안녕하세요, 물질 도우미입니다. 무엇이 궁금하십니까?",hi2:"저는 테왁입니다. 궁금한 점이나 보고 싶은 길을 편하게 말씀해 주십시오.",name:"테왁",who:"테왁이 안내해 드립니다",sug:["테왁이 뭐야?","코스를 추천해줘","겨울엔 뭘 거둬요?","물숨이 뭐예요?","바다가 거칠면 어떻게 해요?","팝업은 언제 열려요?"],sugL:"자주 묻는 질문",ph:"궁금한 것을 적어 주세요",send:"보내기",close:"닫기",note:"저장된 정보 안에서만 답합니다. 설명은 샘플이라 확인이 끝나지 않았습니다.",fail:"답을 가져오지 못했습니다. 잠시 뒤에 다시 보내 주십시오.",on:"AI 연결됨 · AI가 먼저 답합니다",off:"AI 연결이 없습니다 · 규칙 기반으로 답합니다",tAi:"AI 응답",tRule:"규칙 기반 대화",tFb:"규칙 기반 대화 · AI 응답이 없어 대신 답했습니다",load:["생각하는 중…","물질하는 중...","바다에서 정보를 찾는 중...","숨을 고르는 중...","물때를 살피는 중..."]},
 en:{t:"Diving helper",fab:"Diving helper",hi:"Hello, I'm the diving helper. What would you like to know?",hi2:"I am Tewak. Ask me anything, or tell me what you would like to see.",name:"Tewak",who:"Tewak is your guide",sug:["What is a tewak?","Recommend a route","What is gathered in winter?","What if the sea is rough?"],sugL:"Suggested questions",ph:"Type your question",send:"Send",close:"Close",note:"I answer only from saved information. Descriptions are samples and not yet checked.",fail:"Could not get an answer. Please send it again in a moment.",on:"AI connected · AI answers first",off:"No AI connection · rule-based answers",tAi:"AI answer",tRule:"Rule-based chat",tFb:"Rule-based chat · AI did not answer",load:["Thinking…","Diving...","Looking for information in the sea...","Catching my breath...","Reading the tide..."]},
@@ -1516,7 +1621,7 @@ function chatLoad(on){
   CH.busy=on;if(CH.tm){clearInterval(CH.tm);CH.tm=0;}
   if(on){var n=cx("load").length;CH.li=Math.floor(Math.random()*n);CH.tm=setInterval(function(){var k;do{k=Math.floor(Math.random()*n);}while(n>1&&k===CH.li);CH.li=k;var e=$("#chatLoadT");if(e)e.textContent=cx("load")[k];},1800);}
 }
-function chatPush(m){CH.msgs.push(m);chatLoad(false);renderChat();}
+function chatPush(m){CH.msgs.push(m);chatSave();chatLoad(false);renderChat();if(typeof histFromChat==="function")histFromChat(m);}
 function chatOpen(){
   $("#chatBack").hidden=false;$("#chatSheet").hidden=false;document.documentElement.classList.add("chat-open");
   renderChat();aiPing();setTimeout(function(){$("#chatIn").focus();},60);
@@ -1647,7 +1752,7 @@ function chatSend(txt){
   var inp=$("#chatIn"),tx=(typeof txt==="string"?txt:inp.value).trim().slice(0,200);
   if(!tx){inp.focus();return;}
   var hist=CH.msgs.filter(function(m){return !m.g;}).slice(-8).map(function(m){return {r:m.r,t:String(m.t||"").slice(0,300)};});
-  CH.msgs.push({r:"me",t:tx});inp.value="";
+  CH.msgs.push({r:"me",t:tx});chatSave();inp.value="";
   if(AI.on!==true){chatRuleReply(tx,false);return;}
   chatLoad(true);renderChat();
   var ex={chat:hist},tok=++CH.tok,done=false,to=0;
@@ -2072,6 +2177,245 @@ document.addEventListener("click",function(e){
   el=e.target.closest("[data-seatool]");if(el){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i].id===el.dataset.seatool)toolSel=i;renderSpecials();}
 });
 apply();route();
+/* ===== 내 물질 기록: 로그인했을 때만 서버(history.json)에 저장하고, 본인 것만 보여 준다 ===== */
+var HT={
+ko:{menu:"내 물질 기록",title:"내 물질 기록",close:"닫기",back:"목록으로",all:"전체",chat:"대화",route:"길",ai:"AI 응답",rule:"규칙 기반",fb:"규칙 기반 · AI 응답이 없어 대신 답함",
+ empty:"아직 기록이 없어요. 물질 도우미를 쓰거나 길을 추천받으면 여기에 쌓여요.",none:"이 분류에는 기록이 없어요.",loading:"불러오는 중…",err:"기록을 불러오지 못했어요.",
+ note:"입력한 내용이 내 기록으로 저장돼요. 이름이나 전화번호 같은 개인정보는 적지 마세요.",delAll:"전체 지우기",del:"이 기록 지우기",sure:"정말 지울까요? 되돌릴 수 없어요.",sureAll:"기록을 모두 지울까요? 되돌릴 수 없어요.",yes:"지우기",no:"취소",deleted:"지웠어요.",
+ q:"내가 한 말",cond:"추천 조건",ans:"받은 답",walk:"이 길로 걷기",links:"관련 화면",min:"{n}분",stops:"{n}곳 · 약 {m}분",sum:"지금까지와 남은 길",
+ time:"시간 {n}분",int:{breath:"숨 이야기",tools:"도구",sea:"바다와 계절",day:"해녀의 하루",any:"전체"},conds:{calm:"잔잔한 바다",windy:"바람 부는 바다",rough:"거친 바다"},
+ via:{helper:"물질 도우미",plan:"내 길 짜기",ask:"묻기"}},
+en:{menu:"My dive log",title:"My dive log",close:"Close",back:"Back to list",all:"All",chat:"Chat",route:"Route",ai:"AI answer",rule:"Rule-based",fb:"Rule-based · AI did not answer",
+ empty:"No records yet. Use the diving helper or get a route and it will appear here.",none:"No records in this group.",loading:"Loading…",err:"Could not load your records.",
+ note:"What you type is saved in your record. Do not enter personal details such as a name or phone number.",delAll:"Delete all",del:"Delete this record",sure:"Delete it? This cannot be undone.",sureAll:"Delete all records? This cannot be undone.",yes:"Delete",no:"Cancel",deleted:"Deleted.",
+ q:"What I said",cond:"Route conditions",ans:"Answer",walk:"Walk this route",links:"Related screens",min:"{n} min",stops:"{n} stops · about {m} min",sum:"So far and what is left",
+ time:"{n} min",int:{breath:"breath stories",tools:"tools",sea:"sea and seasons",day:"a haenyeo day",any:"everything"},conds:{calm:"calm sea",windy:"windy sea",rough:"rough sea"},
+ via:{helper:"Diving helper",plan:"My route",ask:"Ask"}},
+zh:{menu:"我的潜水记录",title:"我的潜水记录",close:"关闭",back:"返回列表",all:"全部",chat:"对话",route:"路线",ai:"AI回答",rule:"规则回答",fb:"规则回答 · AI未能回答",
+ empty:"还没有记录。使用潜水小助手或获取路线后会显示在这里。",none:"此分类没有记录。",loading:"加载中…",err:"无法加载记录。",
+ note:"您输入的内容会保存到我的记录。请勿填写姓名、电话等个人信息。",delAll:"全部删除",del:"删除这条记录",sure:"确定删除吗？无法恢复。",sureAll:"确定删除全部记录吗？无法恢复。",yes:"删除",no:"取消",deleted:"已删除。",
+ q:"我说的话",cond:"推荐条件",ans:"收到的回答",walk:"按这条路线走",links:"相关页面",min:"{n}分钟",stops:"{n}处 · 约{m}分钟",sum:"目前进度与剩余路线",
+ time:"{n}分钟",int:{breath:"呼吸故事",tools:"工具",sea:"大海与季节",day:"海女的一天",any:"全部"},conds:{calm:"平静的海",windy:"有风的海",rough:"汹涌的海"},
+ via:{helper:"潜水小助手",plan:"我的路线",ask:"提问"}}};
+function hx(k){return (HT[lang]&&HT[lang][k])||HT.ko[k];}
+var HV={view:"list",filter:"all",items:null,item:null,confirm:"",err:""},HPANEL=$("#hist");
+function hApi(method,path,body){
+  var o={method:method,credentials:"same-origin",headers:{}};
+  if(body){o.headers["Content-Type"]="application/json";o.body=JSON.stringify(body);}
+  return fetch(path,o).then(function(r){return r.json().then(function(j){return {s:r.status,j:j};},function(){return {s:r.status,j:{}};});});
+}
+function histSave(rec){
+  if(MODE!=="user")return;
+  rec.lang=lang;
+  try{hApi("POST","/api/history",rec).catch(function(){});}catch(e){}
+}
+function histFromChat(m){
+  if(MODE!=="user"||!m||m.r!=="bot"||!m.src||m.ruleAsk||(m.choices&&m.choices.length))return;
+  var lines=String(m.t||"").split("\n").filter(function(l){return l.trim();}).slice(0,8);
+  var q="";for(var i=CH.msgs.length-1;i>=0;i--)if(CH.msgs[i].r==="me"){q=CH.msgs[i].t;break;}
+  var rec={by:m.src,fallback:!!m.fb,via:"helper"};
+  if(m.card){
+    var sv=m.card;m.card=null;var c=chCond();m.card=sv;var tot=0;m.card.ids.forEach(function(z){tot+=m.card.min[z]||0;});
+    var inp={};if(c.time&&c.time!==13)inp.time=c.time;if(c.interest)inp.interest=c.interest;
+    if(typeof SEA_S!=="undefined"&&SEA_S.s>=0){inp.season=["spring","summer","autumn","winter"][SEA_S.s];inp.cond=["calm","windy","rough"][SEA_S.c]||"calm";}
+    rec.kind="route";rec.input=inp;rec.title=hx("stops").replace("{n}",m.card.ids.length).replace("{m}",tot);
+    rec.output={lines:lines,links:[],route:{ids:m.card.ids,min:m.card.min,why:m.card.why}};
+  }else{
+    rec.kind="chat";rec.input=q.slice(0,200);rec.title=q.slice(0,40);
+    rec.output={lines:lines,links:(m.routes||[]).slice(0,3)};
+  }
+  histSave(rec);
+}
+function histFromAsk(mode,txt,d){
+  if(MODE!=="user"||!d)return;
+  var lines=String(d.text||"").split("\n").filter(function(l){return l.trim();}).slice(0,8);
+  if(!lines.length)return;
+  var links=(d.route||[]).filter(function(x){return x&&typeof x.href==="string"&&/^#(start|today|walk|inhale|dive|exhale|tools|map|day|cards|share)$/.test(x.href);}).slice(0,3).map(function(x){return {href:x.href,label:String(x.label||x.href).slice(0,30)};});
+  var q=mode==="sum"?"":String(txt||"").slice(0,200);
+  histSave({kind:"chat",via:"ask",by:"ai",title:q?q.slice(0,40):hx("sum"),input:q,output:{lines:lines,links:links}});
+}
+function histFromPlan(txt,ids,min,why,d){
+  if(MODE!=="user")return;
+  var lines=String(d&&d.text||"").split("\n").filter(function(l){return l.trim();}).slice(0,8),tot=0;
+  ids.forEach(function(z){tot+=min[z]||0;});
+  histSave({kind:"route",via:"plan",by:"ai",title:hx("stops").replace("{n}",ids.length).replace("{m}",tot),input:String(txt||"").slice(0,200),output:{lines:lines,links:[],route:{ids:ids,min:min,why:why}}});
+}
+function hEl(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;}
+function hBtn(cls,txt,act,id){var b=hEl("button",cls,txt);b.type="button";if(act)b.dataset.h=act;if(id)b.dataset.id=id;return b;}
+function hDate(iso){try{return new Date(iso).toLocaleString(lang==="zh"?"zh-CN":lang==="en"?"en-US":"ko-KR",{month:"short",day:"numeric",hour:"2-digit",minute:"2-digit"});}catch(e){return String(iso).slice(0,16);}}
+function hCond(inp){
+  if(typeof inp==="string")return inp;
+  var a=[];if(inp&&inp.time)a.push(hx("time").replace("{n}",inp.time));
+  if(inp&&inp.interest&&hx("int")[inp.interest])a.push(hx("int")[inp.interest]);
+  var si=inp&&["spring","summer","autumn","winter"].indexOf(inp.season);if(si>=0&&SEAS[si])a.push(SEAS[si][lang].n);
+  if(inp&&inp.cond&&hx("conds")[inp.cond])a.push(hx("conds")[inp.cond]);
+  return a.join(" · ");
+}
+function histRender(){
+  var P=HPANEL;P.textContent="";
+  var head=hEl("div","hh"),detail=HV.view==="detail";
+  if(detail)head.appendChild(hBtn("hback","‹ "+hx("back"),"back"));
+  var h=hEl("h2","",hx("title"));h.id="histT";h.tabIndex=-1;head.appendChild(h);
+  var x=hBtn("hx","×","close");x.setAttribute("aria-label",hx("close"));head.appendChild(x);P.appendChild(head);
+  var body=hEl("div","hbody");P.appendChild(body);
+  if(HV.err){body.appendChild(hEl("p","herr",HV.err));}
+  if(!detail){
+    body.appendChild(hEl("p","hnote",hx("note")));
+    if(HV.items===null){body.appendChild(hEl("p","hmuted",hx("loading")));return;}
+    var f=hEl("div","hfil");["all","chat","route"].forEach(function(k){var b=hBtn("hchip"+(HV.filter===k?" on":""),hx(k),"f-"+k);b.setAttribute("aria-pressed",HV.filter===k);f.appendChild(b);});body.appendChild(f);
+    if(!HV.items.length){body.appendChild(hEl("p","hmuted",hx("empty")));return;}
+    var L=HV.items.filter(function(i){return HV.filter==="all"||i.kind===HV.filter;});
+    if(!L.length)body.appendChild(hEl("p","hmuted",hx("none")));
+    var ul=hEl("ul","hlist");
+    L.forEach(function(i){
+      var li=document.createElement("li"),b=hBtn("hitem","","open",i.id);
+      b.appendChild(hEl("span","hd",hDate(i.at)));
+      var tg=hEl("span","htags");tg.appendChild(hEl("em",i.kind==="route"?"k2":"k1",hx(i.kind)));tg.appendChild(hEl("em","k3",hx(i.by)));b.appendChild(tg);
+      b.appendChild(hEl("b","ht",i.title||"—"));li.appendChild(b);ul.appendChild(li);
+    });
+    body.appendChild(ul);
+    var foot=hEl("div","hfoot");
+    if(HV.confirm==="all"){foot.appendChild(hEl("p","hsure",hx("sureAll")));var r=hEl("div","hrow");r.appendChild(hBtn("hdanger",hx("yes"),"do-all"));r.appendChild(hBtn("hghost",hx("no"),"no"));foot.appendChild(r);}
+    else foot.appendChild(hBtn("hghost",hx("delAll"),"ask-all"));
+    body.appendChild(foot);
+    return;
+  }
+  var it=HV.item;if(!it){body.appendChild(hEl("p","hmuted",hx("loading")));return;}
+  body.appendChild(hEl("h3","hdt",it.title||"—"));
+  var meta=hEl("p","hmeta",hDate(it.at)+" · "+hx("via")[it.via]+" · "+(it.fallback?hx("fb"):hx(it.by)));body.appendChild(meta);
+  var cond=hCond(it.input);
+  if(cond){body.appendChild(hEl("h4","",it.kind==="route"&&typeof it.input!=="string"?hx("cond"):hx("q")));body.appendChild(hEl("p","hq",cond));}
+  var o=it.output||{};
+  if(o.lines&&o.lines.length){body.appendChild(hEl("h4","",hx("ans")));var a=hEl("div","hans");o.lines.forEach(function(l){a.appendChild(hEl("p","",l));});body.appendChild(a);}
+  if(o.route&&o.route.ids){
+    var ol=hEl("ol","hcard");o.route.ids.forEach(function(z){if(!ZN[z])return;var li=document.createElement("li");li.appendChild(hEl("b","",ZN[z][lang]+" · "+hx("min").replace("{n}",(o.route.min||{})[z]||0)));var w=(o.route.why||{})[z];if(w)li.appendChild(hEl("small","",w));ol.appendChild(li);});
+    body.appendChild(ol);
+    body.appendChild(hBtn("hprimary",hx("walk"),"walk"));
+  }
+  if(o.links&&o.links.length){body.appendChild(hEl("h4","",hx("links")));var ln=hEl("div","hlinks");o.links.forEach(function(x){if(!/^#(start|today|walk|inhale|dive|exhale|tools|map|day|cards|share)$/.test(x.href))return;var a2=hEl("a","",x.label||x.href);a2.href=x.href;a2.dataset.h="link";ln.appendChild(a2);});body.appendChild(ln);}
+  var foot2=hEl("div","hfoot");
+  if(HV.confirm==="one"){foot2.appendChild(hEl("p","hsure",hx("sure")));var r2=hEl("div","hrow");r2.appendChild(hBtn("hdanger",hx("yes"),"do-one"));r2.appendChild(hBtn("hghost",hx("no"),"no"));foot2.appendChild(r2);}
+  else foot2.appendChild(hBtn("hghost",hx("del"),"ask-one"));
+  body.appendChild(foot2);
+}
+function histLoad(){
+  HV.items=null;HV.err="";histRender();
+  hApi("GET","/api/history").then(function(x){if(x.s===200&&x.j.ok){HV.items=x.j.items||[];}else{HV.items=[];HV.err=hx("err");}histRender();}).catch(function(){HV.items=[];HV.err=hx("err");histRender();});
+}
+function histOpen(){
+  if(MODE!=="user")return;
+  HV.view="list";HV.filter="all";HV.confirm="";HPANEL.hidden=false;document.documentElement.classList.add("hist-open");histLoad();
+  setTimeout(function(){var t=$("#histT");if(t)t.focus();},50);
+}
+function histClose(){HPANEL.hidden=true;document.documentElement.classList.remove("hist-open");var b=$("#acct [data-a=hist]");if(b)b.focus();}
+function histOpenItem(id){
+  HV.view="detail";HV.item=null;HV.confirm="";HV.err="";histRender();
+  hApi("GET","/api/history/"+id).then(function(x){if(x.s===200&&x.j.ok){HV.item=x.j.item;}else{HV.view="list";HV.err=hx("err");}histRender();var t=$("#histT");if(t)t.focus();}).catch(function(){HV.view="list";HV.err=hx("err");histRender();});
+}
+HPANEL.addEventListener("click",function(e){
+  var b=e.target.closest("[data-h]");if(!b)return;var a=b.dataset.h;
+  if(a==="link"){histClose();return;}
+  e.preventDefault();
+  if(a==="close"){histClose();return;}
+  if(a==="back"){HV.view="list";HV.confirm="";histLoad();return;}
+  if(a.indexOf("f-")===0){HV.filter=a.slice(2);histRender();return;}
+  if(a==="open"){histOpenItem(b.dataset.id);return;}
+  if(a==="ask-one"){HV.confirm="one";histRender();return;}
+  if(a==="ask-all"){HV.confirm="all";histRender();return;}
+  if(a==="no"){HV.confirm="";histRender();return;}
+  if(a==="do-one"&&HV.item){hApi("DELETE","/api/history/"+HV.item.id).then(function(x){toast(x.s===200?hx("deleted"):hx("err"));HV.view="list";HV.confirm="";histLoad();});return;}
+  if(a==="do-all"){hApi("DELETE","/api/history").then(function(x){toast(x.s===200?hx("deleted"):hx("err"));HV.confirm="";histLoad();});return;}
+  if(a==="walk"&&HV.item&&HV.item.output&&HV.item.output.route){var r=HV.item.output.route;setRoute({ids:r.ids,min:r.min,why:r.why||{}});histClose();location.hash="#"+r.ids[0];return;}
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!HPANEL.hidden)histClose();});
+/* ===== 가입·로그인: 첫 화면에서 '로그인 없이 쓰기'와 '로그인하고 쓰기'를 고른다 ===== */
+var GT={
+ko:{sub:"바당이 내어 준 시간",pick:"어떻게 쓰시겠어요?",g:"로그인 없이 쓰기",gd:"지금처럼 바로 볼 수 있어요. 기록은 남지 않아요.",u:"로그인하고 쓰기",ud:"주운 카드, 내 길, 대화를 저장해요. 아이디와 비밀번호만 필요해요.",
+ login:"로그인",signup:"가입하기",id:"아이디",idh:"영문 소문자, 숫자, _ 로 4~20자",pw:"비밀번호",pwh:"8자 이상",pw2:"비밀번호 확인",back:"처음으로",
+ note:"이름, 전화번호, 이메일은 받지 않아요. 비밀번호는 되돌릴 수 없는 해시로만 서버 파일에 저장돼요.",noserver:"이 주소에는 가입·로그인을 처리하는 서버가 없어요. 내 컴퓨터 테스트 서버(127.0.0.1)에서만 쓸 수 있어요. 로그인 없이 쓰기는 어디서나 돼요.",
+ bad_id:"아이디는 영문 소문자, 숫자, _ 로 4~20자여야 해요.",bad_pw:"비밀번호는 8자 이상 64자 이하여야 해요.",same:"아이디와 같은 비밀번호는 쓸 수 없어요.",mismatch:"비밀번호 확인이 일치하지 않아요.",exists:"이미 있는 아이디예요.",bad:"아이디나 비밀번호가 맞지 않아요.",locked:"시도가 너무 많아요. 1분 뒤에 다시 해 주세요.",net:"서버에 연결하지 못했어요.",
+ aG:"로그인 없이 쓰는 중 · 기록이 남지 않아요",aU:"{u} 님 · 기록을 저장하는 중",aLogin:"로그인",aOut:"로그아웃"},
+en:{sub:"Time the sea gave",pick:"How would you like to use it?",g:"Use without signing in",gd:"Use it right away as before. Nothing is recorded.",u:"Sign in to use",ud:"Saves your cards, route and chat. Only an ID and password are needed.",
+ login:"Sign in",signup:"Sign up",id:"ID",idh:"4-20 chars: lowercase letters, digits, _",pw:"Password",pwh:"8 or more characters",pw2:"Confirm password",back:"Back",
+ note:"We do not ask for a name, phone number or email. The password is stored on the server only as an irreversible hash.",noserver:"This address has no sign-in server. Sign-up and sign-in work only on the test server on your own computer (127.0.0.1). Using without signing in works anywhere.",
+ bad_id:"The ID must be 4-20 lowercase letters, digits or _.",bad_pw:"The password must be 8 to 64 characters.",same:"The password cannot be the same as the ID.",mismatch:"The passwords do not match.",exists:"That ID is already taken.",bad:"The ID or password is not correct.",locked:"Too many attempts. Please try again in a minute.",net:"Could not reach the server.",
+ aG:"Not signed in · nothing is recorded",aU:"{u} · saving your record",aLogin:"Sign in",aOut:"Sign out"},
+zh:{sub:"大海给予的时间",pick:"想怎样使用？",g:"不登录使用",gd:"和现在一样直接使用，不留记录。",u:"登录后使用",ud:"保存拾到的卡片、我的路线和对话。只需账号和密码。",
+ login:"登录",signup:"注册",id:"账号",idh:"4~20位小写字母、数字、_",pw:"密码",pwh:"至少8位",pw2:"确认密码",back:"返回",
+ note:"不收集姓名、电话和邮箱。密码只以不可逆的哈希形式保存在服务器文件中。",noserver:"此地址没有登录服务器。只能在本机测试服务器（127.0.0.1）上注册和登录。不登录使用在任何地方都可以。",
+ bad_id:"账号须为4~20位小写字母、数字或_。",bad_pw:"密码须为8~64位。",same:"密码不能与账号相同。",mismatch:"两次密码不一致。",exists:"该账号已存在。",bad:"账号或密码不正确。",locked:"尝试次数过多，请1分钟后再试。",net:"无法连接服务器。",
+ aG:"未登录 · 不留记录",aU:"{u} · 正在保存记录",aLogin:"登录",aOut:"退出登录"}};
+function gx(k){return (GT[lang]&&GT[lang][k])||GT.ko[k];}
+function gEsc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var GATE=$("#gate"),GTAB="login";
+function gateChoose(){
+  GATE.innerHTML='<div class="gin"><div class="glogo">숨</div><p class="gsub">'+gx("sub")+'</p><h1 class="gh" tabindex="-1">'+gx("pick")+'</h1>'+
+    '<button type="button" class="gbtn" data-g="guest"><b>'+gx("g")+'</b><small>'+gx("gd")+'</small></button>'+
+    '<button type="button" class="gbtn g2" data-g="user"><b>'+gx("u")+'</b><small>'+gx("ud")+'</small></button></div>';
+  var h=$(".gh",GATE);if(h)h.focus();
+}
+function gateAuth(tab){
+  GTAB=tab;var su=tab==="signup";
+  GATE.innerHTML='<div class="gin"><div class="glogo">숨</div><h1 class="gh" tabindex="-1">'+gx("u")+'</h1>'+
+    '<div class="gtabs" role="tablist"><button type="button" role="tab" aria-selected="'+(!su)+'" data-g="tab-login" class="'+(!su?"on":"")+'">'+gx("login")+'</button><button type="button" role="tab" aria-selected="'+su+'" data-g="tab-signup" class="'+(su?"on":"")+'">'+gx("signup")+'</button></div>'+
+    (BOOT.server?'<form id="gForm" autocomplete="on" novalidate>'+
+      '<label for="gId">'+gx("id")+'</label><input id="gId" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" aria-describedby="gIdh"><small id="gIdh">'+gx("idh")+'</small>'+
+      '<label for="gPw">'+gx("pw")+'</label><input id="gPw" name="password" type="password" autocomplete="'+(su?"new-password":"current-password")+'" maxlength="64"'+(su?' aria-describedby="gPwh"':'')+'>'+(su?'<small id="gPwh">'+gx("pwh")+'</small>':'')+
+      (su?'<label for="gPw2">'+gx("pw2")+'</label><input id="gPw2" name="password2" type="password" autocomplete="new-password" maxlength="64">':'')+
+      '<p class="gerr" id="gErr" role="alert"></p><button type="submit" class="gbtn g2 gsub2" id="gGo"><b>'+gx(su?"signup":"login")+'</b></button></form>'
+      :'<p class="gwarn">'+gx("noserver")+'</p><button type="button" class="gbtn" data-g="guest"><b>'+gx("g")+'</b><small>'+gx("gd")+'</small></button>')+
+    '<p class="gnote">'+gx("note")+'</p>'+(BOOT.server?'<button type="button" class="gbtn gs" data-g="guest"><b>'+gx("g")+'</b></button>':'')+'<button type="button" class="glink" data-g="back">'+gx("back")+'</button></div>';
+  var f=$("#gId",GATE)||$(".gh",GATE);if(f)f.focus();
+}
+function gateErr(code){var e=$("#gErr",GATE);if(e)e.textContent=gx(code)||gx("net");}
+function gateSubmit(){
+  var id=$("#gId",GATE).value.trim().toLowerCase(),pw=$("#gPw",GATE).value,su=GTAB==="signup";
+  if(!/^[a-z0-9_]{4,20}$/.test(id)){gateErr("bad_id");return;}
+  if(su){if(pw.length<8||pw.length>64){gateErr("bad_pw");return;}if(pw.toLowerCase()===id){gateErr("same");return;}if(pw!==$("#gPw2",GATE).value){gateErr("mismatch");return;}}
+  else if(!pw){gateErr("bad");return;}
+  var go=$("#gGo",GATE);go.disabled=true;gateErr("");
+  fetch(su?"/api/signup":"/api/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:id,pw:pw})})
+    .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};},function(){return {s:r.status,j:{}};});})
+    .then(function(x){
+      if(x.s===200&&x.j.ok){try{sessionStorage.setItem("sum_mode","user");}catch(e){}location.reload();return;}
+      go.disabled=false;var c=x.j&&x.j.error;gateErr(c==="bad_id"||c==="bad_pw"||c==="same"||c==="exists"||c==="locked"?c:(x.s===401?"bad":"net"));
+    }).catch(function(){go.disabled=false;gateErr("net");});
+}
+function acctRender(){
+  var a=$("#acct");if(!a)return;
+  if(MODE==="gate"){a.hidden=true;return;}
+  a.hidden=false;
+  a.innerHTML='<span>'+(MODE==="user"?gx("aU").replace("{u}",gEsc(USER)):gx("aG"))+'</span><span class="acts">'+(MODE==="user"?'<button type="button" data-a="hist">'+hx("menu")+'</button>':'')+'<button type="button" data-a="'+(MODE==="user"?"out":"in")+'">'+gx(MODE==="user"?"aOut":"aLogin")+'</button></span>';
+}
+function gateOpen(){document.body.classList.add("gated");GATE.hidden=false;gateChoose();}
+function gateClose(){document.body.classList.remove("gated");GATE.hidden=true;}
+GATE.addEventListener("click",function(e){
+  var b=e.target.closest("[data-g]");if(!b)return;var g=b.dataset.g;
+  if(g==="guest"){MODE="guest";try{sessionStorage.setItem("sum_mode","guest");}catch(x){}gateClose();acctRender();return;}
+  if(g==="user"){gateAuth("login");return;}
+  if(g==="back"){gateChoose();return;}
+  if(g==="tab-login")gateAuth("login");else if(g==="tab-signup")gateAuth("signup");
+});
+GATE.addEventListener("submit",function(e){e.preventDefault();gateSubmit();});
+$("#acct").addEventListener("click",function(e){
+  var b=e.target.closest("[data-a]");if(!b)return;
+  if(b.dataset.a==="hist"){histOpen();return;}
+  try{sessionStorage.removeItem("sum_mode");}catch(x){}
+  if(b.dataset.a==="out"){syncNow(false);fetch("/api/logout",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:"{}"}).then(function(){location.reload();},function(){location.reload();});}
+  else location.reload();
+});
+if(MODE==="gate")gateOpen();else{gateClose();acctRender();}
+}
+/* 시작: 서버에 로그인 상태를 물어본 뒤 앱을 켠다. 서버가 없으면(GitHub Pages 등) 로그인 없이 쓰기만 된다 */
+(function(){
+  var sm=null;try{sm=sessionStorage.getItem("sum_mode");}catch(e){}
+  var G={mode:"gate",user:null,mem:{},server:false},fired=false;
+  function go(){if(fired)return;fired=true;if(G.mode==="gate"&&sm==="guest")G.mode="guest";__sumStart(G);}
+  var to=setTimeout(go,2500);
+  fetch("/api/me",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(j){
+    if(j&&j.ok===true){G.server=true;if(j.user){G.mode="user";G.user=String(j.user);G.mem=j.state||{};}}
+    clearTimeout(to);go();
+  }).catch(function(){clearTimeout(to);go();});
 })();
 </script>
 </body>
