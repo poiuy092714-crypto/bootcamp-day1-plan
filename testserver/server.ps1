@@ -64,7 +64,7 @@ while ($listener.IsListening) {
             $reader = New-Object IO.StreamReader($req.InputStream, $utf8)
             $raw = $reader.ReadToEnd()
             $body = $raw | ConvertFrom-Json
-            if (@('plan', 'sum', 'qa') -notcontains $body.mode) { Send-Json $ctx 400 '{"error":"bad mode"}'; continue }
+            if (@('plan', 'sum', 'qa', 'helper') -notcontains $body.mode) { Send-Json $ctx 400 '{"error":"bad mode"}'; continue }
             $pending = @(Get-ChildItem $reqDir -Filter *.json | Where-Object { -not (Test-Path (Join-Path $resDir $_.Name)) }).Count
             if ($pending -ge 5) { Send-Json $ctx 429 '{"error":"busy"}'; continue }
             $id = [guid]::NewGuid().ToString('N')

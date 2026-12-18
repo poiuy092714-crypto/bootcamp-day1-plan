@@ -555,6 +555,63 @@
 .sflow small{margin-top:2px}
 .sflow .sn{display:none}
 .rlist a{grid-template-columns:56px 1fr auto!important}
+/* 물질 도우미 대화창 (챗봇) */
+.chatfab{display:inline-flex;position:fixed;z-index:55;right:max(14px,calc(50% - 226px));bottom:calc(var(--tb) + 14px + env(safe-area-inset-bottom));min-height:52px;padding:0 18px 0 14px;border:0;border-radius:999px;background:var(--deep);color:#fff;font-weight:700;font-size:15px;font-family:inherit;align-items:center;gap:8px;cursor:pointer;box-shadow:0 6px 18px rgba(23,58,65,.32)}
+html.chat-open .chatfab{display:none}
+.chatav{display:inline-flex;flex:none}
+.chatav svg{display:block;width:100%;height:100%}
+.fabav{width:38px;height:38px;margin:-4px 0 -4px -4px;background:#EEF4F4;border-radius:50%}
+.hdav{width:48px;height:48px;background:#DCEAEA;border-radius:50%}
+.chatht{flex:1;min-width:0}
+.chath .chatht small.who{color:var(--deep);font-weight:700}
+.chatfab:focus-visible,.chatx:focus-visible,#chatIn:focus-visible{outline:3px solid var(--tewak);outline-offset:2px}
+.chatback{position:fixed;inset:0;z-index:70;background:rgba(23,58,65,.42)}
+.chatback[hidden],.chatsheet[hidden]{display:none}
+.chatsheet{position:fixed;z-index:71;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,480px);height:min(78vh,620px);height:min(78dvh,620px);display:flex;flex-direction:column;background:var(--bg);border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(23,58,65,.28);animation:chatUp .28s ease;padding-bottom:env(safe-area-inset-bottom)}
+@keyframes chatUp{from{transform:translate(-50%,40px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+.chath{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:14px 14px 10px 18px;border-bottom:1px solid var(--line);text-align:left}
+.chath b{display:block;font-size:17px;color:var(--deep)}
+.chath small{display:block;font-size:12.5px;line-height:1.45;color:var(--mu2);margin-top:2px}
+.chath .chatst{color:var(--twd,#94491F)}
+.chatx{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--deep);font-size:28px;line-height:1;cursor:pointer}
+.chatlog{flex:1;overflow-y:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.cb{max-width:84%;padding:10px 14px;border-radius:16px;font-size:16px;line-height:1.6;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
+.cb p{margin:0}.cb p+p{margin-top:4px}
+.cb.bot{align-self:flex-start;background:#fff;border:1px solid var(--line);color:var(--ink);border-top-left-radius:4px}
+.cb.me{align-self:flex-end;background:var(--deep);color:#fff;border-top-right-radius:4px}
+.cb .cl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cb .cl a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--sea);color:var(--deep);text-decoration:none;font-size:14px;background:var(--bg)}
+.cb .cl button{min-height:40px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--sea);background:var(--bg);color:var(--deep);font-size:15px;font-family:inherit;cursor:pointer}
+.cb .cl button[data-act=walk]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.cb .tag{display:block;margin-top:6px;font-size:12px;color:var(--mu2)}
+.cb .ccard{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.cb .ccard li{padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.cb .ccard b{display:block;font-size:15px;color:var(--deep)}
+.cb .ccard small{display:block;font-size:13.5px;line-height:1.5;color:var(--mu2);margin-top:2px}
+.crow{display:flex;align-items:flex-start;gap:8px;max-width:94%;align-self:flex-start}
+.crow .cav{flex:none;width:36px;height:36px;border-radius:50%;background:#DCEAEA}
+.crow .cav svg{display:block;width:100%;height:100%}
+.crow .cw{min-width:0;display:flex;flex-direction:column;gap:3px}
+.crow .cname{font-size:12.5px;font-weight:700;color:var(--deep);padding-left:2px}
+.crow .cb{max-width:none;align-self:auto}
+.crow.typing .cav{animation:cavBob 1.3s ease-in-out infinite}
+@keyframes cavBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.crow.typing .cav{animation:none}}
+.cb.typing{display:flex;align-items:center;gap:10px;color:var(--mu2);font-size:15px}
+.cb.typing .dots{display:inline-flex;gap:4px}
+.cb.typing .dots i{width:7px;height:7px;border-radius:50%;background:var(--sea);animation:chatDot 1.1s ease-in-out infinite}
+.cb.typing .dots i:nth-child(2){animation-delay:.18s}.cb.typing .dots i:nth-child(3){animation-delay:.36s}
+@keyframes chatDot{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-4px);opacity:1}}
+@media (prefers-reduced-motion:reduce){.cb.typing .dots i,.chatsheet{animation:none}}
+.chatsug{display:flex;gap:8px;overflow-x:auto;padding:8px 12px 0;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chatsug::-webkit-scrollbar{display:none}
+.chatsug button{flex:none;min-height:40px;padding:4px 14px;border-radius:999px;border:1.5px solid var(--sea);background:#fff;color:var(--deep);font-size:15px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.chatsug button:focus-visible{outline:3px solid var(--tewak);outline-offset:2px}
+.chatform{display:flex;gap:8px;padding:8px 12px 12px;background:var(--bg)}
+#chatIn{flex:1;min-width:0;height:48px;padding:0 14px;border:1.5px solid var(--mist);border-radius:24px;background:#fff;color:var(--ink);font-size:16px;font-family:inherit}
+#chatSend{flex:none;min-height:48px;padding:0 20px;border-radius:24px}
+#chatSend:disabled{opacity:.55;cursor:default}
+html.chat-open{overflow:hidden}
 /* 추천 로딩 · 결과 카드 · 복사 */
 .plload{margin:14px auto 4px;max-width:320px;text-align:center}
 .plload svg{width:100%;height:auto;display:block;border-radius:14px;overflow:hidden}
@@ -925,6 +982,15 @@
   </div>
 </footer>
 
+<!-- 물질 도우미: 챗봇 대화창 (테스트 서버에서 열었을 때만 보임) -->
+<button type="button" class="chatfab" id="chatFab" aria-haspopup="dialog" aria-controls="chatSheet"><span class="chatav fabav" id="chatFabAv" aria-hidden="true"></span><span id="chatFabT"></span></button>
+<div class="chatback" id="chatBack" hidden></div>
+<div class="chatsheet" id="chatSheet" role="dialog" aria-modal="true" aria-labelledby="chatTitle" hidden>
+  <div class="chath"><span class="chatav hdav" id="chatAv" aria-hidden="true"></span><div class="chatht"><b id="chatTitle"></b><small id="chatWho"></small><small id="chatNote"></small><small id="chatSt" class="chatst"></small></div><button type="button" id="chatClose" class="chatx" aria-label="닫기">×</button></div>
+  <div class="chatlog" id="chatLog" role="log" aria-live="polite"></div>
+  <div class="chatsug" id="chatSug" role="group"></div>
+  <form class="chatform" id="chatForm" autocomplete="off"><input id="chatIn" type="text" maxlength="200" enterkeyhint="send" aria-label="질문"><button type="submit" id="chatSend" class="btn b1"></button></form>
+</div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
 
@@ -1389,8 +1455,238 @@ function plShow(d){
   var go=document.createElement("div");go.className="ai-route";
   var a=document.createElement("a");a.href="#"+ids[0];a.textContent=t("rt_walk");go.appendChild(a);out.appendChild(go);
 }
+/* 물질 도우미: 챗봇 대화창. 묻기(qa)로만 보내고, 되묻기·길 짜기는 하지 않는다. 답은 테스트 서버의 응답 에이전트가 저장된 정보 안에서 만든다 */
+var CH={busy:false,msgs:[{g:1}],tm:0,li:0,tok:0};
+var CHT={
+ko:{t:"물질 도우미",fab:"물질 도우미",hi:"안녕하세요, 물질 도우미입니다. 무엇이 궁금하십니까?",hi2:"저는 테왁입니다. 궁금한 점이나 보고 싶은 길을 편하게 말씀해 주십시오.",name:"테왁",who:"테왁이 안내해 드립니다",sug:["테왁이 뭐야?","코스를 추천해줘","겨울엔 뭘 거둬요?","물숨이 뭐예요?","바다가 거칠면 어떻게 해요?","팝업은 언제 열려요?"],sugL:"자주 묻는 질문",ph:"궁금한 것을 적어 주세요",send:"보내기",close:"닫기",note:"저장된 정보 안에서만 답합니다. 설명은 샘플이라 확인이 끝나지 않았습니다.",fail:"답을 가져오지 못했습니다. 잠시 뒤에 다시 보내 주십시오.",on:"AI 연결됨 · AI가 먼저 답합니다",off:"AI 연결이 없습니다 · 규칙 기반으로 답합니다",tAi:"AI 응답",tRule:"규칙 기반 대화",tFb:"규칙 기반 대화 · AI 응답이 없어 대신 답했습니다",load:["생각하는 중…","물질하는 중...","바다에서 정보를 찾는 중...","숨을 고르는 중...","물때를 살피는 중..."]},
+en:{t:"Diving helper",fab:"Diving helper",hi:"Hello, I'm the diving helper. What would you like to know?",hi2:"I am Tewak. Ask me anything, or tell me what you would like to see.",name:"Tewak",who:"Tewak is your guide",sug:["What is a tewak?","Recommend a route","What is gathered in winter?","What if the sea is rough?"],sugL:"Suggested questions",ph:"Type your question",send:"Send",close:"Close",note:"I answer only from saved information. Descriptions are samples and not yet checked.",fail:"Could not get an answer. Please send it again in a moment.",on:"AI connected · AI answers first",off:"No AI connection · rule-based answers",tAi:"AI answer",tRule:"Rule-based chat",tFb:"Rule-based chat · AI did not answer",load:["Thinking…","Diving...","Looking for information in the sea...","Catching my breath...","Reading the tide..."]},
+zh:{t:"潜水小助手",fab:"潜水小助手",hi:"你好，我是潜水小助手。想了解什么呢？",hi2:"我是테왁。有什么想问的，或想看的路线，请告诉我。",name:"테왁",who:"테왁为您引路",sug:["테왁是什么？","推荐一条路线","冬天收获什么？","海面汹涌怎么办？"],sugL:"常见问题",ph:"请输入想问的问题",send:"发送",close:"关闭",note:"只根据已保存的信息回答。说明是示例，尚未核实。",fail:"没能取得回答，请稍后再发一次。",on:"AI已连接 · 优先由AI回答",off:"未连接AI · 使用规则回答",tAi:"AI回答",tRule:"规则对话",tFb:"规则对话 · AI未能回答",load:["思考中…","潜水中...","正在海里查找信息...","正在调整呼吸...","正在查看潮汐..."]}};
+function cx(k){return (CHT[lang]&&CHT[lang][k])||CHT.ko[k];}
+/* 캐릭터 테왁: 박으로 만든 둥근 안내자. 사람 얼굴이 아니라 도구를 바탕으로 한 그림이다 */
+function tewakSvg(mood){
+  var ey=mood==="think"?36:38,ex=mood==="think"?1:0,mo=mood==="hmm"?'<path d="M28 46h10" stroke="#173A41" stroke-width="2" stroke-linecap="round" fill="none"/>':mood==="think"?'<circle cx="34" cy="46" r="2.2" fill="none" stroke="#173A41" stroke-width="1.8"/>':'<path d="M27 45q6 5 12 0" stroke="#173A41" stroke-width="2" stroke-linecap="round" fill="none"/>';
+  return '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 57q5-4 10 0t10 0 10 0 10 0 10 0" stroke="#9DB0B1" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="32" cy="38" r="18" fill="#BF6B3A"/><path d="M20 30a14 14 0 0 1 9-8" stroke="#D98B5C" stroke-width="3" stroke-linecap="round" fill="none"/><rect x="29" y="14" width="6" height="9" rx="2" fill="#8c4a26"/><path d="M35 16c4-6 10-5 11-3-3 1-7 2-11 3z" fill="#5C8F86"/><circle cx="'+(26+ex)+'" cy="'+ey+'" r="2.4" fill="#173A41"/><circle cx="'+(38+ex)+'" cy="'+ey+'" r="2.4" fill="#173A41"/><ellipse cx="21.5" cy="43.5" rx="3" ry="2" fill="#E9A27A" opacity=".75"/><ellipse cx="42.5" cy="43.5" rx="3" ry="2" fill="#E9A27A" opacity=".75"/>'+mo+'</svg>';
+}
+function chatRow(d,mood,typing){
+  var r=document.createElement("div");r.className="crow"+(typing?" typing":"");
+  var a=document.createElement("span");a.className="cav";a.innerHTML=tewakSvg(mood);
+  var w=document.createElement("div");w.className="cw";var n=document.createElement("span");n.className="cname";n.textContent=cx("name");
+  w.appendChild(n);w.appendChild(d);r.appendChild(a);r.appendChild(w);return r;
+}
+function chatLog(){
+  var L=$("#chatLog");if(!L)return;L.textContent="";
+  CH.msgs.forEach(function(m,i){
+    var d=document.createElement("div");d.className="cb "+(m.r==="me"?"me":"bot");
+    (m.g?[cx("hi"),cx("hi2")]:String(m.t||"").split("\n")).forEach(function(l){if(!l.trim())return;var p=document.createElement("p");p.textContent=l;d.appendChild(p);});
+    if(m.routes&&m.routes.length){var c=document.createElement("div");c.className="cl";m.routes.forEach(function(x){var a=document.createElement("a");a.href=x.href;a.textContent=x.label;c.appendChild(a);});d.appendChild(c);}
+    if(m.card){
+      var ul=document.createElement("ol");ul.className="ccard";
+      m.card.ids.forEach(function(z){var li=document.createElement("li");var b=document.createElement("b");b.textContent=ZN[z][lang]+" · "+rx("min").replace("{n}",m.card.min[z]);li.appendChild(b);if(m.card.why[z]){var s=document.createElement("small");s.textContent=m.card.why[z];li.appendChild(s);}ul.appendChild(li);});
+      d.appendChild(ul);
+      var cc=document.createElement("div");cc.className="cl";
+      var w=document.createElement("button");w.type="button";w.dataset.act="walk";w.dataset.mi=i;w.textContent=t("rt_walk");cc.appendChild(w);
+      var cp=document.createElement("button");cp.type="button";cp.dataset.act="copy";cp.dataset.mi=i;cp.textContent=rx("copy");cc.appendChild(cp);
+      d.appendChild(cc);
+    }
+    if(m.choices&&m.choices.length&&i===CH.msgs.length-1&&!CH.busy){
+      var ch=document.createElement("div");ch.className="cl";
+      m.choices.forEach(function(x){var b=document.createElement("button");b.type="button";b.dataset.choice=x;b.textContent=x;ch.appendChild(b);});
+      d.appendChild(ch);
+    }
+    if(m.src){var tg=document.createElement("small");tg.className="tag";tg.textContent=cx(m.fb?"tFb":m.src==="ai"?"tAi":"tRule");d.appendChild(tg);}
+    if(m.r==="me")L.appendChild(d);
+    else L.appendChild(chatRow(d,/^(저장된 정보에는 없|That is not in|已保存的信息里没有)/.test(m.t||"")?"hmm":(m.choices&&m.choices.length)?"think":"smile",false));
+  });
+  if(CH.busy){var tp=document.createElement("div");tp.className="cb bot typing";tp.innerHTML='<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span id="chatLoadT"></span>';L.appendChild(chatRow(tp,"think",true));$("#chatLoadT").textContent=cx("load")[CH.li]||"";}
+  L.scrollTop=L.scrollHeight;
+}
+function chatStatus(){var s=$("#chatSt");if(s)s.textContent=cx(AI.on===true?"on":"off");}
+function renderChat(){
+  var f=$("#chatFabT");if(!f)return;
+  f.textContent=cx("fab");$("#chatFab").setAttribute("aria-label",cx("fab"));
+  $("#chatTitle").textContent=cx("t");$("#chatNote").textContent=cx("note");$("#chatClose").setAttribute("aria-label",cx("close"));
+  $("#chatIn").placeholder=cx("ph");$("#chatSend").textContent=cx("send");$("#chatSend").disabled=CH.busy;
+  var sg=$("#chatSug");sg.setAttribute("aria-label",cx("sugL"));sg.textContent="";
+  cx("sug").forEach(function(q){var b=document.createElement("button");b.type="button";b.dataset.sug=q;b.textContent=q;sg.appendChild(b);});
+  var av=$("#chatAv");if(av)av.innerHTML=tewakSvg("smile");var fa=$("#chatFabAv");if(fa)fa.innerHTML=tewakSvg("smile");
+  var wh=$("#chatWho");if(wh){wh.textContent=cx("who");wh.className="who";}
+  chatStatus();chatLog();
+}
+function chatLoad(on){
+  CH.busy=on;if(CH.tm){clearInterval(CH.tm);CH.tm=0;}
+  if(on){var n=cx("load").length;CH.li=Math.floor(Math.random()*n);CH.tm=setInterval(function(){var k;do{k=Math.floor(Math.random()*n);}while(n>1&&k===CH.li);CH.li=k;var e=$("#chatLoadT");if(e)e.textContent=cx("load")[k];},1800);}
+}
+function chatPush(m){CH.msgs.push(m);chatLoad(false);renderChat();}
+function chatOpen(){
+  $("#chatBack").hidden=false;$("#chatSheet").hidden=false;document.documentElement.classList.add("chat-open");
+  renderChat();aiPing();setTimeout(function(){$("#chatIn").focus();},60);
+}
+function chatClose(){
+  $("#chatBack").hidden=true;$("#chatSheet").hidden=true;document.documentElement.classList.remove("chat-open");
+  var f=$("#chatFab");if(f)f.focus();
+}
+/*CHAT-DATA:BEGIN*/
+/* 규칙 기반 대화용 복사본. 원본은 data/chat-faq.json이고, 답의 어미만 합니다체로 바꿨다 */
+var CHQ=[{"id":"q-tewak","q":["테왁이 뭐예요?","테왁 뜻"],"a":"테왁은 바다에 띄워 몸을 기대는 박입니다.\n물 위에 띄워 두고 숨을 고르며 기대는 도구입니다.","c":1,"k":[],"r":["#inhale","#tools"]},{"id":"q-mangsari","q":["망사리가 뭐예요?","망사리 뜻"],"a":"망사리는 캐낸 것을 담는 그물 주머니입니다.\n테왁에 달아 함께 띄웁니다.","c":1,"k":[],"r":["#inhale","#tools"]},{"id":"q-mulsojungi","q":["물소중이가 뭐예요?","해녀 옷"],"a":"물소중이는 물속에서 입던 작업복입니다.","c":1,"k":[],"r":["#dive"]},{"id":"q-sumbi","q":["숨비소리가 뭐예요?","숨비소리 뜻"],"a":"숨비소리는 물 밖으로 나와 내쉬는 숨소리입니다.","c":1,"k":["숨비"],"r":["#exhale"]},{"id":"q-buldeok","q":["불턱이 뭐예요?","불턱 뜻"],"a":"불턱은 해녀들이 불을 쬐며 쉬던 돌담 쉼터입니다.","c":1,"k":["불턱"],"r":["#exhale"]},{"id":"q-bitchang","q":["빗창이 뭐예요?","전복은 뭘로 떼요?"],"a":"빗창은 전복을 바위에서 떼어 낼 때 쓰는 납작한 쇠 도구입니다.","c":1,"k":[],"r":["#tools"]},{"id":"q-golgaengi","q":["골갱이가 뭐예요?","골갱이 뜻"],"a":"골갱이는 바위틈의 해산물을 캐는 작은 쇠 호미입니다.","c":1,"k":[],"r":["#tools"]},{"id":"q-badabat","q":["바다밭이 뭐예요?","바다밭 뜻"],"a":"바다밭은 마을이 함께 돌보는 바닷속 일터입니다.","c":1,"k":[],"r":["#map"]},{"id":"q-multtae","q":["물때가 뭐예요?","물때 뜻"],"a":"물때는 바닷물이 들고 나는 때입니다.\n물질할 시간을 정합니다.","c":1,"k":[],"r":["#day"]},{"id":"q-goggles","q":["물안경은 왜 써요?","물안경 뜻"],"a":"물안경은 물속에서 눈을 보호하고 앞을 볼 수 있게 해 줍니다.","c":1,"k":[],"r":["#tools"]},{"id":"q-tools","q":["도구가 뭐뭐 있어요?","어떤 도구를 써요?"],"a":"이 전시에서는 테왁, 망사리, 빗창, 골갱이, 물안경, 물소중이 여섯 가지를 보여 드립니다.","c":0,"k":[],"r":["#tools"]},{"id":"q-tewak-era","q":["테왁은 예전엔 뭘로 만들었어요?","지금 테왁은 뭐로 만들어요?"],"a":"예전에는 속을 비운 박을 말려 만들었습니다.\n지금은 가볍고 잘 뜨는 스티로폼 같은 재료를 많이 씁니다.","c":1,"k":[],"r":["#tools"]},{"id":"q-mangsari-era","q":["망사리는 예전엔 뭘로 만들었어요?"],"a":"예전에는 풀과 줄 같은 재료로 엮었습니다.\n지금은 질긴 합성 끈으로 만든 그물을 씁니다.","c":1,"k":[],"r":["#tools"]},{"id":"q-wetsuit-era","q":["예전엔 뭘 입었어요?","지금은 어떤 옷을 입어요?"],"a":"예전에는 무명 같은 천으로 지은 물소중이를 입었습니다.\n지금은 몸을 따뜻하게 지켜 주는 고무 잠수복을 입습니다.","c":1,"k":[],"r":["#tools"]},{"id":"q-season-sp","q":["봄에는 뭘 거둬요?","봄 해산물"],"a":"이 전시에서는 봄에 미역, 톳, 우뭇가사리를 거두는 것으로 보여 드립니다.","c":1,"k":[],"r":["#map"]},{"id":"q-season-su","q":["여름에는 뭘 거둬요?","여름 해산물"],"a":"이 전시에서는 여름에 성게, 소라, 우뭇가사리를 거두는 것으로 보여 드립니다.","c":1,"k":[],"r":["#map"]},{"id":"q-season-au","q":["가을에는 뭘 거둬요?","가을 해산물"],"a":"이 전시에서는 가을에 소라와 전복을 거두는 것으로 보여 드립니다.","c":1,"k":[],"r":["#map"]},{"id":"q-season-wi","q":["겨울에는 뭘 거둬요?","겨울 해산물"],"a":"이 전시에서는 겨울에 미역과 감태를 거두는 것으로 보여 드립니다.","c":1,"k":[],"r":["#map"]},{"id":"q-sea-calm","q":["바다가 잔잔하면 어떻게 해요?","잔잔한 날"],"a":"물질 나가는 날입니다.\n물때에 맞춰 두 번 물속에 들어갑니다.","c":1,"k":["잔잔"],"r":["#map"]},{"id":"q-sea-windy","q":["바람이 불면 어떻게 해요?","바람 부는 날"],"a":"짧게, 얕은 곳에서 합니다.\n불턱에서 바다를 살핀 뒤, 얕은 곳에서 한 번만 짧게 합니다.","c":1,"k":["바람"],"r":["#map"]},{"id":"q-sea-rough","q":["파도가 거세면 어떻게 해요?","거친 날"],"a":"오늘은 쉬는 날입니다.\n바다가 거칠면 물에 들어가지 않고 불턱에서 바다를 지켜봅니다.","c":1,"k":["거칠","거센","거세","파도","풍랑"],"r":["#map"]},{"id":"q-day-flow","q":["해녀의 하루는 어때요?","하루 순서"],"a":"이 전시에서는 새벽 준비, 불턱에 모이기, 물질, 숨 고르기, 다시 물속으로, 거둔 것 가리기 순서로 보여 드립니다.","c":1,"k":[],"r":["#day"]},{"id":"q-times","q":["몇 시에 시작해요?","하루 시간표"],"a":"하루 타임라인에서 05시부터 17시까지 시각을 옮겨 가며 볼 수 있습니다.\n시각은 예시입니다.","c":1,"k":[],"r":["#day"]},{"id":"q-twice","q":["물질은 하루에 몇 번 해요?","몇 번 들어가요?"],"a":"이 전시에서는 물때에 맞춰 두 번 물속에 들어가는 것으로 보여 드립니다.\n실제 횟수는 아직 확인 전입니다.","c":1,"k":["몇 번","하루에 몇"],"r":["#day"]},{"id":"q-breaths","q":["들숨 물숨 날숨이 뭐예요?","숨의 세 걸음"],"a":"이 전시는 숨을 세 걸음으로 나눕니다.\n들숨은 숨을 모으는 때, 물숨은 숨을 참는 때, 날숨은 숨을 터뜨리는 때입니다.","c":1,"k":[],"r":["#inhale","#dive","#exhale"]},{"id":"q-zones","q":["어떤 곳이 있어요?","구역 소개"],"a":"들숨, 물숨, 날숨, 도구 해부관, 바다밭 지도, 하루 타임라인 여섯 곳이 있습니다.","c":0,"k":[],"r":["#walk"]},{"id":"q-time-total","q":["얼마나 걸려요?","다 보려면 몇 분이에요?"],"a":"여섯 곳을 모두 보면 약 13분입니다.\n시간은 예상입니다.","c":0,"k":["얼마나 걸","몇 분"],"r":[]},{"id":"q-route","q":["내 길은 어떻게 받아요?","시간이 없어요"],"a":"시간과 궁금한 것을 알려 주십시오.\n그에 맞춰 길을 골라 드립니다.","c":0,"k":[],"r":["#walk"]},{"id":"q-difficulty","q":["난이도가 뭐예요?","어려운가요?"],"a":"보는 데 드는 집중의 정도입니다.\n물숨과 바다밭은 '보통', 나머지는 '쉬움'으로 정해 둔 샘플입니다.","c":0,"k":["난이도","어려"],"r":[]},{"id":"q-copy","q":["친구에게 보내고 싶어요","결과를 공유할 수 있어요?"],"a":"결과 카드 아래 '결과 복사하기'를 누르면 친구에게 보낼 글이 복사됩니다.","c":0,"k":["공유","복사"],"r":[]},{"id":"q-card","q":["카드는 어떻게 모아요?","용어 카드"],"a":"구역을 지나다 카드를 주울 수 있습니다.\n주운 카드는 내 카드에서 모아 볼 수 있습니다.","c":0,"k":[],"r":["#cards"]},{"id":"q-lang","q":["영어로 볼 수 있어요?","큰 글씨"],"a":"위쪽에서 한국어, English, 中文을 고를 수 있고, 큰 글씨 버튼도 있습니다.","c":0,"k":["영어","중국어","큰 글씨","글씨"],"r":[]},{"id":"q-popup","q":["팝업 장소가 어디예요?","언제 열려요?","예약은요?"],"a":"팝업 장소와 일정은 아직 정해지지 않았습니다.","c":0,"k":["팝업","예약"],"r":["#today"]},{"id":"q-voice","q":["해녀분 인터뷰 들을 수 있어요?","해녀 이야기 알려 줘"],"a":"해녀분들의 말은 제가 지어낼 수 없습니다.\n확인된 기록이 생기면 보여 드리겠습니다.","c":0,"k":["인터뷰"],"r":[]},{"id":"q-safety","q":["오늘 바다에 가도 돼요?","물질 방법 알려 줘"],"a":"이 전시 안에서만 답합니다.\n실제 바다에 가는 판단은 현지 날씨와 안내를 따라 주십시오.","c":0,"k":["위험","안전"],"r":[]},{"id":"q-numbers","q":["해녀는 몇 명이에요?","유네스코는 언제 등재됐어요?"],"a":"숫자와 날짜는 공식 자료로 확인한 뒤에 알려 드리겠습니다.\n아직 확인 전입니다.","c":0,"k":["몇 명","유네스코","등재"],"r":[]}];
+/*CHAT-DATA:END*/
+/* 규칙 기반 대화: AI가 없거나 답하지 못할 때 쓴다. 저장된 정보(CHQ)와 정해진 규칙만 쓰고, 외부 정보는 쓰지 않는다 */
+var CHZ={inhale:2,dive:2,exhale:2,tools:3,map:2,day:2};
+var CHRB={
+ko:{none:"저장된 정보에는 없습니다.",chk:"이 설명은 샘플이며 확인이 필요합니다.",chkB:"해녀들이 쓰는 실제 뜻은 확인 전입니다.",koonly:"",
+ ack:"시간이 많지 않으시군요.",askT:"시간이 얼마나 되십니까.",askI:"어떤 이야기가 궁금하십니까.",tm:["3분 안쪽","5분쯤","10분쯤","15분 이상","정해진 건 없어요"],im:["해녀의 숨 이야기","도구","바다와 계절","해녀의 하루","잘 모르겠어요"],
+ head:"{t}, {i}로 골랐습니다.",tt:{n:"{n}분",any:"시간은 정해지지 않아서"},it:{breath:"숨 이야기",tools:"도구",sea:"바다와 계절",day:"해녀의 하루",any:"전체"},
+ sum:"길 합계는 약 {n}분입니다.",est:"시간은 예상입니다.",rough:"오늘 바다는 거칠어서 물에 들지 않는 이야기를 앞에 두었습니다.",windy:"바람이 불어서 짧게 줄였습니다.",
+ w:{inhale:"숨을 모으는 첫걸음입니다",dive:"숨을 참는 순간을 만납니다",exhale:"숨을 터뜨리며 마무리합니다",tools:"도구를 가까이서 봅니다",map:"계절마다 거두는 것을 봅니다",day:"해녀의 하루를 따라갑니다"},
+ wi:{breath:"숨 이야기가 궁금하셔서",tools:"도구가 궁금하셔서",sea:"바다와 계절이 궁금하셔서",day:"하루가 궁금하셔서"},wr:"오늘 바다가 거칠어서 물 밖 이야기부터 봅니다"},
+en:{none:"That is not in the saved information.",chk:"This description is a sample and needs checking.",chkB:"The actual meaning haenyeo use is not yet confirmed.",koonly:"Rule-based answers are in Korean only for now.",
+ ack:"You are short on time.",askT:"How much time do you have.",askI:"What are you curious about.",tm:["Under 3 min","About 5 min","About 10 min","15 min or more","No set time"],im:["Stories of the breath","Tools","Sea and seasons","A haenyeo day","Not sure"],
+ head:"{t}, picked for {i}.",tt:{n:"{n} min",any:"No set time"},it:{breath:"breath stories",tools:"tools",sea:"sea and seasons",day:"a haenyeo day",any:"everything"},
+ sum:"The route totals about {n} min.",est:"Times are estimates.",rough:"The sea is rough today, so stories away from the water come first.",windy:"It is windy, so the route is shorter.",
+ w:{inhale:"The first step, gathering breath",dive:"Meet the moment of holding breath",exhale:"Finish by letting the breath out",tools:"See the tools up close",map:"See what is gathered each season",day:"Follow a haenyeo day"},
+ wi:{breath:"You are curious about breath stories",tools:"You are curious about the tools",sea:"You are curious about the sea and seasons",day:"You are curious about the day"},wr:"The sea is rough today, so start with stories off the water"},
+zh:{none:"已保存的信息里没有。",chk:"这个说明是示例，尚需核实。",chkB:"海女们实际使用的含义尚未确认。",koonly:"规则回答目前仅有韩语。",
+ ack:"时间不多呢。",askT:"您有多少时间。",askI:"想了解哪方面。",tm:["3分钟以内","5分钟左右","10分钟左右","15分钟以上","没有限制"],im:["海女的呼吸故事","工具","大海与季节","海女的一天","不确定"],
+ head:"{t}，按{i}挑选。",tt:{n:"{n}分钟",any:"没有时间限制"},it:{breath:"呼吸故事",tools:"工具",sea:"大海与季节",day:"海女的一天",any:"全部"},
+ sum:"路线合计约{n}分钟。",est:"时间为预估。",rough:"今天海面汹涌，先看不下水的故事。",windy:"风大，所以缩短了路线。",
+ w:{inhale:"聚集呼吸的第一步",dive:"遇见屏住呼吸的瞬间",exhale:"呼出气息作结",tools:"近距离看工具",map:"看各季节的收获",day:"跟随海女的一天"},
+ wi:{breath:"您想了解呼吸故事",tools:"您想了解工具",sea:"您想了解大海与季节",day:"您想了解一天"},wr:"今天海面汹涌，先从水外的故事开始"}};
+var CHL={"#walk":{ko:"내 길",en:"My route",zh:"我的路线"},"#cards":{ko:"내 카드",en:"My cards",zh:"我的卡片"},"#today":{ko:"오늘 보기",en:"Today",zh:"今天"}};
+function chr(k){return (CHRB[lang]&&CHRB[lang][k])||CHRB.ko[k];}
+var CHSTOP=/^(뭐|뭐야|뭔데|뭐예요|뭔가요|뭘|무엇|어떻게|어때요|있어요|있나요|해요|하나요|알려|줘|주세요|어떤|얼마나|몇|왜|어디|언제|좀|전시|여기|뜻)$/;
+function chTok(s){
+  return String(s).toLowerCase().replace(/[?？.,!~…'"]/g," ").split(/\s+/).map(function(w){
+    var v=w.replace(/(으로|에서|에는|이에요|예요|이요|이|가|은|는|을|를|도|로|에|요)$/,"");return v.length>=2?v:w;
+  }).filter(function(w){return w.length>=2&&!CHSTOP.test(w);});
+}
+var CHDF=null;
+function chDf(){
+  if(CHDF)return CHDF;CHDF={};
+  CHQ.forEach(function(it){var seen={};it.q.forEach(function(q){chTok(q).forEach(function(w){seen[w]=1;});});for(var w in seen)CHDF[w]=(CHDF[w]||0)+1;});
+  return CHDF;
+}
+function chFind(text){
+  var df=chDf(),tk=chTok(text),raw=String(text).toLowerCase(),best=null,bs=0;
+  CHQ.forEach(function(it){
+    var s=0,seen={};
+    it.q.forEach(function(q){var qt=chTok(q),hit=0;qt.forEach(function(w){if(tk.indexOf(w)>=0){hit++;if(!seen[w]){seen[w]=1;var d=df[w]||1;if(d<=3)s+=w.length*4/d;else s+=0.5;}}});if(qt.length&&hit===qt.length)s+=2;});
+    it.k.forEach(function(k){if(raw.indexOf(k)>=0)s+=k.length*3;});
+    if(s>bs){bs=s;best=it;}
+  });
+  return bs>=3?best:null;
+}
+function chUserText(from){
+  var a=[];for(var i=from;i<CH.msgs.length;i++)if(CH.msgs[i].r==="me")a.push(CH.msgs[i].t);return a.join(" ");
+}
+function chCond(){
+  var from=0,i;for(i=CH.msgs.length-1;i>=0;i--)if(CH.msgs[i].card){from=i+1;break;}
+  for(i=CH.msgs.length-1;i>=from;i--)if(CH.msgs[i].r==="me"&&CHRT.test(CH.msgs[i].t)){from=i;break;}
+  var tx=chUserText(from),c={time:null,interest:null,sea:null},m;
+  if(/정해진 건 없|상관없|No set time|没有限制/.test(tx))c.time=13;
+  else if((m=/(\d+)\s*(분|min)/i.exec(tx)))c.time=Math.max(1,Math.min(30,+m[1]));
+  else if(/3분 안쪽|Under 3/.test(tx))c.time=3;
+  else if(/5분쯤|About 5|5分钟/.test(tx))c.time=5;
+  else if(/10분쯤|About 10|10分钟/.test(tx))c.time=10;
+  else if(/15분 이상|15 min or more|15分钟以上/.test(tx))c.time=15;
+  else if(/한 ?시간/.test(tx))c.time=13;
+  if(/잘 모르|Not sure|不确定|상관없/.test(tx))c.interest="any";
+  else if(/도구|테왁|망사리|빗창|골갱이|tool|工具/i.test(tx))c.interest="tools";
+  else if(/바다|계절|해산물|봄|여름|가을|겨울|sea|season|大海|季节/i.test(tx))c.interest="sea";
+  else if(/하루|물때|day|一天/i.test(tx))c.interest="day";
+  else if(/숨|이야기|breath|stor|呼吸|故事/i.test(tx))c.interest="breath";
+  if(typeof SEA_S!=="undefined"&&SEA_S.s>=0)c.sea=["calm","windy","rough"][SEA_S.c]||"calm";
+  return c;
+}
+function chBuild(c){
+  var pri={breath:["inhale","dive","exhale","day","tools","map"],tools:["tools","inhale","map","day","exhale","dive"],sea:["map","day","inhale","tools","exhale","dive"],day:["day","inhale","exhale","map","tools","dive"],any:ORDER.slice()}[c.interest||"any"];
+  var budget=c.time||13;
+  if(c.sea==="windy")budget=Math.min(budget,8);
+  if(c.sea==="rough"){pri=pri.filter(function(z){return z!=="dive";});["day","inhale"].forEach(function(z){var j=pri.indexOf(z);if(j>0){pri.splice(j,1);pri.unshift(z);}});}
+  var seenZ=AI.seen||{},fresh=pri.filter(function(z){return !seenZ[z];}),old=pri.filter(function(z){return seenZ[z];});
+  var order=fresh.concat(old),ids=[],min={},why={},sum=0;
+  order.forEach(function(z){if(sum+CHZ[z]<=budget){ids.push(z);min[z]=CHZ[z];sum+=CHZ[z];}});
+  if(!ids.length){var z0=order[0];ids=[z0];min[z0]=Math.max(1,Math.min(CHZ[z0],budget));sum=min[z0];}
+  var map={breath:["inhale","dive","exhale"],tools:["tools"],sea:["map"],day:["day"]};
+  ids.forEach(function(z){
+    var w=chr("w")[z];
+    if(c.sea==="rough"&&(z==="day"||z==="inhale"))w=chr("wr");
+    else if(c.interest&&map[c.interest]&&map[c.interest].indexOf(z)>=0)w=chr("wi")[c.interest];
+    why[z]=w;
+  });
+  ids.sort(function(a,b){return ORDER.indexOf(a)-ORDER.indexOf(b);});
+  var tt=c.time&&c.time!==13?chr("tt").n.replace("{n}",c.time):chr("tt").any,L=[chr("head").replace("{t}",tt).replace("{i}",chr("it")[c.interest||"any"]),chr("sum").replace("{n}",sum)];
+  if(c.sea==="rough")L.push(chr("rough"));else if(c.sea==="windy")L.push(chr("windy"));
+  L.push(chr("est"));
+  return {r:"bot",src:"rule",t:L.join("\n"),card:{ids:ids,min:min,why:why}};
+}
+var CHRT=/(길|코스|어디부터|뭐부터|어떻게\s*(볼|보|둘러)|볼까|보고\s*싶|짜\s*줘|\d+\s*(분|min)|시간이|바빠|짧게|route|where to start|路线)/i;
+function chRule(text){
+  var last=CH.msgs.length>1?CH.msgs[CH.msgs.length-2]:null,pend=last&&last.ruleAsk;
+  var c=chCond(),isTimeInput=/\d+\s*분|분쯤|분 안쪽|분 이상|정해진 건|Under 3|About|min|没有|分钟/i.test(text),isInt=chr("im").indexOf(text)>=0;
+  var wantRoute=CHRT.test(text)||(pend&&(isTimeInput||isInt||/도구|바다|하루|숨|이야기/.test(text)));
+  if(wantRoute){
+    if(!c.time)return {r:"bot",src:"rule",t:(/없|바빠|짧|short|busy|不多/i.test(text)?chr("ack")+"\n":"")+chr("askT"),choices:chr("tm"),ruleAsk:1};
+    if(c.time>=7&&!c.interest)return {r:"bot",src:"rule",t:chr("askI"),choices:chr("im"),ruleAsk:1};
+    return chBuild(c);
+  }
+  var it=chFind(text);
+  if(!it)return {r:"bot",src:"rule",t:chr("none")};
+  var L=it.a.split("\n").slice(0,3);
+  if(lang!=="ko")L.unshift(chr("koonly"));
+  if(it.c)L.push(chr("chk"));
+  if(it.id==="q-breaths")L.push(chr("chkB"));
+  var routes=it.r.slice(0,3).map(function(h){var z=h.slice(1);return {href:h,label:ZN[z]?ZN[z][lang]:(CHL[h]?CHL[h][lang]:h)};});
+  return {r:"bot",src:"rule",t:L.join("\n"),routes:routes};
+}
+function chatRuleReply(tx,fb){
+  chatLoad(true);renderChat();
+  setTimeout(function(){var m=chRule(tx);if(fb)m.fb=1;chatPush(m);},500);
+}
+/* AI 응답이 있으면 그것을, 없거나 답하지 못하면 규칙 기반 대화를 보여 준다 */
+function chatSend(txt){
+  if(CH.busy)return;
+  var inp=$("#chatIn"),tx=(typeof txt==="string"?txt:inp.value).trim().slice(0,200);
+  if(!tx){inp.focus();return;}
+  var hist=CH.msgs.filter(function(m){return !m.g;}).slice(-8).map(function(m){return {r:m.r,t:String(m.t||"").slice(0,300)};});
+  CH.msgs.push({r:"me",t:tx});inp.value="";
+  if(AI.on!==true){chatRuleReply(tx,false);return;}
+  chatLoad(true);renderChat();
+  var ex={chat:hist},tok=++CH.tok,done=false,to=0;
+  if(typeof SEA_S!=="undefined"&&SEA_S.s>=0)ex.sea={season:["spring","summer","autumn","winter"][SEA_S.s],cond:["calm","windy","rough"][SEA_S.c]||"calm"};
+  function fallback(){if(tok!==CH.tok||done)return;done=true;clearTimeout(to);chatRuleReply(tx,true);}
+  to=setTimeout(fallback,40000);
+  callAgent("helper",tx,ex,function(d){
+    if(tok!==CH.tok||done)return;
+    try{
+      var lines=String(d&&d.text||"").split("\n").filter(function(l){return l.trim();}).slice(0,8).map(function(l){return l.slice(0,300);});
+      var ask=typeof d.ask==="string"?d.ask.trim().slice(0,120):"";
+      var choices=ask?(d.choices||[]).slice(0,5).map(function(c){return String(c).slice(0,30);}):[];
+      var routes=[],ids=[],min={},why={};
+      (d&&d.route||[]).forEach(function(x){
+        if(!x||typeof x.href!=="string")return;
+        var z=/^#(inhale|dive|exhale|tools|map|day)$/.exec(x.href);
+        if(z&&x.min!==undefined){if(ids.indexOf(z[1])<0){ids.push(z[1]);min[z[1]]=Math.max(1,Math.min(10,Math.round(+x.min)||2));why[z[1]]=String(x.why||"").slice(0,60);}return;}
+        if(routes.length<3&&/^#(start|today|walk|inhale|dive|exhale|tools|map|day|cards|share)$/.test(x.href))routes.push({href:x.href,label:String(x.label||x.href).slice(0,30)});
+      });
+      ids.sort(function(a,b){return ORDER.indexOf(a)-ORDER.indexOf(b);});
+      var m={r:"bot",src:"ai",t:lines.concat(ask?[ask]:[]).join("\n"),routes:ids.length?[]:routes,choices:choices};
+      if(ids.length)m.card={ids:ids,min:min,why:why};
+      if(!m.t&&!m.card)throw 0;
+      done=true;clearTimeout(to);chatPush(m);
+    }catch(e){fallback();}
+  },fallback);
+}
+function chatCardText(c){
+  var tot=0;c.ids.forEach(function(z){tot+=c.min[z]||0;});
+  var L=[rx("head"),rx("sub").replace("{n}",tot),""];
+  c.ids.forEach(function(z,i){
+    L.push((i+1)+". "+ZN[z][lang]+" · "+rx("min").replace("{n}",c.min[z]||0)+" · "+rx("diffL")+" "+rx("diff")[zlv(z)-1]);
+    if(c.why[z])L.push("   "+rx("why")+": "+c.why[z]);
+  });
+  L.push("",rx("note"),LOCAL||location.protocol==="file:"?"https://poiuy092714-crypto.github.io/bootcamp-day1-plan/index.html":location.href.split("#")[0]);
+  return L.join("\n");
+}
 function aiPing(){
-  fetch("/api/ping").then(function(r){return r.json();}).then(function(j){AI.on=!!j.agent;renderAI();}).catch(function(){AI.on=false;renderAI();});
+  fetch("/api/ping").then(function(r){return r.json();}).then(function(j){AI.on=!!j.agent;renderAI();chatStatus();}).catch(function(){AI.on=false;renderAI();chatStatus();});
 }
 if(LOCAL){
   $("#aiModes").addEventListener("click",function(e){var b=e.target.closest("button");if(b){AI.mode=b.dataset.m;renderAI();}});
@@ -1399,11 +1695,29 @@ if(LOCAL){
   $("#plOut").addEventListener("click",function(e){var b=e.target.closest("[data-choice]");if(b)plSubmit(b.dataset.choice);});
   aiPing();setInterval(aiPing,15000);
 }
+/* 물질 도우미 대화창: 테스트 서버가 아니어도 열린다(AI가 없으면 규칙 기반) */
+(function(){
+  $("#chatFab").addEventListener("click",chatOpen);
+  $("#chatClose").addEventListener("click",chatClose);
+  $("#chatBack").addEventListener("click",chatClose);
+  $("#chatForm").addEventListener("submit",function(e){e.preventDefault();chatSend();});
+  $("#chatSug").addEventListener("click",function(e){var b=e.target.closest("[data-sug]");if(b)chatSend(b.dataset.sug);});
+  $("#chatLog").addEventListener("click",function(e){
+    if(e.target.closest(".cl a")){chatClose();return;}
+    var c=e.target.closest("[data-choice]");if(c){chatSend(c.dataset.choice);return;}
+    var b=e.target.closest("[data-act]");if(!b)return;
+    var m=CH.msgs[+b.dataset.mi];if(!m||!m.card)return;
+    if(b.dataset.act==="walk"){setRoute({ids:m.card.ids,min:m.card.min,why:m.card.why});chatClose();location.hash="#"+m.card.ids[0];}
+    else rtCopyText(chatCardText(m.card)).then(function(ok){b.textContent=ok?rx("copied"):rx("copyFail");});
+  });
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("#chatSheet").hidden)chatClose();});
+})();
 function apply(){
   document.documentElement.lang=lang;
   $$("[data-i]").forEach(function(e){if(!e.classList.contains("capbtn"))e.textContent=t(e.dataset.i);});
   $$("#langs button").forEach(function(b){b.classList.toggle("on",b.dataset.l===lang);});
   renderPicks();renderCards();renderShare();renderIntro();setCap();applyRoute();renderToday();renderSpecials();renderAI();decorate();if(typeof renderSea==="function")renderSea();
+  if(typeof renderChat==="function")renderChat();
   if(typeof appBars==="function"&&typeof APP!=="undefined")appBars();
 }
 
