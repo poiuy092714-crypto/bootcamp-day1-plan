@@ -558,7 +558,7 @@
 /* 가입·로그인 첫 화면 */
 body.gated>*:not(#gate):not(script){display:none!important}
 /* 내 물질 기록 */
-.hist{position:fixed;z-index:90;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);display:flex;flex-direction:column;background:var(--bg);box-shadow:0 0 30px rgba(23,58,65,.25)}
+.hist{padding:0;position:fixed;z-index:90;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);display:flex;flex-direction:column;background:var(--bg);box-shadow:0 0 30px rgba(23,58,65,.25)}
 .hist[hidden]{display:none}
 html.hist-open{overflow:hidden}
 .hist .hh{display:flex;align-items:center;gap:8px;padding:10px 8px 10px 14px;border-bottom:1px solid var(--line);background:#fff}
@@ -1830,6 +1830,7 @@ function chatCardText(c){
   return L.join("\n");
 }
 function aiPing(){
+  if(!LOCAL){AI.on=false;renderAI();chatStatus();return;}
   fetch("/api/ping").then(function(r){return r.json();}).then(function(j){AI.on=!!j.agent;renderAI();chatStatus();}).catch(function(){AI.on=false;renderAI();chatStatus();});
 }
 if(LOCAL){
