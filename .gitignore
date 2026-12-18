@@ -5,3 +5,7 @@ testserver/queue/
 testserver/userdata/
 **/users.json
 **/records.json
+
+# secret keys / env files
+.env
+.env.*

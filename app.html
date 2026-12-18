@@ -1070,6 +1070,44 @@ html.chat-open{overflow:hidden}
 <div id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
 
 <script>
+/* ===== Supabase 연결: 화면 코드에는 공개용(publishable) 키만 둔다. 관리자용 키는 어디에도 쓰지 않는다. 남의 데이터는 DB의 접근 규칙(RLS)이 막는다. ===== */
+var SB_URL="https://mzdftistbkuzlreucxwq.supabase.co",SB_KEY="sb_publishable_DghOecBUa9EnR4jFrlII1g_T8HJZjrb",SB_DOM="@sum-app.invalid";
+var SBS=null;try{SBS=JSON.parse(sessionStorage.getItem("sum_sb")||"null");}catch(e){}
+function sbKeep(s){SBS=s;try{if(s)sessionStorage.setItem("sum_sb",JSON.stringify(s));else sessionStorage.removeItem("sum_sb");}catch(e){}}
+function sbRaw(path,o){
+  o=o||{};var h={apikey:SB_KEY};for(var k in (o.headers||{}))h[k]=o.headers[k];
+  if(o.body!==undefined&&!h["Content-Type"])h["Content-Type"]="application/json";
+  return fetch(SB_URL+path,{method:o.method||"GET",headers:h,body:o.body===undefined?undefined:JSON.stringify(o.body),keepalive:!!o.keep}).then(function(r){return r.text().then(function(t){var j=null;try{j=t?JSON.parse(t):null;}catch(e){}return {s:r.status,j:j};});});
+}
+function sbToken(){
+  if(!SBS)return Promise.reject(new Error("nologin"));
+  if(SBS.exp-Date.now()/1000>60)return Promise.resolve(SBS.at);
+  return sbRaw("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:{refresh_token:SBS.rt}}).then(function(x){
+    if(x.s===200&&x.j&&x.j.access_token){sbKeep({at:x.j.access_token,rt:x.j.refresh_token,exp:x.j.expires_at,uid:SBS.uid,id:SBS.id});return SBS.at;}
+    sbKeep(null);throw new Error("nologin");
+  });
+}
+function sbRest(path,o){return sbToken().then(function(tk){o=o||{};o.headers=o.headers||{};o.headers.Authorization="Bearer "+tk;return sbRaw("/rest/v1"+path,o);});}
+function sbAuth(kind,id,pw){
+  var su=kind==="signup";
+  return sbRaw(su?"/auth/v1/signup":"/auth/v1/token?grant_type=password",{method:"POST",body:{email:id+SB_DOM,password:pw}}).then(function(x){
+    if(x.s===200&&x.j&&x.j.access_token&&x.j.user){sbKeep({at:x.j.access_token,rt:x.j.refresh_token,exp:x.j.expires_at,uid:x.j.user.id,id:id});return {ok:true};}
+    var c=x.j&&(x.j.error_code||x.j.code);
+    if(x.s===429||c==="over_request_rate_limit"||c==="over_email_send_rate_limit")return {ok:false,error:"locked"};
+    if(su&&(c==="user_already_exists"||c==="email_exists"))return {ok:false,error:"exists"};
+    if(su&&x.s===200)return {ok:false,error:"exists"};
+    if(su&&c==="weak_password")return {ok:false,error:"bad_pw"};
+    if(!su&&(x.s===400||x.s===401||c==="invalid_credentials"))return {ok:false,error:"bad"};
+    return {ok:false,error:"net"};
+  });
+}
+function sbLoad(){
+  return sbRest("/profiles?select=login_id,state&limit=1").then(function(x){
+    if(x.s===200&&x.j&&x.j[0])return {user:String(x.j[0].login_id),state:x.j[0].state||{}};
+    throw new Error("noprofile");
+  });
+}
+function sbLogout(){var s=SBS;sbKeep(null);if(!s)return Promise.resolve();return sbRaw("/auth/v1/logout",{method:"POST",headers:{Authorization:"Bearer "+s.at},body:{}}).catch(function(){});}
 function __sumStart(BOOT){
 var MODE=BOOT.mode,USER=BOOT.user,MEM=BOOT.mem||{},syncT=0;
 var T={
@@ -1203,11 +1241,12 @@ var CARDS=[
  {id:"multtae",zone:"day",w:"물때",p:"mul-ttae",m:{ko:"바닷물이 들고 나는 때, 물질할 시간을 정해요",en:"The rise and fall of the tide, which sets when to dive",zh:"潮水涨落的时刻，决定下海的时间"}}
 ];
 /* 저장소: 브라우저(localStorage)에는 아무것도 쓰지 않는다. 로그인 없이 쓰기는 메모리에만 두고(새로고침하면 사라짐),
-   로그인해서 쓰면 같은 값을 서버(/api/record)에 저장한다 */
+   로그인해서 쓰면 같은 값을 Supabase의 profiles.state에 저장한다 */
 function ls(k,v){if(v===undefined)return Object.prototype.hasOwnProperty.call(MEM,k)?MEM[k]:null;MEM[k]=String(v);syncSoon();return null;}
 function syncNow(keep){
   if(MODE!=="user")return;clearTimeout(syncT);
-  try{fetch("/api/record",{method:"POST",credentials:"same-origin",keepalive:!!keep,headers:{"Content-Type":"application/json"},body:JSON.stringify({state:MEM})}).catch(function(){});}catch(e){}
+  if(!SBS)return Promise.resolve();
+  try{return sbRest("/profiles?user_id=eq."+SBS.uid,{method:"PATCH",keep:!!keep,headers:{Prefer:"return=minimal"},body:{state:MEM,updated_at:new Date().toISOString()}}).catch(function(){});}catch(e){return Promise.resolve();}
 }
 function syncSoon(){if(MODE!=="user")return;clearTimeout(syncT);syncT=setTimeout(syncNow,700);}
 window.addEventListener("pagehide",function(){syncNow(true);});
@@ -2200,13 +2239,18 @@ zh:{menu:"我的潜水记录",title:"我的潜水记录",close:"关闭",back:"�
 function hx(k){return (HT[lang]&&HT[lang][k])||HT.ko[k];}
 var HV={view:"list",filter:"all",items:null,item:null,confirm:"",err:""},HPANEL=$("#hist");
 function hApi(method,path,body){
-  var o={method:method,credentials:"same-origin",headers:{}};
-  if(body){o.headers["Content-Type"]="application/json";o.body=JSON.stringify(body);}
-  return fetch(path,o).then(function(r){return r.json().then(function(j){return {s:r.status,j:j};},function(){return {s:r.status,j:{}};});});
+  var m=/^\/api\/history(?:\/([0-9a-f-]{36}))?$/.exec(path),id=m&&m[1];
+  var done=function(x,f){return {s:x.s>=200&&x.s<300?200:x.s,j:x.s>=200&&x.s<300?f(x.j):{}};};
+  if(method==="GET"&&!id)return sbRest("/history?select=id,at,kind,via,by,title&order=at.desc&limit=200").then(function(x){return done(x,function(j){return {ok:true,items:j||[]};});});
+  if(method==="GET")return sbRest("/history?id=eq."+id+"&select=*&limit=1").then(function(x){if(x.s===200&&(!x.j||!x.j[0]))return {s:404,j:{}};return done(x,function(j){return {ok:true,item:j[0]};});});
+  if(method==="POST")return sbRest("/history",{method:"POST",headers:{Prefer:"return=minimal"},body:body}).then(function(x){return done(x,function(){return {ok:true};});});
+  if(method==="DELETE")return sbRest("/history?"+(id?"id=eq."+id:"id=not.is.null"),{method:"DELETE",headers:{Prefer:"return=minimal"}}).then(function(x){return done(x,function(){return {ok:true};});});
+  return Promise.resolve({s:405,j:{}});
 }
 function histSave(rec){
   if(MODE!=="user")return;
-  rec.lang=lang;
+  rec.lang=lang;rec.title=String(rec.title||"").slice(0,40);
+  if(rec.output&&rec.output.lines)rec.output.lines=rec.output.lines.map(function(l){return String(l).slice(0,300);});
   try{hApi("POST","/api/history",rec).catch(function(){});}catch(e){}
 }
 function histFromChat(m){
@@ -2332,17 +2376,17 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!HPANEL.hid
 var GT={
 ko:{sub:"바당이 내어 준 시간",pick:"어떻게 쓰시겠어요?",g:"로그인 없이 쓰기",gd:"지금처럼 바로 볼 수 있어요. 기록은 남지 않아요.",u:"로그인하고 쓰기",ud:"주운 카드, 내 길, 대화를 저장해요. 아이디와 비밀번호만 필요해요.",
  login:"로그인",signup:"가입하기",id:"아이디",idh:"영문 소문자, 숫자, _ 로 4~20자",pw:"비밀번호",pwh:"8자 이상",pw2:"비밀번호 확인",back:"처음으로",
- note:"이름, 전화번호, 이메일은 받지 않아요. 비밀번호는 되돌릴 수 없는 해시로만 서버 파일에 저장돼요.",noserver:"이 주소에는 가입·로그인을 처리하는 서버가 없어요. 내 컴퓨터 테스트 서버(127.0.0.1)에서만 쓸 수 있어요. 로그인 없이 쓰기는 어디서나 돼요.",
- bad_id:"아이디는 영문 소문자, 숫자, _ 로 4~20자여야 해요.",bad_pw:"비밀번호는 8자 이상 64자 이하여야 해요.",same:"아이디와 같은 비밀번호는 쓸 수 없어요.",mismatch:"비밀번호 확인이 일치하지 않아요.",exists:"이미 있는 아이디예요.",bad:"아이디나 비밀번호가 맞지 않아요.",locked:"시도가 너무 많아요. 1분 뒤에 다시 해 주세요.",net:"서버에 연결하지 못했어요.",
+ note:"이름, 전화번호, 이메일은 받지 않아요. 비밀번호는 되돌릴 수 없는 해시로만 저장돼요.",noserver:"가입·로그인 서버(Supabase)에 연결하지 못했어요. 잠시 뒤 다시 해 보거나, 로그인 없이 쓰기를 눌러 주세요.",
+ bad_id:"아이디는 영문 소문자, 숫자, _ 로 4~20자여야 해요.",bad_pw:"비밀번호는 8자 이상 64자 이하여야 해요.",same:"아이디와 같은 비밀번호는 쓸 수 없어요.",mismatch:"비밀번호 확인이 일치하지 않아요.",exists:"이미 있는 아이디예요.",bad:"아이디나 비밀번호가 맞지 않아요.",locked:"시도가 너무 많아요. 1분 뒤에 다시 해 주세요.",net:"연결하지 못했어요. 잠시 뒤 다시 해 주세요.",
  aG:"로그인 없이 쓰는 중 · 기록이 남지 않아요",aU:"{u} 님 · 기록을 저장하는 중",aLogin:"로그인",aOut:"로그아웃"},
 en:{sub:"Time the sea gave",pick:"How would you like to use it?",g:"Use without signing in",gd:"Use it right away as before. Nothing is recorded.",u:"Sign in to use",ud:"Saves your cards, route and chat. Only an ID and password are needed.",
  login:"Sign in",signup:"Sign up",id:"ID",idh:"4-20 chars: lowercase letters, digits, _",pw:"Password",pwh:"8 or more characters",pw2:"Confirm password",back:"Back",
- note:"We do not ask for a name, phone number or email. The password is stored on the server only as an irreversible hash.",noserver:"This address has no sign-in server. Sign-up and sign-in work only on the test server on your own computer (127.0.0.1). Using without signing in works anywhere.",
+ note:"We do not ask for a name, phone number or email. The password is stored only as an irreversible hash.",noserver:"Could not reach the sign-in service (Supabase). Try again shortly, or use without signing in.",
  bad_id:"The ID must be 4-20 lowercase letters, digits or _.",bad_pw:"The password must be 8 to 64 characters.",same:"The password cannot be the same as the ID.",mismatch:"The passwords do not match.",exists:"That ID is already taken.",bad:"The ID or password is not correct.",locked:"Too many attempts. Please try again in a minute.",net:"Could not reach the server.",
  aG:"Not signed in · nothing is recorded",aU:"{u} · saving your record",aLogin:"Sign in",aOut:"Sign out"},
 zh:{sub:"大海给予的时间",pick:"想怎样使用？",g:"不登录使用",gd:"和现在一样直接使用，不留记录。",u:"登录后使用",ud:"保存拾到的卡片、我的路线和对话。只需账号和密码。",
  login:"登录",signup:"注册",id:"账号",idh:"4~20位小写字母、数字、_",pw:"密码",pwh:"至少8位",pw2:"确认密码",back:"返回",
- note:"不收集姓名、电话和邮箱。密码只以不可逆的哈希形式保存在服务器文件中。",noserver:"此地址没有登录服务器。只能在本机测试服务器（127.0.0.1）上注册和登录。不登录使用在任何地方都可以。",
+ note:"不收集姓名、电话和邮箱。密码只以不可逆的哈希形式保存。",noserver:"无法连接登录服务（Supabase）。请稍后再试，或选择不登录使用。",
  bad_id:"账号须为4~20位小写字母、数字或_。",bad_pw:"密码须为8~64位。",same:"密码不能与账号相同。",mismatch:"两次密码不一致。",exists:"该账号已存在。",bad:"账号或密码不正确。",locked:"尝试次数过多，请1分钟后再试。",net:"无法连接服务器。",
  aG:"未登录 · 不留记录",aU:"{u} · 正在保存记录",aLogin:"登录",aOut:"退出登录"}};
 function gx(k){return (GT[lang]&&GT[lang][k])||GT.ko[k];}
@@ -2374,12 +2418,10 @@ function gateSubmit(){
   if(su){if(pw.length<8||pw.length>64){gateErr("bad_pw");return;}if(pw.toLowerCase()===id){gateErr("same");return;}if(pw!==$("#gPw2",GATE).value){gateErr("mismatch");return;}}
   else if(!pw){gateErr("bad");return;}
   var go=$("#gGo",GATE);go.disabled=true;gateErr("");
-  fetch(su?"/api/signup":"/api/login",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:id,pw:pw})})
-    .then(function(r){return r.json().then(function(j){return {s:r.status,j:j};},function(){return {s:r.status,j:{}};});})
-    .then(function(x){
-      if(x.s===200&&x.j.ok){try{sessionStorage.setItem("sum_mode","user");}catch(e){}location.reload();return;}
-      go.disabled=false;var c=x.j&&x.j.error;gateErr(c==="bad_id"||c==="bad_pw"||c==="same"||c==="exists"||c==="locked"?c:(x.s===401?"bad":"net"));
-    }).catch(function(){go.disabled=false;gateErr("net");});
+  sbAuth(su?"signup":"login",id,pw).then(function(x){
+    if(x.ok){try{sessionStorage.setItem("sum_mode","user");}catch(e){}location.reload();return;}
+    go.disabled=false;gateErr(x.error);
+  }).catch(function(){go.disabled=false;gateErr("net");});
 }
 function acctRender(){
   var a=$("#acct");if(!a)return;
@@ -2401,21 +2443,21 @@ $("#acct").addEventListener("click",function(e){
   var b=e.target.closest("[data-a]");if(!b)return;
   if(b.dataset.a==="hist"){histOpen();return;}
   try{sessionStorage.removeItem("sum_mode");}catch(x){}
-  if(b.dataset.a==="out"){syncNow(false);fetch("/api/logout",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:"{}"}).then(function(){location.reload();},function(){location.reload();});}
+  if(b.dataset.a==="out"){Promise.resolve(syncNow(false)).then(sbLogout).then(function(){location.reload();});}
   else location.reload();
 });
 if(MODE==="gate")gateOpen();else{gateClose();acctRender();}
 }
-/* 시작: 서버에 로그인 상태를 물어본 뒤 앱을 켠다. 서버가 없으면(GitHub Pages 등) 로그인 없이 쓰기만 된다 */
+/* 시작: 저장된 로그인(이 탭)이 있으면 Supabase에서 내 상태를 불러온 뒤 앱을 켠다. 연결이 안 되면 로그인 없이 쓰기만 된다 */
 (function(){
   var sm=null;try{sm=sessionStorage.getItem("sum_mode");}catch(e){}
-  var G={mode:"gate",user:null,mem:{},server:false},fired=false;
+  var G={mode:"gate",user:null,mem:{},server:true},fired=false;
   function go(){if(fired)return;fired=true;if(G.mode==="gate"&&sm==="guest")G.mode="guest";__sumStart(G);}
-  var to=setTimeout(go,2500);
-  fetch("/api/me",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():Promise.reject();}).then(function(j){
-    if(j&&j.ok===true){G.server=true;if(j.user){G.mode="user";G.user=String(j.user);G.mem=j.state||{};}}
-    clearTimeout(to);go();
-  }).catch(function(){clearTimeout(to);go();});
+  var to=setTimeout(function(){G.server=false;go();},6000);
+  if(!SBS){clearTimeout(to);go();return;}
+  sbLoad().then(function(j){G.mode="user";G.user=j.user;G.mem=j.state;clearTimeout(to);go();}).catch(function(e){
+    if(!(e&&e.message==="nologin"||e&&e.message==="noprofile"))G.server=false;
+    sbKeep(null);clearTimeout(to);go();});
 })();
 </script>
 </body>
